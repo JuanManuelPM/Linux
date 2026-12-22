@@ -1,26 +1,20 @@
-# Linux Portable
+<div align="center">
+  <img src="docs/images/terminal-preview.svg" alt="Vista previa conceptual de Linux Portable" width="900">
+  <h1>Linux Portable</h1>
+  <p><strong>Un comando. Una consola temporal. Sin instalar una aplicación permanente.</strong></p>
+  <p>Elegí tu sistema, copiá el comando y abrí el menú.</p>
+</div>
 
-<sub>DEBIAN 13 · USB PREPARER · i3 DESKTOP · LOCAL AI (PLANNED)</sub>
-
-**Prepará un USB, instalá Debian y configurá tu escritorio.**
-
-[![CI](https://github.com/JuanManuelPM/Linux/actions/workflows/ci.yml/badge.svg)](https://github.com/JuanManuelPM/Linux/actions/workflows/ci.yml)
-
-## 1. Preparar el pendrive
-
-Elegí el sistema operativo de la computadora desde la que vas a preparar el USB.
+## Abrir Linux Portable
 
 <details open>
 <summary><strong>Windows 10 / 11</strong></summary>
 
-Abrí PowerShell y pegá este único comando:
+Abrí PowerShell y pegá:
 
 ```powershell
-[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; irm https://raw.githubusercontent.com/JuanManuelPM/Linux/main/usb-preparer/windows/start.ps1 | iex
+irm https://raw.githubusercontent.com/JuanManuelPM/Linux/main/launcher/windows.ps1 | iex
 ```
-
-El preparador solicita permisos de administrador cuando los necesita, verifica Debian y Ventoy, muestra los discos y pide confirmar el pendrive por número de serie.
-
 </details>
 
 <details>
@@ -29,71 +23,118 @@ El preparador solicita permisos de administrador cuando los necesita, verifica D
 Abrí una terminal y pegá:
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/usb-preparer/linux/prepare.sh)
+curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/launcher/unix.sh | bash
 ```
-
-Compatible con flujos de dependencias APT, DNF, Pacman y Zypper.
-
 </details>
 
 <details>
 <summary><strong>macOS</strong></summary>
 
-El flasheo automatizado desde macOS todavía no está implementado. No ejecutes el script de Linux en macOS.
-
-</details>
-
-> **Importante:** la primera instalación de Ventoy borra el pendrive seleccionado. Revisá modelo, capacidad y serial. El preparador actual no instala Debian ni modifica discos internos.
-
-## 2. Instalar Debian
-
-Arrancá la PC desde el USB y realizá la instalación normal de Debian. El proyecto todavía no automatiza el particionado ni la instalación en discos internos.
-
-## 3. Configurar Debian
-
-En Debian 13, abrí una terminal con tu usuario normal y permisos sudo:
+Abrí Terminal y pegá:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/install.sh -o linux-portable-install.sh && less linux-portable-install.sh && bash linux-portable-install.sh
+curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/launcher/unix.sh | bash
 ```
 
-Instala el perfil inicial i3 y herramientas de escritorio. No formatea discos ni instala modelos de IA.
+La aplicación funciona en macOS; preparar pendrives desde macOS todavía no está soportado.
+</details>
+
+<sub>La aplicación se descarga desde GitHub Releases, verifica SHA-256 y se ejecuta desde una carpeta temporal. Al cerrarla, esa carpeta se elimina. Requiere Internet.</sub>
 
 ---
 
 <details>
-<summary><strong>Extras · proyectos, notas, personalización y próximos pasos</strong></summary>
+<summary><strong>Extras · prompts, proyectos, referencias y notas</strong></summary>
 
-- [Código de la página interactiva (requiere activar Pages)](index.html) · [Cómo publicarla](docs/PUBLISHING.md)
-- [Prompt corto para iniciar otro chat con una IA](AI-PROMPT.md)
-- [Contexto completo y memoria canónica](docs/AI-CONTEXT.md)
-- [Decisiones del proyecto](docs/DECISIONS.md)
-- [Errores y aprendizajes que no se deben repetir](docs/LEARNINGS.md)
-- [Roadmap y pendientes](docs/ROADMAP.md)
-- [Diseño de la terminal](docs/TERMINAL-DESIGN.md)
+<details>
+<summary><strong>Prompt para continuar con cualquier IA</strong></summary>
+
+Copiá este prompt al iniciar un chat nuevo. La IA debe leer la memoria canónica y las reglas antes de proponer cambios.
+
+```text
+Vas a mantener y desarrollar JuanManuelPM/Linux.
+
+Antes de responder o modificar algo, leé obligatoriamente:
+https://raw.githubusercontent.com/JuanManuelPM/Linux/main/AGENTS.md
+https://raw.githubusercontent.com/JuanManuelPM/Linux/main/docs/AI-CONTEXT.md
+
+Después leé DECISIONS.md, LEARNINGS.md, ROADMAP.md y la nota del proyecto afectado. Inspeccioná el código y el historial reales. No confíes en recuerdos del chat ni en README antiguos.
+
+Reglas:
+- Diferenciá implementado, probado, pendiente y descartado.
+- No dupliques implementaciones ni cambies la arquitectura por comodidad.
+- No habilites opciones que no tengan código y pruebas.
+- Priorizá seguridad, minimalismo, reversibilidad y compatibilidad.
+- No ejecutes acciones destructivas ni borres datos sin confirmación específica.
+- Antes de modificar archivos del usuario, mostrales el plan/diff y hacé backup.
+- Escribí pruebas antes del código nuevo y verificá los resultados.
+- Actualizá contexto, decisiones, aprendizajes y roadmap junto con cada cambio.
+- No declares éxito si no ejecutaste la verificación.
+- No mezcles este proyecto con otros repositorios o proyectos personales.
+- Trabajá en una rama y prepará un PR; no hagas merge ni publiques un release sin autorización explícita.
+
+Si mi pedido contradice una decisión documentada, explicá el conflicto, proponé la alternativa más segura y registrá el resultado. No me pidas repetir información que ya esté en los archivos.
+```
+
+[Prompt completo y mantenible](AI-PROMPT.md)
+</details>
+
+<details>
+<summary><strong>Qué hace la aplicación hoy</strong></summary>
+
+- **Preparar un pendrive:** reutiliza USB Preparer en Windows y Linux. La primera instalación de Ventoy borra el USB seleccionado y exige confirmación por serial.
+- **Instalar Debian:** abre la guía. El particionado/dual boot automático todavía no existe.
+- **Configurar este Debian:** aparece únicamente en Debian 13 y reutiliza Linux Setup.
+- **Buscar actualizaciones:** consulta GitHub Releases, verifica SHA-256 y abre la versión nueva.
+- **Notas y proyectos:** abre este repositorio.
+
+La app no se instala en el sistema. La caché verificada de la ISO Debian sí se conserva intencionalmente para evitar volver a descargar varios gigabytes.
+</details>
+
+<details>
+<summary><strong>Proyectos y pendientes</strong></summary>
+
+- [Contexto canónico para humanos e IA](docs/AI-CONTEXT.md)
+- [Roadmap](docs/ROADMAP.md)
+- [Decisiones](docs/DECISIONS.md)
+- [Aprendizajes y errores que no se deben repetir](docs/LEARNINGS.md)
+- [Terminal Launcher](docs/TERMINAL-DESIGN.md)
 - [USB Preparer](docs/projects/USB-PREPARER.md)
-- [Linux Setup y perfiles de escritorio](docs/projects/DESKTOP.md)
+- [Debian, i3 y perfiles visuales](docs/projects/DESKTOP.md)
 - [IA local autónoma y segura](docs/projects/LOCAL-AI.md)
-- [Arquitectura y seguridad del USB](usb-preparer/ARCHITECTURE.md) · [modelo de seguridad](usb-preparer/SAFETY-MODEL.md)
+- [Pruebas y estado real](docs/TESTING.md)
 
-### Estado real
+Pendientes principales: explorador de USB con nombres de archivos, instalador guiado con dual boot seguro, actualizador declarativo de dotfiles, perfiles Balanced/Ultra-light/Familiar, packs de producción musical, Obsidian y LLM locales con RAG. Ninguno se presenta como función disponible hasta implementarlo y probarlo.
+</details>
 
-| Módulo | Estado |
-|---|---|
-| USB Windows | Implementado; falta prueba física |
-| USB Linux | Implementado; falta prueba física |
-| USB macOS | No implementado |
-| Debian 13 + i3 base | Implementado; falta prueba en hardware |
-| Terminal universal con menú | Pendiente |
-| Actualizador declarativo de dotfiles | Pendiente |
-| Presets visuales editables | Pendiente |
-| IA local / RAG | Planificación |
-| Ubuntu / Fedora / Arch | Futuro |
+<details>
+<summary><strong>Referencias visuales</strong></summary>
 
-**Regla para cualquier IA:** antes de modificar el repositorio, leer [AGENTS.md](AGENTS.md) y [docs/AI-CONTEXT.md](docs/AI-CONTEXT.md). La memoria vive en GitHub, no en el chat.
+- [Fastfetch](https://github.com/fastfetch-cli/fastfetch): identidad y resumen del sistema en terminal.
+- [donut.c](https://github.com/arkorty/donut.c): referencia para el toroide 3D ASCII.
+- [Bubble Tea](https://github.com/charmbracelet/bubbletea): motor de interfaz TUI.
+- [Lip Gloss](https://github.com/charmbracelet/lipgloss): composición, bordes y color.
+- [Awesome README examples](https://github.com/agnezi/awesome-readme-examples): ideas visuales para documentación.
+
+La imagen de arriba es una vista previa conceptual del diseño, no una captura de una ejecución real.
+</details>
+
+<details>
+<summary><strong>Seguridad y límites</strong></summary>
+
+- Los lanzadores descargan binarios HTTPS y verifican su SHA-256 antes de ejecutarlos.
+- Los checksums detectan corrupción, pero no protegen contra un repositorio o una cuenta de GitHub comprometidos.
+- No hay telemetría.
+- No se elevan permisos al abrir el menú.
+- El preparador solicita permisos solo cuando necesita escribir el USB.
+- El menú no particiona, formatea ni borra discos internos.
+- El modo dual boot automático y el borrado total no están implementados.
+
+[Modelo de seguridad USB](usb-preparer/SAFETY-MODEL.md) · [Política de seguridad](docs/SECURITY.md)
+</details>
 
 </details>
 
----
-
-[Repositorio JuanManuelPM/Linux](https://github.com/JuanManuelPM/Linux)
+<div align="center">
+  <sub>Hecho para ser simple de ejecutar y fácil de mantener.</sub>
+</div>
