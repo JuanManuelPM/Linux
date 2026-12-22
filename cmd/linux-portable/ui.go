@@ -10,7 +10,7 @@ import (
 )
 
 var (
-	colorBG      = lipgloss.Color("#101310")
+	colorBG     = lipgloss.Color("#101310")
 	colorAccent = lipgloss.Color("#C7E8A0")
 	colorWarm   = lipgloss.Color("#D9B98C")
 	colorMuted  = lipgloss.Color("#788477")
@@ -23,7 +23,7 @@ var (
 // fake terminal window, logo, window chrome, or decorative ASCII art.
 func renderMain(m model) string {
 	width, height := m.width, m.height
-		if height < 12 {
+	if height < 12 {
 		height = 12
 	}
 
