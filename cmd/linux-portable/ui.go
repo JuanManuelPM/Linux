@@ -41,7 +41,7 @@ func renderMain(m model) string {
 		subtitleText = "MENÚ TEMPORAL · MULTIPLATAFORMA"
 	}
 	subtitle := lipgloss.NewStyle().Foreground(colorMuted).Render(subtitleText)
-	meta := lipgloss.NewStyle().Foreground(colorViolet).Render(strings.ToUpper(m.host.OS) + "  ·  " + m.host.Arch + "  ·  " + "v" + strings.TrimPrefix(m.version, "v"))
+	meta := lipgloss.NewStyle().Foreground(colorViolet).Render(hostLabel(m.host) + "  ·  " + m.host.Arch + "  ·  " + "v" + strings.TrimPrefix(m.version, "v"))
 
 	heroLeft := lipgloss.JoinVertical(lipgloss.Left, title, subtitle, "", meta)
 	hero := heroLeft
@@ -112,4 +112,21 @@ func menuAction(items []platform.MenuItem, index int) platform.Action {
 		return platform.ActionExit
 	}
 	return items[index].Action
+}
+
+func hostLabel(host hostInfo) string {
+	label := "Linux"
+	switch host.OS {
+	case "windows":
+		label = "Windows"
+	case "darwin":
+		label = "macOS"
+	}
+	if host.Distro != "" {
+		label += " / " + strings.ToUpper(host.Distro)
+		if host.Version != "" {
+			label += " " + host.Version
+		}
+	}
+	return strings.ToUpper(label)
 }
