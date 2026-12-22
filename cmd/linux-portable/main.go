@@ -186,10 +186,10 @@ func runRemoteScript(host hostInfo, relativePath string) error {
 	var cmd *exec.Cmd
 	if host.OS == "windows" {
 		cmd = exec.Command("powershell.exe", "-NoLogo", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", scriptPath)
-		cmd.Env = append(os.Environ(), "LINUX_PORTABLE_SOURCE_REF="+ref)
 	} else {
 		cmd = exec.Command("bash", scriptPath)
 	}
+	cmd.Env = append(os.Environ(), "LINUX_PORTABLE_SOURCE_REF="+ref)
 	cmd.Stdin, cmd.Stdout, cmd.Stderr = os.Stdin, os.Stdout, os.Stderr
 	return cmd.Run()
 }
