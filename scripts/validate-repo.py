@@ -124,6 +124,7 @@ require(".owner.pid" in win_launcher and "Get-Process" in win_launcher, "Windows
 require("checksums.txt" in unix_launcher and "sha256sum" in unix_launcher and "trap cleanup EXIT" in unix_launcher, "Unix launcher must verify and clean its temporary folder")
 require(".owner.pid" in unix_launcher and "cleanup_stale" in unix_launcher, "Unix launcher must clean stale owned temp folders")
 require("command -v wget" in unix_launcher and "command -v curl" in unix_launcher, "Unix launcher must support curl or wget")
+require("--progress-bar" in unix_launcher and "--show-progress" in unix_launcher, "Unix bootstrap must show real download progress")
 require("LINUX_PORTABLE_SOURCE_REF" in win_usb_start and "LINUX_PORTABLE_TEMP_ROOT" in win_usb_start and "finally" in win_usb_start, "Windows USB bootstrap must use pinned source and app temp root")
 require("$RepoRaw" in win_usb_prepare and "$WorkRoot" in win_usb_prepare and "LINUX_PORTABLE_TEMP_ROOT" in win_usb_prepare and "finally" in win_usb_prepare, "Windows USB work files must be temporary and pinned")
 require("mktemp -d" in linux_usb and "LINUX_PORTABLE_TEMP_ROOT" in linux_usb and "trap cleanup EXIT" in linux_usb, "Linux USB work files must be temporary and inside the app temp root")
