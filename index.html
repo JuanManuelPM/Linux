@@ -18,9 +18,9 @@ a{color:#b8d8ff}.note{font-size:.9rem;color:#999}
 <p>Dos proyectos separados: preparar un USB reutilizable y configurar Debian después de instalarlo.</p>
 <section class="panel">
 <h2>01 / Preparar el pendrive desde Windows</h2>
-<p>PowerShell (el script solicita elevación automáticamente). Requiere Gpg4win. El script verifica Debian y Ventoy, muestra los discos USB y exige confirmación por serial.</p>
+<p>PowerShell (el script solicita elevación automáticamente). Requiere Gpg4win. El comando descarga el script y lo abre para inspección. Al cerrar el Bloc de notas, solicita permisos de administrador. Requiere Gpg4win (GnuPG) instalado y disponible como gpg.exe.</p>
 <code>Invoke-WebRequest -Uri https://raw.githubusercontent.com/JuanManuelPM/Linux/main/usb-preparer/windows/prepare.ps1 -OutFile prepare.ps1; notepad .\prepare.ps1; .\prepare.ps1</code>
-<p class="note">La primera instalación de Ventoy borra el USB seleccionado. Revisá el script y hacé copia de seguridad.</p>
+<p class="note">La primera instalación de Ventoy borra el USB seleccionado. Revisá el script y hacé copia de seguridad. El script está validado sintácticamente, pero todavía falta probarlo en un pendrive físico antes de considerarlo certificado.</p>
 <p><a href="https://github.com/JuanManuelPM/Linux/tree/main/usb-preparer">Documentación del USB Preparer</a></p>
 </section>
 <section class="panel">
