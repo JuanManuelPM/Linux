@@ -262,6 +262,7 @@ El comando Unix usa un bash -c con command substitution y luego exec bash -c; co
 ### Microinteracciones del TUI
 - Donut ASCII 3D propio, animación desactivable con A y oculta en terminales angostas.
 - Auto-update: barra Pac-Man basada en bytes reales y Content-Length. Si no hay Content-Length, no mostrar porcentaje inventado.
+- Descarga ISO: Windows muestra progreso nativo de PowerShell; Linux conserva la barra de curl.
 - Fastfetch es una referencia para un futuro diagnóstico, no una dependencia instalada por la app.
 
 ### Limpieza ante cierres forzados
