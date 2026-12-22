@@ -23,6 +23,13 @@ jobs:
       - name: Resolve Go modules
         run: go mod tidy
 
+      - name: Preserve module checksums
+        uses: actions/upload-artifact@v4
+        with:
+          name: go-module-checksums
+          path: go.sum
+          retention-days: 7
+
       - name: Go formatting
         run: |
           files="$(gofmt -l cmd internal)"
