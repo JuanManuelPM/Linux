@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bytes"
 	"context"
 	"crypto/sha256"
 	"encoding/hex"
@@ -116,7 +117,7 @@ func downloadVerified(ctx context.Context, release githubRelease, assetName, dir
 	if binaryURL == "" || sumsURL == "" {
 		return "", errors.New("el release no contiene el binario o checksums.txt esperado")
 	}
-	binaryData, err := fetchBytes(ctx, binaryURL, 120<<20)
+	binaryData, err := fetchBytesWithProgress(ctx, binaryURL, 120<<20, "Descargando actualización")
 	if err != nil {
 		return "", fmt.Errorf("no se pudo descargar el binario: %w", err)
 	}
@@ -139,6 +140,10 @@ func downloadVerified(ctx context.Context, release githubRelease, assetName, dir
 }
 
 func fetchBytes(ctx context.Context, rawURL string, limit int64) ([]byte, error) {
+	return fetchBytesWithProgress(ctx, rawURL, limit, "")
+}
+
+func fetchBytesWithProgress(ctx context.Context, rawURL string, limit int64, label string) ([]byte, error) {
 	parsed, err := url.Parse(rawURL)
 	if err != nil || parsed.Scheme != "https" || !strings.EqualFold(parsed.Hostname(), "github.com") ||
 		!strings.HasPrefix(parsed.Path, "/JuanManuelPM/Linux/releases/download/") {
@@ -168,14 +173,57 @@ func fetchBytes(ctx context.Context, rawURL string, limit int64) ([]byte, error)
 	if resp.StatusCode != http.StatusOK {
 		return nil, fmt.Errorf("descarga HTTP %d", resp.StatusCode)
 	}
-	data, err := io.ReadAll(io.LimitReader(resp.Body, limit+1))
-	if err != nil {
+
+	reader := io.Reader(io.LimitReader(resp.Body, limit+1))
+	if label != "" {
+		reader = &progressReader{reader: reader, total: resp.ContentLength, label: label}
+		defer fmt.Println()
+	}
+	var buffer bytes.Buffer
+	if _, err := io.Copy(&buffer, reader); err != nil {
 		return nil, err
 	}
-	if int64(len(data)) > limit {
+	if int64(buffer.Len()) > limit {
 		return nil, errors.New("el archivo supera el límite de descarga permitido")
 	}
-	return data, nil
+	return buffer.Bytes(), nil
+}
+
+type progressReader struct {
+	reader   io.Reader
+	total    int64
+	received int64
+	label    string
+}
+
+func (p *progressReader) Read(buffer []byte) (int, error) {
+	n, err := p.reader.Read(buffer)
+	if n > 0 {
+		p.received += int64(n)
+		const width = 24
+		position := int(p.received / (64 * 1024))
+		percent := -1
+		if p.total > 0 {
+			percent = int(float64(p.received) / float64(p.total) * 100)
+			position = int(float64(p.received) / float64(p.total) * float64(width-1))
+		}
+		if position < 0 {
+			position = 0
+		}
+		if position >= width {
+			position = width - 1
+		}
+		bar := strings.Repeat(" ", position) + "C" + strings.Repeat(".", width-position-1)
+		if percent >= 0 {
+			if percent > 100 {
+				percent = 100
+			}
+			fmt.Printf("\r  %s  [%s] %3d%%", p.label, bar, percent)
+		} else {
+			fmt.Printf("\r  %s  [%s]", p.label, bar)
+		}
+	}
+	return n, err
 }
 
 func parseChecksum(data []byte, assetName string) (string, error) {
