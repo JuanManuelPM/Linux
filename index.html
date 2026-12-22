@@ -1,232 +1,39 @@
 <!doctype html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090e14">
-  <meta name="description" content="Linux Portable: una consola temporal para preparar USB y configurar Debian.">
-  <title>Linux Portable</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #090e14;
-      --panel: #111923;
-      --panel-2: #172432;
-      --line: #2b3b4c;
-      --text: #e7edf5;
-      --muted: #91a0b1;
-      --cyan: #75d7e8;
-      --violet: #b9a4f4;
-      --green: #9ad9b0;
-      --radius: 18px;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background:
-        radial-gradient(ellipse at 14% 0%, rgba(117,215,232,.10), transparent 34rem),
-        radial-gradient(ellipse at 90% 10%, rgba(185,164,244,.10), transparent 28rem),
-        var(--bg);
-      color: var(--text);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.55;
-    }
-    a { color: var(--cyan); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .wrap { width: min(980px, calc(100% - 36px)); margin: 0 auto; }
-    header { padding: 54px 0 22px; }
-    .eyebrow {
-      color: var(--green); font: 700 11px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace;
-      letter-spacing: .18em; text-transform: uppercase;
-    }
-    h1 {
-      margin: 12px 0 8px; font-size: clamp(42px, 8vw, 76px);
-      letter-spacing: -.065em; line-height: .98;
-    }
-    h1 span { color: var(--cyan); }
-    .lead { max-width: 650px; color: var(--muted); font-size: 17px; margin: 0; }
-    .preview {
-      display: block; width: 100%; height: auto; margin: 34px 0 30px;
-      border: 1px solid var(--line); border-radius: var(--radius);
-      box-shadow: 0 24px 80px rgba(0,0,0,.25);
-    }
-    .section-head { display: flex; align-items: baseline; gap: 12px; margin: 30px 0 14px; }
-    .section-head h2 { margin: 0; font-size: 18px; letter-spacing: -.02em; }
-    .section-head p { margin: 0; color: var(--muted); font-size: 13px; }
-    .commands { display: grid; grid-template-columns: 1fr; gap: 12px; }
-    .command {
-      padding: 20px; border: 1px solid var(--line); border-radius: 15px;
-      background: linear-gradient(135deg, rgba(23,36,50,.92), rgba(17,25,35,.92));
-    }
-    .command-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-    .command h3 { margin: 0; font-size: 16px; }
-    .command small { color: var(--muted); }
-    pre {
-      margin: 14px 0 0; padding: 14px 15px; border-radius: 10px;
-      background: #080d13; border: 1px solid #233141; overflow-x: auto;
-      color: #dce7f2; font: 12px/1.65 ui-monospace, SFMono-Regular, Consolas, monospace;
-      white-space: pre;
-    }
-    code { font-family: inherit; }
-    button {
-      border: 1px solid rgba(117,215,232,.35); background: rgba(117,215,232,.10);
-      color: var(--cyan); border-radius: 9px; padding: 8px 12px;
-      font: 700 12px ui-monospace, SFMono-Regular, Consolas, monospace;
-      cursor: pointer;
-    }
-    button:hover { background: rgba(117,215,232,.18); }
-    button:focus-visible, summary:focus-visible, a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
-    .note { color: var(--muted); font-size: 13px; margin: 15px 2px 0; }
-    details {
-      border: 1px solid var(--line); border-radius: 14px;
-      background: rgba(17,25,35,.76); margin: 12px 0; overflow: hidden;
-    }
-    summary {
-      list-style: none; cursor: pointer; padding: 17px 19px;
-      font-weight: 650; display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    }
-    summary::-webkit-details-marker { display: none; }
-    summary::after { content: "+"; color: var(--cyan); font: 20px ui-monospace, monospace; }
-    details[open] > summary::after { content: "−"; }
-    .details-body { padding: 0 19px 19px; color: var(--muted); font-size: 14px; }
-    .details-body details { background: rgba(8,13,19,.55); }
-    .details-body details summary { font-size: 14px; }
-    .details-body ul { padding-left: 19px; }
-    .prompt {
-      padding: 15px; background: #080d13; border: 1px solid #233141;
-      border-radius: 10px; color: #dce7f2; font: 12px/1.65 ui-monospace, SFMono-Regular, Consolas, monospace;
-      white-space: pre-wrap; overflow-wrap: anywhere;
-    }
-    .prompt-actions { display: flex; justify-content: flex-end; margin: 10px 0 0; }
-    footer { padding: 36px 0 54px; color: var(--muted); font: 11px ui-monospace, SFMono-Regular, Consolas, monospace; }
-    @media (min-width: 760px) {
-      .commands { grid-template-columns: 1fr 1fr; }
-      .command:first-child { grid-column: 1 / -1; }
-    }
-    @media (max-width: 520px) {
-      header { padding-top: 36px; }
-      .command { padding: 15px; }
-      .command-top { align-items: flex-start; flex-direction: column; }
-      pre { font-size: 11px; }
-    }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090e14">
+<meta name="description" content="Linux Portable: una consola temporal para preparar USB y configurar Debian.">
+<title>Linux Portable</title>
+<style>
+:root{color-scheme:dark;--bg:#090e14;--panel:#111923;--line:#283646;--text:#e7edf5;--muted:#8794a5;--cyan:#75d7e8;--green:#9ad9b0;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 0%,#75d7e814,transparent 35rem),var(--bg);color:var(--text);font:15px/1.6 system-ui,sans-serif}
+main{width:min(760px,calc(100% - 36px));margin:0 auto;padding:clamp(42px,10vh,100px) 0}
+.eyebrow{color:var(--green);font:11px var(--mono);letter-spacing:.16em;text-transform:uppercase}
+h1{font-size:clamp(46px,10vw,82px);letter-spacing:-.07em;line-height:.92;margin:16px 0}
+h1 span{color:var(--cyan)}p{color:var(--muted);max-width:560px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 36px}
+a.primary,a.secondary{display:inline-block;padding:12px 16px;border-radius:9px;text-decoration:none;font:12px var(--mono)}
+a.primary{background:var(--cyan);color:#081017;font-weight:800}a.secondary{border:1px solid var(--line);color:var(--text)}
+a:hover{filter:brightness(1.12)}
+hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+details{border:1px solid var(--line);border-radius:10px;background:var(--panel);margin:10px 0}
+summary{padding:14px 16px;cursor:pointer}details div{padding:0 16px 16px;color:var(--muted);font-size:13px}details a{color:var(--cyan)}
+small{color:var(--muted)}
+</style>
 </head>
-<body>
-  <main class="wrap">
-    <header>
-      <div class="eyebrow">Portable system · temporary terminal</div>
-      <h1>Linux <span>Portable.</span></h1>
-      <p class="lead">Un comando para abrir una consola que reúne las herramientas del proyecto. Se descarga, se verifica y se elimina al cerrar. No instala una aplicación permanente.</p>
-    </header>
-
-    <img class="preview" src="docs/images/terminal-preview.svg" alt="Vista previa conceptual de la consola Linux Portable">
-
-    <section aria-labelledby="open-title">
-      <div class="section-head">
-        <h2 id="open-title">Abrir la consola</h2>
-        <p>Elegí tu sistema y copiá una sola línea.</p>
-      </div>
-      <div class="commands">
-        <article class="command">
-          <div class="command-top">
-            <div><h3>Windows 10 / 11</h3><small>PowerShell</small></div>
-            <button type="button" data-copy="win-command">Copiar comando</button>
-          </div>
-          <pre><code id="win-command">[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; & { irm https://raw.githubusercontent.com/JuanManuelPM/Linux/main/launcher/windows.ps1 | iex }</code></pre>
-        </article>
-        <article class="command">
-          <div class="command-top">
-            <div><h3>Linux</h3><small>Bash · curl o wget · amd64 / arm64</small></div>
-            <button type="button" data-copy="linux-command">Copiar comando</button>
-          </div>
-          <pre><code id="linux-command">bash -c 'script=$(curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/launcher/unix.sh 2>/dev/null || wget -qO- https://raw.githubusercontent.com/JuanManuelPM/Linux/main/launcher/unix.sh) && [ -n "$script" ] && exec bash -c "$script"'</code></pre>
-        </article>
-        <article class="command">
-          <div class="command-top">
-            <div><h3>macOS</h3><small>Terminal · Intel / Apple Silicon</small></div>
-            <button type="button" data-copy="mac-command">Copiar comando</button>
-          </div>
-          <pre><code id="mac-command">bash -c 'script=$(curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/launcher/unix.sh 2>/dev/null || wget -qO- https://raw.githubusercontent.com/JuanManuelPM/Linux/main/launcher/unix.sh) && [ -n "$script" ] && exec bash -c "$script"'</code></pre>
-        </article>
-      </div>
-      <p class="note">La consola necesita Internet para descargar la versión actual. Si todavía no existe una release estable, el comando no podrá descargar el binario. macOS puede abrir la aplicación, pero la preparación automatizada de USB todavía no está soportada.</p>
-    </section>
-
-    <section aria-labelledby="extras-title">
-      <div class="section-head"><h2 id="extras-title">Extras</h2><p>Notas para quienes quieren seguir construyendo.</p></div>
-      <details>
-        <summary>Prompt para continuar con cualquier IA</summary>
-        <div class="details-body">
-          <p>Copiá este texto al iniciar un chat nuevo. La IA debe leer el contexto canónico y las reglas antes de tocar el repositorio.</p>
-          <div class="prompt" id="ai-prompt">Vas a mantener y desarrollar JuanManuelPM/Linux.
-
-Antes de responder o modificar algo, leé obligatoriamente:
-https://raw.githubusercontent.com/JuanManuelPM/Linux/main/AGENTS.md
-https://raw.githubusercontent.com/JuanManuelPM/Linux/main/docs/AI-CONTEXT.md
-
-Después leé DECISIONS.md, LEARNINGS.md, ROADMAP.md y la nota del proyecto afectado. Inspeccioná el código y el historial reales. No confíes en recuerdos del chat ni en README antiguos.
-
-Diferenciá implementado, probado, pendiente y descartado. No dupliques implementaciones ni habilites opciones sin código y pruebas. Priorizá seguridad, minimalismo y reversibilidad. No hagas operaciones destructivas sin confirmación. Escribí pruebas antes del código nuevo, verificá los resultados y actualizá la memoria del repositorio junto con cada cambio. No declares éxito sin evidencia. Trabajá en una rama y prepará un PR; no hagas merge ni publiques un release sin autorización explícita.
-
-Si mi pedido contradice una decisión documentada, explicá el conflicto, proponé la alternativa más segura y registrá el resultado. No me pidas repetir información que ya esté en los archivos. Si no podés acceder al repositorio, decilo explícitamente y pedí el contenido; nunca finjas haberlo leído.</div>
-          <div class="prompt-actions"><button type="button" data-copy="ai-prompt">Copiar prompt</button></div>
-          <p><a href="AI-PROMPT.md">Ver prompt completo</a> · <a href="docs/AI-CONTEXT.md">Abrir memoria canónica</a></p>
-        </div>
-      </details>
-      <details>
-        <summary>Proyectos y pendientes</summary>
-        <div class="details-body">
-          <ul>
-            <li><a href="docs/projects/USB-PREPARER.md">USB Preparer</a>: Ventoy + Debian verificada.</li>
-            <li><a href="docs/projects/DESKTOP.md">Debian e i3</a>: configuración y perfiles visuales.</li>
-            <li><a href="docs/projects/LOCAL-AI.md">IA local</a>: modelos, router, RAG y seguridad.</li>
-            <li><a href="docs/projects/USB-INVENTORY.md">Inventario USB</a>: capacidad, uso y nombres de archivos.</li>
-            <li><a href="docs/projects/INSTALLATION-FLOW.md">Instalación y dual boot</a>: flujo seguro.</li>
-            <li><a href="docs/projects/DOTFILES-UPDATER.md">Dotfiles updater</a>: manifiesto, diff y rollback.</li>
-            <li><a href="docs/projects/APP-CATALOG.md">Catálogo de aplicaciones</a>: licencias y fuentes.</li>
-            <li><a href="docs/projects/MUSIC-PRODUCTION.md">Producción musical</a>: DAW, plugins y audio.</li>
-            <li><a href="docs/projects/WALLPAPERS.md">Wallpapers</a>: galería curada y licencias.</li>
-            <li><a href="docs/TERMINAL-DESIGN.md">Diseño de la terminal</a>: referencias, microinteracciones y reglas visuales.</li>
-            <li><a href="docs/ROADMAP.md">Roadmap</a>: próximos desarrollos y pruebas pendientes.</li>
-            <li><a href="docs/LEARNINGS.md">Aprendizajes</a>: errores que no deben repetirse.</li>
-            <li><a href="docs/DECISIONS.md">Decisiones</a>: acuerdos de arquitectura.</li>
-          </ul>
-        </div>
-      </details>
-      <details>
-        <summary>Cómo funciona y qué no hace todavía</summary>
-        <div class="details-body">
-          <ul>
-            <li>La aplicación se descarga en una carpeta temporal y se elimina al cerrar.</li>
-            <li>El botón de actualización busca una release, verifica su SHA-256 y abre la versión nueva.</li>
-            <li>La caché de ISO Debian se conserva intencionalmente para evitar descargas repetidas.</li>
-            <li>La acción USB puede instalar Gpg4win en Windows o dependencias del sistema en Linux; esas dependencias permanecen.</li>
-            <li>La instalación automática en discos internos, dual boot y borrado total todavía no existen.</li>
-            <li>El explorador de archivos del USB, los perfiles Rice, los packs de producción musical y la IA local siguen en planificación.</li>
-          </ul>
-        </div>
-      </details>
-    </section>
-    <footer>JUANMANUELPM / LINUX · OPEN SOURCE · NO TELEMETRY</footer>
-  </main>
-  <script>
-    document.querySelectorAll("[data-copy]").forEach((button) => {
-      button.addEventListener("click", async () => {
-        const target = document.getElementById(button.dataset.copy);
-        if (!target) return;
-        const value = target.textContent.trim();
-        try {
-          await navigator.clipboard.writeText(value);
-          const old = button.textContent;
-          button.textContent = "Copiado";
-          window.setTimeout(() => { button.textContent = old; }, 1300);
-        } catch {
-          button.textContent = "Copiá manualmente";
-        }
-      });
-    });
-  </script>
-</body>
-</html>
+<body><main>
+<div class="eyebrow">JuanManuelPM / open project</div>
+<h1>Linux<br><span>Portable.</span></h1>
+<p>Una consola temporal para preparar un pendrive, instalar Debian y configurar el escritorio. Una sola aplicación, con acciones reales y límites claros.</p>
+<div class="actions">
+<a class="primary" href="preview/">ABRIR TERMINAL PREVIEW ↗</a>
+<a class="secondary" href="https://github.com/JuanManuelPM/Linux">CÓDIGO EN GITHUB</a>
+</div>
+<p><small>La preview permite probar el diseño en desktop y celular. Es una simulación: no ejecuta comandos ni accede al almacenamiento.</small></p>
+<hr>
+<details><summary><strong>Estado del proyecto</strong></summary><div>El TUI Go está en una rama de revisión. No hay release estable ni comando público para ejecutar todavía. La preparación USB y la configuración Debian permanecen separadas.</div></details>
+<details><summary><strong>Continuidad para IA</strong></summary><div>Antes de contribuir, leer <a href="AGENTS.md">AGENTS.md</a>, <a href="docs/AI-CONTEXT.md">contexto</a>, <a href="docs/AI-VISUAL-RULES.md">reglas visuales</a>, decisiones, aprendizajes y roadmap.</div></details>
+<details><summary><strong>Documentación y proyectos</strong></summary><div><a href="docs/ROADMAP.md">Roadmap</a> · <a href="docs/TERMINAL-DESIGN.md">Terminal</a> · <a href="docs/projects/DESKTOP.md">Debian / Rice</a> · <a href="docs/projects/USB-PREPARER.md">USB</a> · <a href="docs/projects/LOCAL-AI.md">IA local</a></div></details>
+</main></body></html>
