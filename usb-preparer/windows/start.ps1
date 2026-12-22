@@ -4,7 +4,9 @@ if ($PSVersionTable.PSVersion.Major -lt 6) {
     [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 }
 
-$tempDir = Join-Path $env:TEMP ("LinuxPortable-USB-" + [guid]::NewGuid().ToString("N"))
+$tempBase = $env:LINUX_PORTABLE_TEMP_ROOT
+if ([string]::IsNullOrWhiteSpace($tempBase) -or -not (Test-Path -LiteralPath $tempBase)) { $tempBase = $env:TEMP }
+$tempDir = Join-Path $tempBase ("usb-" + [guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Path $tempDir -Force | Out-Null
 $target = Join-Path $tempDir "prepare.ps1"
 $sourceRef = $env:LINUX_PORTABLE_SOURCE_REF
