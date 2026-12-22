@@ -258,3 +258,8 @@ Los binarios release reciben dos variables por linker: version y sourceRef=GITHU
 Los scripts se guardan dentro del directorio temporal del ejecutable y se eliminan al volver al menú. El stdin/stdout/stderr se hereda para que Read-Host, read, sudo y las confirmaciones funcionen en la terminal original.
 
 El comando Unix usa bash <(curl -fsSL URL), no curl | bash: el pipe de stdin dejaría al TUI sin una terminal interactiva.
+
+### Microinteracciones del TUI
+- Donut ASCII 3D propio, animación desactivable con A y oculta en terminales angostas.
+- Auto-update: barra Pac-Man basada en bytes reales y Content-Length. Si no hay Content-Length, no mostrar porcentaje inventado.
+- Fastfetch es una referencia para un futuro diagnóstico, no una dependencia instalada por la app.
