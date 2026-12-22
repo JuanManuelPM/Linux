@@ -149,15 +149,17 @@ else:
     errors.append("preview/index.html has no inline script to validate")
 
 for required in (
-    'data-os="windows"',
-    'data-os="linux"',
-    'data-os="macos"',
-    'data-os="android"',
-    'data-size="desktop"',
-    'data-size="landscape"',
-    'data-size="portrait"',
+    'width:100vw',
+    'height:100dvh',
+    'grid-template-columns:minmax(250px',
+    'data-index="0"',
+    'ArrowDown',
+    'ArrowUp',
 ):
-    require(required in preview_html, f"Terminal preview is missing {required}")
+    require(required in preview_html, f"Full-screen preview is missing {required}")
+
+for forbidden in ('titlebar', 'device-wrap', 'data-os=', 'data-size=', 'minimizar', 'maximizar'):
+    require(forbidden not in preview_html, f"Obsolete outer UI remains in preview: {forbidden}")
 
 if (ROOT / "usb-builder").exists():
     errors.append("obsolete duplicate usb-builder directory still exists")
