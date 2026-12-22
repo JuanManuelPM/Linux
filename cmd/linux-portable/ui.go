@@ -11,26 +11,30 @@ import (
 
 var (
 	colorAccent = lipgloss.Color("#C7E8A0")
-	colorAccentSoft = lipgloss.Color("#8FAF72")
-	colorWarm = lipgloss.Color("#D9B98C")
-	colorMuted = lipgloss.Color("#788477")
+	colorWarm   = lipgloss.Color("#D9B98C")
+	colorMuted  = lipgloss.Color("#788477")
 	colorBright = lipgloss.Color("#E8EDE4")
-	colorPanel = lipgloss.Color("#151B17")
-	colorLine = lipgloss.Color("#29332C")
-	colorDim = lipgloss.Color("#AAB4A6")
+	colorLine   = lipgloss.Color("#29332C")
+	colorDim    = lipgloss.Color("#AAB4A6")
 )
 
 // renderMain draws one immersive application surface. There is deliberately no
 // fake terminal window, logo, window chrome, or decorative ASCII art.
 func renderMain(m model) string {
 	width, height := m.width, m.height
-	if width < 40 { width = 40 }
-	if height < 12 { height = 12 }
+	if width < 40 {
+		width = 40
+	}
+	if height < 12 {
+		height = 12
+	}
 
 	compact := width < 82 || height < 22
 	veryCompact := width < 56
 	items := m.items
-	if m.cursor >= len(items) { m.cursor = 0 }
+	if m.cursor >= len(items) {
+		m.cursor = 0
+	}
 
 	kicker := lipgloss.NewStyle().Foreground(colorMuted).Render("LINUX PORTABLE     /     CONTROL CENTER")
 	title := lipgloss.NewStyle().Foreground(colorBright).Bold(true).Render("¿Qué hacemos hoy?")
@@ -38,7 +42,9 @@ func renderMain(m model) string {
 	header := lipgloss.JoinVertical(lipgloss.Left, kicker, "", title, subtitle)
 
 	selected := platform.MenuItem{}
-	if len(items) > 0 { selected = items[m.cursor] }
+	if len(items) > 0 {
+		selected = items[m.cursor]
+	}
 
 	var navigation []string
 	for i, item := range items {
@@ -52,7 +58,8 @@ func renderMain(m model) string {
 		if !compact && i == m.cursor {
 			label += lipgloss.NewStyle().Foreground(colorMuted).Render("   " + item.Description)
 		}
-		navigation = append(navigation, lipgloss.NewStyle().Width(max(18, min(34, width/3))).Padding(0, 1).Render(label))
+		rowWidth := max(18, min(34, width/3))
+		navigation = append(navigation, lipgloss.NewStyle().Width(rowWidth).Padding(0, 1).Render(label))
 	}
 	nav := lipgloss.JoinVertical(lipgloss.Left, navigation...)
 
@@ -64,7 +71,8 @@ func renderMain(m model) string {
 
 	var content string
 	if compact {
-		content = lipgloss.JoinVertical(lipgloss.Left,
+		content = lipgloss.JoinVertical(
+			lipgloss.Left,
 			header,
 			"",
 			lipgloss.NewStyle().Foreground(colorLine).Render(strings.Repeat("─", max(12, width-4))),
@@ -80,11 +88,12 @@ func renderMain(m model) string {
 		)
 	} else {
 		leftWidth := min(38, width/3)
-		rightWidth := width-leftWidth-5
+		rightWidth := width - leftWidth - 5
 		nav = lipgloss.NewStyle().Width(leftWidth).Render(nav)
 		detail = lipgloss.NewStyle().Width(rightWidth).PaddingLeft(3).Render("│  " + strings.ReplaceAll(detail, "\n", "\n│  "))
 		main := lipgloss.JoinHorizontal(lipgloss.Top, nav, detail)
-		content = lipgloss.JoinVertical(lipgloss.Left,
+		content = lipgloss.JoinVertical(
+			lipgloss.Left,
 			header,
 			"",
 			lipgloss.NewStyle().Foreground(colorLine).Render(strings.Repeat("─", width-4)),
@@ -94,30 +103,45 @@ func renderMain(m model) string {
 			lipgloss.NewStyle().Foreground(colorLine).Render(strings.Repeat("─", width-4)),
 			"",
 			lipgloss.NewStyle().Foreground(colorMuted).Render("↑ ↓ / J K  MOVER       ENTER  ABRIR       Q  CERRAR"),
-			lipgloss.NewStyle().Foreground(colorMuted).Render(hostLabel(m.host)+"  ·  "+m.host.Arch+"  ·  v"+strings.TrimPrefix(m.version, "v")),
+			lipgloss.NewStyle().Foreground(colorMuted).Render(hostLabel(m.host) + "  ·  " + m.host.Arch + "  ·  v" + strings.TrimPrefix(m.version, "v")),
 		)
 	}
+
 	if veryCompact {
-		content = lipgloss.JoinVertical(lipgloss.Left, header, "", nav, "", detailTitle, detailDescription,
-			lipgloss.NewStyle().Foreground(colorMuted).Render("↑ ↓ MOVER   ENTER ABRIR   Q SALIR"))
+		content = lipgloss.JoinVertical(
+			lipgloss.Left,
+			header,
+			"",
+			nav,
+			"",
+			detailTitle,
+			detailDescription,
+			lipgloss.NewStyle().Foreground(colorMuted).Render("↑ ↓ MOVER   ENTER ABRIR   Q SALIR"),
+		)
 	}
 	return lipgloss.Place(width, height, lipgloss.Left, lipgloss.Top, content)
 }
 
 func menuAction(items []platform.MenuItem, index int) platform.Action {
-	if index < 0 || index >= len(items) { return platform.ActionExit }
+	if index < 0 || index >= len(items) {
+		return platform.ActionExit
+	}
 	return items[index].Action
 }
 
 func hostLabel(host hostInfo) string {
 	label := "Linux"
 	switch host.OS {
-	case "windows": label = "Windows"
-	case "darwin": label = "macOS"
+	case "windows":
+		label = "Windows"
+	case "darwin":
+		label = "macOS"
 	}
 	if host.Distro != "" {
 		label += " / " + strings.ToUpper(host.Distro)
-		if host.Version != "" { label += " " + host.Version }
+		if host.Version != "" {
+			label += " " + host.Version
+		}
 	}
 	return strings.ToUpper(label)
 }
