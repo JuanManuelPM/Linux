@@ -263,3 +263,7 @@ El comando Unix usa bash <(curl -fsSL URL), no curl | bash: el pipe de stdin dej
 - Donut ASCII 3D propio, animación desactivable con A y oculta en terminales angostas.
 - Auto-update: barra Pac-Man basada en bytes reales y Content-Length. Si no hay Content-Length, no mostrar porcentaje inventado.
 - Fastfetch es una referencia para un futuro diagnóstico, no una dependencia instalada por la app.
+
+### Limpieza ante cierres forzados
+
+El launcher escribe .owner.pid en su directorio temporal. El actualizador hace lo mismo en el directorio de la nueva versión y espera a que termine, evitando que el shell recupere el prompt mientras el TUI nuevo sigue leyendo el teclado. En el siguiente arranque, el launcher elimina solo directorios con prefijo propio, marcador PID válido y proceso dueño inexistente. Nunca limpia carpetas sin marcador. Los temporales de USB/Linux Setup se colocan dentro del directorio de la app.
