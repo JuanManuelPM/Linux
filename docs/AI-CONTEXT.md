@@ -43,7 +43,7 @@ No mezclar Prometeo ni otros proyectos personales en este repositorio.
 
 El README solo debe mostrar:
 - Windows PowerShell: `[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; & { irm https://raw.githubusercontent.com/JuanManuelPM/Linux/main/launcher/windows.ps1 | iex }`
-- Linux: `bash <(curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/launcher/unix.sh)`
+- Linux: `bash -c 'script=$(curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/launcher/unix.sh 2>/dev/null || wget -qO- https://raw.githubusercontent.com/JuanManuelPM/Linux/main/launcher/unix.sh) && [ -n "$script" ] && exec bash -c "$script"'`
 - macOS: el mismo launcher Unix.
 
 La consola temporal se descarga desde GitHub Releases, verifica SHA-256, ejecuta el binario y limpia el directorio temporal al cerrar. No requiere Go, Python ni instalar una aplicación. El botón de actualización consulta el último release, muestra su fecha, descarga el binario nuevo con progreso Pac-Man basado en bytes reales, verifica SHA-256 y relanza la aplicación desde otro directorio temporal.
@@ -257,7 +257,7 @@ Los binarios release reciben dos variables por linker: version y sourceRef=GITHU
 
 Los scripts se guardan dentro del directorio temporal del ejecutable y se eliminan al volver al menú. El stdin/stdout/stderr se hereda para que Read-Host, read, sudo y las confirmaciones funcionen en la terminal original.
 
-El comando Unix usa bash <(curl -fsSL URL), no curl | bash: el pipe de stdin dejaría al TUI sin una terminal interactiva.
+El comando Unix usa un bash -c con command substitution y luego exec bash -c; conserva stdin de terminal y permite comprobar el código de descarga. No usar curl | bash ni process substitution sin validar el estado de curl.
 
 ### Microinteracciones del TUI
 - Donut ASCII 3D propio, animación desactivable con A y oculta en terminales angostas.
