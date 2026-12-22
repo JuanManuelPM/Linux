@@ -39,7 +39,7 @@ bash <(curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/laun
 La aplicación funciona en macOS; preparar pendrives desde macOS todavía no está soportado.
 </details>
 
-<sub>La aplicación se descarga desde GitHub Releases, verifica SHA-256 y se ejecuta desde una carpeta temporal. Al cerrarla, esa carpeta se elimina. Requiere Internet. Si todavía no existe una release estable, el comando no podrá descargar el binario.</sub>
+<sub>La aplicación se descarga desde GitHub Releases, verifica SHA-256 y se ejecuta desde una carpeta temporal. Al cerrarla, esa carpeta se elimina; si el proceso se fuerza a cerrar, el siguiente inicio limpia únicamente sus temporales abandonados. Requiere Internet. Si todavía no existe una release estable, el comando no podrá descargar el binario.</sub>
 
 ---
 
