@@ -286,3 +286,16 @@ Antes de tocar una parte, abrir su documento específico:
 El índice no sustituye el código real. Leer la nota, inspeccionar implementación y verificar qué está efectivamente disponible.
 
 - Diseño y evolución de la TUI: docs/TERMINAL-DESIGN.md.
+
+
+## Web preview y sistema visual (2026-12-22)
+
+- `preview/index.html` es una preview interactiva de la TUI para iterar desde celular y desktop.
+- Reproduce los tokens y la jerarquía de Bubble Tea/Lip Gloss, y refleja las opciones reales de `internal/platform.MenuItems`.
+- Hosts disponibles en la preview: Windows, Linux, macOS y Android. Android es solo exploración visual; no existe binario Android/Termux soportado.
+- Tamaños de prueba: desktop, 738×332 landscape y 332×738 portrait. Son marcos visuales, no una promesa sobre la densidad real de un terminal móvil.
+- Los controles simulan navegación. No ejecutan scripts, no instalan Termux y no acceden a discos ni archivos.
+- La preview no sustituye la TUI Go ni se considera captura real. La validación final requiere ejecutar el binario en Windows Terminal, GNOME Terminal y macOS Terminal.
+- Contrato visual universal: `docs/AI-VISUAL-RULES.md`. Antes de cualquier trabajo UI, cada IA debe leerlo y seguir la escala 4/8/12/16/24/32/48 px, dejar 12 px bajo cada control y 16–24 px bajo grupos, probar portrait/landscape/desktop y atribuir GIFs/imágenes.
+- README y landing page se mantienen deliberadamente mínimos; los detalles viven en Extras y documentos especializados.
+- La URL canónica prevista de Pages es `https://juanmanuelpm.github.io/Linux/preview/`, pero Pages no está habilitado todavía. No presentarla como activa hasta comprobar un deployment exitoso. Para revisión inmediata se usa un visor externo apuntando a la rama de preview.
