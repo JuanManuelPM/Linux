@@ -64,7 +64,7 @@ func renderDonut(angle float64, width, height int) string {
 			zBuffer[index] = depth
 			shade := int(light * float64(len(shades)-1))
 			if shade >= len(shades) {
-				shade = len(shades)-1
+				shade = len(shades) - 1
 			}
 			pixels[index] = shades[shade]
 		}
