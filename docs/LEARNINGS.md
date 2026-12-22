@@ -55,3 +55,6 @@ Si se ejecuta curl URL | bash, Bash hereda el pipe como stdin y el binario hijo 
 
 ## L-018 · Fijar scripts al commit de la app
 Un binario release que descarga scripts desde main puede ejecutar código más nuevo que su propia versión. Inyectar sourceRef=GITHUB_SHA en el binario y descargar todos los scripts/configuración de ese commit. El fallback main solo aplica a ejecución manual.
+
+## L-019 · Animar no es fingir progreso
+El Pac-Man del updater se mueve según bytes reales descargados. No simular un porcentaje en acciones cuyo progreso no se puede medir. En esos casos usar una animación de espera sin porcentaje o mostrar etapas.
