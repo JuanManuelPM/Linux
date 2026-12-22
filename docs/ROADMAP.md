@@ -22,6 +22,7 @@ Los estados son conservadores. “Implementado” no significa “validado en ha
 - [x] Implementar donut ASCII 3D opcional y atajo A.
 - [x] Barra Pac-Man para descargas de actualización basada en bytes reales.
 - [x] Crear lanzadores temporales Windows y Unix con verificación SHA-256.
+- [x] Limpieza conservadora de temporales abandonados mediante PID marker.
 - [x] Crear workflow de releases multiplataforma.
 - [x] Delegar USB en los scripts canónicos y Linux Setup en install.sh.
 - [ ] CI y compilación real en Go 1.25.
