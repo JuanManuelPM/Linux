@@ -31,7 +31,9 @@ jobs:
           test -s ui/powershell/themes/default.psd1
           test -s ui/powershell/themes/minimal.psd1
           test -s ui/powershell/themes/matrix.psd1
-      - name: Repository documentation validation\n        run: python3 scripts/validate-repo.py\n      - name: PowerShell syntax
+      - name: Repository documentation validation
+        run: python3 scripts/validate-repo.py
+      - name: PowerShell syntax
         shell: pwsh
         run: |
           $script = Get-Content usb-preparer/windows/prepare.ps1 -Raw
