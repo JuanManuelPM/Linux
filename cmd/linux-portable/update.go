@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"net/url"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -136,16 +137,29 @@ func downloadVerified(ctx context.Context, release githubRelease, assetName, dir
 	return path, nil
 }
 
-func fetchBytes(ctx context.Context, url string, limit int64) ([]byte, error) {
-	if !strings.HasPrefix(url, "https://") {
-		return nil, errors.New("se rechazó una URL de descarga que no usa HTTPS")
+func fetchBytes(ctx context.Context, rawURL string, limit int64) ([]byte, error) {
+	parsed, err := url.Parse(rawURL)
+	if err != nil || parsed.Scheme != "https" || !strings.EqualFold(parsed.Hostname(), "github.com") ||
+		!strings.HasPrefix(parsed.Path, "/JuanManuelPM/Linux/releases/download/") {
+		return nil, errors.New("se rechazó una URL de release que no pertenece a GitHub/Linux")
 	}
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, rawURL, nil)
 	if err != nil {
 		return nil, err
 	}
 	req.Header.Set("User-Agent", "Linux-Portable-Terminal")
-	resp, err := (&http.Client{Timeout: 60 * time.Second}).Do(req)
+	client := &http.Client{
+		Timeout: 60 * time.Second,
+		CheckRedirect: func(next *http.Request, via []*http.Request) error {
+			host := strings.ToLower(next.URL.Hostname())
+			allowed := host == "github.com" || host == "release-assets.githubusercontent.com" || host == "objects.githubusercontent.com"
+			if next.URL.Scheme != "https" || !allowed || len(via) > 5 {
+				return errors.New("se rechazó una redirección de descarga no confiable")
+			}
+			return nil
+		},
+	}
+	resp, err := client.Do(req)
 	if err != nil {
 		return nil, err
 	}
