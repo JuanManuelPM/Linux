@@ -122,21 +122,12 @@ func downloadVerified(ctx context.Context, release githubRelease, assetName, dir
 	if err != nil {
 		return "", fmt.Errorf("no se pudo descargar checksums.txt: %w", err)
 	}
-	expected := ""
-	for _, line := range strings.Split(string(sumsData), "\n") {
-		fields := strings.Fields(line)
-		if len(fields) >= 2 && strings.TrimPrefix(fields[1], "*") == assetName {
-			expected = strings.ToLower(fields[0])
-			break
-		}
+	expected, err := parseChecksum(sumsData, assetName)
+	if err != nil {
+		return "", err
 	}
-	if len(expected) != 64 {
-		return "", errors.New("no hay SHA-256 válido para el binario")
-	}
-	sum := sha256.Sum256(binaryData)
-	actual := hex.EncodeToString(sum[:])
-	if actual != expected {
-		return "", errors.New("el SHA-256 del binario no coincide; se canceló la actualización")
+	if err := verifyChecksum(binaryData, expected); err != nil {
+		return "", err
 	}
 	path := filepath.Join(dir, assetName)
 	if err := os.WriteFile(path, binaryData, 0700); err != nil {
@@ -170,4 +161,32 @@ func fetchBytes(ctx context.Context, url string, limit int64) ([]byte, error) {
 		return nil, errors.New("el archivo supera el límite de descarga permitido")
 	}
 	return data, nil
+}
+
+func parseChecksum(data []byte, assetName string) (string, error) {
+	for _, line := range strings.Split(string(data), "\n") {
+		fields := strings.Fields(line)
+		if len(fields) >= 2 && strings.TrimPrefix(fields[1], "*") == assetName {
+			value := strings.ToLower(fields[0])
+			decoded, err := hex.DecodeString(value)
+			if err == nil && len(decoded) == sha256.Size {
+				return value, nil
+			}
+			return "", errors.New("checksum SHA-256 inválido para " + assetName)
+		}
+	}
+	return "", errors.New("no hay SHA-256 publicado para " + assetName)
+}
+
+func verifyChecksum(data []byte, expected string) error {
+	decoded, err := hex.DecodeString(strings.ToLower(expected))
+	if err != nil || len(decoded) != sha256.Size {
+		return errors.New("el SHA-256 esperado no tiene formato válido")
+	}
+	sum := sha256.Sum256(data)
+	actual := hex.EncodeToString(sum[:])
+	if actual != strings.ToLower(expected) {
+		return errors.New("el SHA-256 del binario no coincide; se canceló la actualización")
+	}
+	return nil
 }
