@@ -12,13 +12,17 @@ $WorkRoot = Join-Path $env:TEMP ("LinuxPortable-USB-" + [guid]::NewGuid().ToStri
 New-Item -ItemType Directory -Path $WorkRoot -Force | Out-Null
 try {
 $UiPath = Join-Path $WorkRoot "terminal.ps1"
-$UiUrl = "https://raw.githubusercontent.com/JuanManuelPM/Linux/main/ui/powershell/terminal.ps1"
+$sourceRef = $env:LINUX_PORTABLE_SOURCE_REF
+if ([string]::IsNullOrWhiteSpace($sourceRef)) { $sourceRef = "main" }
+if ($sourceRef -ne "main" -and $sourceRef -notmatch "^[a-f0-9]{40}$") { throw "Referencia de código no válida." }
+$RepoRaw = "https://raw.githubusercontent.com/JuanManuelPM/Linux/$sourceRef"
+$UiUrl = "$RepoRaw/ui/powershell/terminal.ps1"
 Invoke-WebRequest -UseBasicParsing -Uri $UiUrl -OutFile $UiPath -TimeoutSec 30
 if ((Get-Item -LiteralPath $UiPath).Length -lt 1000) { throw "El módulo visual descargado está incompleto." }
 $ThemeDir = Join-Path $WorkRoot "themes"
 New-Item -ItemType Directory -Force -Path $ThemeDir | Out-Null
 foreach ($themeName in @("default","minimal","matrix")) {
-    $themeUri = "https://raw.githubusercontent.com/JuanManuelPM/Linux/main/ui/powershell/themes/$themeName.psd1"
+    $themeUri = "$RepoRaw/ui/powershell/themes/$themeName.psd1"
     Invoke-WebRequest -UseBasicParsing -Uri $themeUri -OutFile (Join-Path $ThemeDir "$themeName.psd1") -TimeoutSec 30
 }
 . $UiPath
