@@ -20,6 +20,18 @@ esac
 ASSET="linux-portable-$PLATFORM-$ARCH"
 TEMP_BASE="${TMPDIR:-/tmp}"
 
+download() {
+  local url="$1" destination="$2" timeout="${3:-120}"
+  if command -v curl >/dev/null 2>&1 && curl -fLsS --retry 2 --connect-timeout 10 --max-time "$timeout" "$url" -o "$destination"; then
+    return 0
+  fi
+  if command -v wget >/dev/null 2>&1 && wget -q --timeout="$timeout" --tries=2 -O "$destination" "$url"; then
+    return 0
+  fi
+  printf 'No se pudo descargar desde GitHub. Revisá la conexión o la disponibilidad de curl/wget.\\n' >&2
+  return 1
+}
+
 cleanup_stale() {
   shopt -s nullglob
   for candidate in "$TEMP_BASE"/linux-portable.* "$TEMP_BASE"/linux-portable-update-*; do
@@ -44,8 +56,8 @@ trap 'exit 143' TERM
 printf '\n  LINUX PORTABLE\n'
 printf '  Preparando tu espacio temporal...\n\n'
 
-curl -fLsS --retry 2 --connect-timeout 10 --max-time 180 "$RELEASE_BASE/$ASSET" -o "$TMP_DIR/$ASSET"
-curl -fLsS --retry 2 --connect-timeout 10 --max-time 30 "$RELEASE_BASE/checksums.txt" -o "$TMP_DIR/checksums.txt"
+download "$RELEASE_BASE/$ASSET" "$TMP_DIR/$ASSET" 180 || exit 6
+download "$RELEASE_BASE/checksums.txt" "$TMP_DIR/checksums.txt" 30 || exit 6
 
 EXPECTED="$(awk -v asset="$ASSET" '$2 == asset || $2 == "*" asset { print tolower($1); exit }' "$TMP_DIR/checksums.txt")"
 if [[ ! "$EXPECTED" =~ ^[a-f0-9]{64}$ ]]; then
