@@ -20,13 +20,13 @@ a{color:#b8d8ff}.note{font-size:.9rem;color:#999}
 <h2>01 / Preparar el pendrive desde Windows</h2>
 <p>PowerShell (el script solicita elevación automáticamente). Requiere Gpg4win. El comando descarga el script y lo abre para inspección. Al cerrar el Bloc de notas, solicita permisos de administrador. Requiere Gpg4win (GnuPG) instalado y disponible como gpg.exe.</p>
 <code>Invoke-WebRequest -Uri https://raw.githubusercontent.com/JuanManuelPM/Linux/main/usb-preparer/windows/prepare.ps1 -OutFile prepare.ps1; notepad .\prepare.ps1; .\prepare.ps1</code>
-<p class="note">La primera instalación de Ventoy borra el USB seleccionado. Revisá el script y hacé copia de seguridad. El script está validado sintácticamente, pero todavía falta probarlo en un pendrive físico antes de considerarlo certificado.</p>
+<p class="note">Windows 10 (1809+) de 64 bits o Windows 11. La primera instalación de Ventoy borra el USB seleccionado. Elegí con cuidado y confirmá el número de serie. Falta la prueba física en hardware real.</p>
 <p><a href="https://github.com/JuanManuelPM/Linux/tree/main/usb-preparer">Documentación del USB Preparer</a></p>
 </section>
 <section class="panel">
 <h2>02 / Preparar el pendrive desde Linux</h2>
-<p>Terminal Bash. Requiere curl, GnuPG, jq, lsblk y sudo.</p>
-<code>curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/usb-preparer/linux/prepare.sh -o prepare.sh &amp;&amp; less prepare.sh &amp;&amp; bash prepare.sh</code>
+<p>Terminal Bash. El script instala dependencias faltantes automáticamente con el gestor de paquetes compatible.</p>
+<code>bash &lt;(curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/usb-preparer/linux/prepare.sh)</code>
 <p class="note">La primera instalación de Ventoy borra el USB seleccionado.</p>
 </section>
 <section class="panel">
@@ -35,5 +35,6 @@ a{color:#b8d8ff}.note{font-size:.9rem;color:#999}
 <code>curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/install.sh -o linux-portable-install.sh &amp;&amp; less linux-portable-install.sh &amp;&amp; bash linux-portable-install.sh</code>
 <p><a href="https://github.com/JuanManuelPM/Linux">Repositorio y documentación completa</a></p>
 </section>
-<p class="note">Debian Stable se actualiza con el tiempo. La ISO se verifica mediante firma OpenPGP de SHA512SUMS y SHA-512. Windows/Linux tienen scripts de preparación; macOS aún no tiene flasheo automatizado. Los scripts deben probarse en hardware antes de considerarlos certificados.</p>
+<section class="panel"><h2>macOS</h2><p>Sin automatización de flasheo en esta versión. No se ofrece un comando que pueda borrar un disco usando un método alternativo no probado.</p></section>
+<p class="note">Debian Stable se actualiza con el tiempo. La ISO se verifica mediante firma OpenPGP de SHA512SUMS y SHA-512. Windows/Linux tienen bootstrap de dependencias; macOS aún no está soportado. Falta la prueba física de escritura y arranque.</p>
 </body></html>
