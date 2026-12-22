@@ -81,3 +81,13 @@ func TestRunRemoteScriptRejectsInvalidPinnedRef(t *testing.T) {
 		t.Fatal("invalid source ref must be rejected before network access")
 	}
 }
+
+func TestPacmanBarKeepsWidthAndMovesAcrossPellets(t *testing.T) {
+	bar := pacmanBar(4, 10)
+	if len(bar) != 10 || bar[4] != 'C' || bar[5] != '.' {
+		t.Fatalf("unexpected Pac-Man bar: %q", bar)
+	}
+	if got := pacmanBar(99, 10); len(got) != 10 || got[9] != 'C' {
+		t.Fatalf("bar should clamp at the final cell: %q", got)
+	}
+}
