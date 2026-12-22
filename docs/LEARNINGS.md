@@ -58,3 +58,6 @@ Un binario release que descarga scripts desde main puede ejecutar código más n
 
 ## L-019 · Animar no es fingir progreso
 El Pac-Man del updater se mueve según bytes reales descargados. No simular un porcentaje en acciones cuyo progreso no se puede medir. En esos casos usar una animación de espera sin porcentaje o mostrar etapas.
+
+## L-020 · Un cierre forzado puede saltarse finally/defer
+La limpieza normal usa finally/trap/defer. Para cierres de consola o procesos terminados a la fuerza, cada carpeta temporal propia lleva .owner.pid; el siguiente launcher elimina solo carpetas con prefijo y marcador cuyo PID ya no existe. Las acciones delegadas deben escribir dentro del directorio temporal de la app.
