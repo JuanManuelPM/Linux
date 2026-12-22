@@ -23,7 +23,7 @@
 ### Historial de sesiones
 
 - Ubicación: docs/sessions/.
-- Un archivo nuevo por sesión significativa de IA.
+- Un archivo nuevo por cada chat de trabajo sobre el repositorio, incluso si no hubo cambios de código.
 - Nombre: YYYY-MM-DD-HHMM-area.md, hora local America/Argentina/Buenos_Aires.
 - No sobrescribir registros anteriores.
 - Cada nota incluye objetivo, resumen, estado, cambios, evidencia, decisiones, pendientes, riesgos y commit.
