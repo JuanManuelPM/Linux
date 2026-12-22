@@ -23,7 +23,7 @@ Abrí PowerShell y pegá:
 Abrí una terminal y pegá:
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/launcher/unix.sh)
+bash -c 'script=$(curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/launcher/unix.sh 2>/dev/null || wget -qO- https://raw.githubusercontent.com/JuanManuelPM/Linux/main/launcher/unix.sh) && [ -n "$script" ] && exec bash -c "$script"'
 ```
 </details>
 
@@ -33,7 +33,7 @@ bash <(curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/laun
 Abrí Terminal y pegá:
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/launcher/unix.sh)
+bash -c 'script=$(curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/launcher/unix.sh 2>/dev/null || wget -qO- https://raw.githubusercontent.com/JuanManuelPM/Linux/main/launcher/unix.sh) && [ -n "$script" ] && exec bash -c "$script"'
 ```
 
 La aplicación funciona en macOS; preparar pendrives desde macOS todavía no está soportado.
