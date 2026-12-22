@@ -2,6 +2,11 @@
 
 Antes de trabajar, leé: docs/AI-CONTEXT.md, docs/DECISIONS.md, docs/LEARNINGS.md, docs/ROADMAP.md y la nota del proyecto afectado dentro de docs/projects/.
 
+Antes de cualquier cambio visual o de interfaz, leé también:
+- docs/AI-VISUAL-RULES.md
+- docs/WEB-PREVIEW.md si trabajás en la preview web.
+- docs/TERMINAL-DESIGN.md si trabajás en la TUI.
+
 ## Protocolo obligatorio
 
 - Inspeccioná archivos reales e historial reciente. No confíes ciegamente en recuerdos, README ni respuestas anteriores.
@@ -20,6 +25,19 @@ Antes de trabajar, leé: docs/AI-CONTEXT.md, docs/DECISIONS.md, docs/LEARNINGS.m
 - No prometas soporte de un sistema operativo o distribución sin implementación y pruebas.
 - No presentes renders como capturas reales. Atribuí las referencias externas.
 - No ofrezcas opciones instalables sin código, configuración y pruebas.
+- No uses imágenes/GIFs sin fuente, autor/proyecto y licencia o condiciones de uso identificables.
+- No simules una acción de sistema operativo en la preview como si se hubiera ejecutado.
+
+## Reglas de diseño
+
+- Seguí docs/AI-VISUAL-RULES.md como contrato visual universal.
+- Usá escala de espaciado de 4 px: 4, 8, 12, 16, 24, 32 y 48.
+- Dejá al menos 12 px debajo de cada control interactivo y 16–24 px debajo de un grupo de controles.
+- Mantené la misma paleta, jerarquía y lenguaje visual entre web y TUI.
+- Probá celular portrait, celular landscape y desktop.
+- En la TUI, respetá la cuadrícula real de caracteres; no reemplazarla por tarjetas web.
+- En móvil, no crear scroll horizontal; botones touch de al menos 40 px, preferible 44 px.
+- La preview web debe reflejar el menú Go real y declarar que es simulación.
 
 ## Al modificar código
 
@@ -46,12 +64,9 @@ La memoria del proyecto vive en GitHub. Si encontrás contradicciones, registral
 - USB Preparer sigue siendo la única implementación USB; no copiar su lógica dentro del TUI.
 - No borrar ni cambiar la caché ISO al cerrar la app.
 - No publicar un release ni hacer merge a main sin autorización explícita.
-
 - Cada binario de release debe llevar sourceRef con el SHA completo del commit desde el que se construyó. Los scripts delegados se descargan desde raw.githubusercontent.com/<repo>/<sourceRef>/..., nunca desde main cuando se ejecuta una release. Mantener el fallback main solo para ejecución manual de scripts.
 - El comando Unix público usa bash -c con command substitution y exec bash -c para conservar stdin TTY y comprobar el resultado de descarga; no cambiarlo por curl | bash.
 - Los scripts delegados se guardan dentro del directorio temporal del binario, se ejecutan con stdin/stdout/stderr heredados y se eliminan al terminar.
-
-- Si no podés leer el repositorio o un archivo requerido, detenerte y decirlo; pedir el contenido. Nunca afirmar que leíste archivos que no pudiste recuperar ni reconstruir decisiones desde memoria de chat.
 - La limpieza de temporales abandonados solo puede borrar directorios con prefijo propio, marcador .owner.pid válido y proceso dueño inexistente. Nunca borrar temporales sin marcador ni carpetas genéricas del sistema.
 - La actualización debe esperar a que la nueva instancia termine para no devolver el control de teclado al shell mientras otro TUI sigue activo.
 - Al agregar una nota nueva en docs/projects/, actualizar en el mismo cambio README.md (Extras), index.html (Extras) y docs/AI-CONTEXT.md. scripts/validate-repo.py comprueba que ninguna nota quede huérfana.
