@@ -143,7 +143,7 @@ Alternativas:
 - Noto Core.
 - Noto Emoji.
 - Font Awesome.
-- Bash como shell habitual del entorno.
+- Bash como lenguaje de los scripts del proyecto; el instalador no cambia la shell de inicio de sesión del usuario.
 
 ### Referencias / alternativas
 - FiraMono Nerd y otras Nerd Fonts: referencia externa, no instaladas por el perfil actual.
