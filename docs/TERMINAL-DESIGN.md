@@ -17,6 +17,8 @@ En la rama feat/temporary-terminal-launcher:
 - internal/platform/ limita acciones por host y mapea assets.
 - launcher/windows.ps1 y launcher/unix.sh crean directorio temporal único, descargan el binario y checksums.txt, verifican SHA-256, ejecutan y limpian.
 - .github/workflows/release.yml compila Windows amd64, Linux amd64/arm64 y macOS amd64/arm64 al crear tags v*.
+- Cada binario incorpora sourceRef=GITHUB_SHA y delega scripts del mismo commit inmutable.
+- Los scripts se descargan a un temporal junto al ejecutable y se ejecutan con stdin/stdout/stderr heredados.
 - La app delega USB en usb-preparer/ y setup en install.sh.
 - El menú solo habilita USB Windows/Linux, guía Debian, Setup Debian 13, Update, Notes y Exit.
 - El auto-updater compara la versión, descarga el binario de release, verifica checksum y lanza un nuevo proceso desde otra carpeta temporal.
