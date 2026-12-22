@@ -35,4 +35,4 @@ El README apunta a GitHub Releases. Los comandos públicos no funcionan hasta qu
 
 Cada binario incorpora el SHA del commit que lo construyó. La app descarga scripts auxiliares de ese commit, no de main. La opción Update consulta la release latest, muestra su fecha y verifica el binario con checksums.txt antes de relanzarlo.
 
-No crear tags desde ramas de prueba. No convertir una release candidata en latest sin pruebas funcionales de los launchers.
+El workflow rechaza tags que no sean vMAJOR.MINOR.PATCH o cuyo commit no sea ancestro de main. No crear tags desde ramas de prueba. No convertir una release candidata en latest sin pruebas funcionales de los launchers.
