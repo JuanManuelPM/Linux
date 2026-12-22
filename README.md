@@ -88,7 +88,7 @@ Si mi pedido contradice una decisión documentada, explicá el conflicto, propon
 - **Buscar actualizaciones:** consulta GitHub Releases, verifica SHA-256 y abre la versión nueva.
 - **Notas y proyectos:** abre este repositorio.
 
-La app no se instala en el sistema. La caché verificada de la ISO Debian sí se conserva intencionalmente para evitar volver a descargar varios gigabytes.
+La app no se instala en el sistema. La caché verificada de la ISO Debian sí se conserva intencionalmente para evitar volver a descargar varios gigabytes. La acción USB puede instalar Gpg4win en Windows si falta GnuPG y dependencias del sistema en Linux; esas dependencias sí permanecen.
 </details>
 
 <details>
