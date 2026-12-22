@@ -1,44 +1,46 @@
-# Instalación paso a paso
+# Instalar y configurar
 
-## A. Preparar el pendrive
+Linux Portable separa tres operaciones. No son intercambiables.
 
-1. Descargá Debian 13 (Trixie) desde https://www.debian.org/distrib/.
-2. Elegí la imagen oficial **amd64 netinst** para una PC Intel/AMD de 64 bits. Si tu equipo usa ARM, necesitás la arquitectura correspondiente.
-3. Descargá también el archivo SHA-512 publicado junto a la ISO.
-4. En Windows, abrí PowerShell en la carpeta de descargas y ejecutá:
-   `Get-FileHash .\debian-13.*-amd64-netinst.iso -Algorithm SHA512`
-   Compará el resultado completo con el SHA-512 oficial. Si no coincide, no uses esa ISO.
-5. Flasheá con Rufus o balenaEtcher. El pendrive de instalación se borrará.
-6. Arrancá desde el USB e instalá Debian normalmente.
+## 1. Preparar el pendrive
 
-## B. Instalar Debian
+Usá el comando correspondiente al sistema anfitrión en el [README principal](../README.md). El preparador usa Ventoy y una ISO oficial Debian Stable DVD-1 amd64. Verifica firma OpenPGP del manifiesto, SHA-512 de la ISO y checksum del paquete Ventoy.
 
-- Para una PC común Intel/AMD, elegí amd64.
-- Conectate a una red confiable durante la instalación si usás netinst.
-- Creá un usuario normal y una contraseña robusta.
-- Para un sistema liviano, podés desmarcar GNOME/KDE y dejar las utilidades estándar. Si preferís un escritorio de rescate, podés dejar Xfce; el instalador agrega i3.
-- Instalá el cargador de arranque en el disco interno correcto, no en otro disco por accidente.
-- Activá cifrado de disco durante el instalador si necesitás proteger datos ante pérdida o robo. No es algo que el script pueda activar retroactivamente sin reinstalar.
+La primera instalación de Ventoy borra el USB. El programa muestra los discos y exige confirmación exacta con el serial. No instala Debian en el disco interno.
 
-## C. Ejecutar Linux Portable
+## 2. Instalar Debian normalmente
 
-Después del primer inicio:
-1. Abrí Firefox/terminal.
-2. Comprobá que tu usuario tenga sudo.
-3. Visitá https://github.com/JuanManuelPM/Linux
-4. Revisá el script `install.sh`.
-5. Ejecutá:
+1. Arrancá desde el pendrive.
+2. Elegí la ISO Debian en el menú de Ventoy.
+3. Instalá Debian normalmente en la PC de destino.
+4. Elegí arquitectura compatible y particionado con atención.
+5. Creá un usuario normal.
+6. Activá cifrado durante la instalación si lo necesitás. No se agrega retroactivamente con el script de Linux Portable.
+
+El modo de instalación automática/dual-boot desde el propio proyecto todavía no existe. No asumir que el USB Preparer puede reducir NTFS o instalar en discos internos.
+
+## 3. Configurar Debian existente
+
+Después del primer inicio, conectate a Internet, comprobá que tu usuario tenga sudo y revisá el script. Ejecutá:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/install.sh -o linux-portable-install.sh && less linux-portable-install.sh && bash linux-portable-install.sh
 ```
 
-Confirmá cuando el instalador muestre el sistema detectado. Al terminar, cerrá sesión y elegí i3 en el selector de escritorio.
+El script actual:
+- acepta Debian 13;
+- exige usuario normal y confirmación;
+- instala paquetes desde los repositorios APT configurados;
+- respalda la configuración i3 anterior;
+- descarga la configuración i3 versionada desde GitHub;
+- no particiona ni formatea discos.
 
-## ¿Tor o VPN antes de conectarse?
+Todavía no es un actualizador declarativo completo: no muestra diff, no administra propiedad de todos los archivos, no limpia componentes retirados ni ofrece rollback transaccional.
 
-No son requisitos para instalar Debian. Tor sirve para ciertos objetivos de anonimato y una VPN cifra el tráfico entre el equipo y el proveedor VPN, pero ninguna reemplaza HTTPS, actualizaciones o verificación de firmas. No instales una VPN desconocida solo por instalar Linux.
+## Seguridad y red
 
-## Alcance actual
+Tor o VPN no son requisitos de instalación. Usá HTTPS, firmas, checksums y actualizaciones del sistema. No ejecutes scripts remotos sin entender qué hacen.
 
-El instalador configura un escritorio inicial y herramientas comunes. IA local, RAG, sincronización de modelos y un agente router todavía no están implementados. No uses esta versión como instalador offline.
+## Estado
+
+La validación sintáctica/CI no sustituye pruebas en VM ni hardware físico. Consultá [TESTING.md](TESTING.md), [SECURITY.md](SECURITY.md) y el [roadmap](ROADMAP.md) para conocer qué falta.
