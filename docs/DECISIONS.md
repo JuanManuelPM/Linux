@@ -58,3 +58,6 @@ Cada binario contiene sourceRef=GITHUB_SHA. Los scripts auxiliares se descargan 
 
 ## D-019 · Process substitution conserva el TTY
 El comando Linux/macOS público es bash <(curl -fsSL URL), no curl | bash. El segundo deja stdin del proceso hijo conectado al pipe de descarga y rompe los menús interactivos. Los scripts delegados se descargan a un archivo temporal y se ejecutan con stdin de terminal heredado.
+
+## D-020 · Progreso visual solo con bytes reales
+La actualización de la app usa una barra Pac-Man basada en bytes leídos y Content-Length. Si el servidor no informa tamaño, no inventar porcentaje. La animación del donut es decorativa y puede desactivarse.
