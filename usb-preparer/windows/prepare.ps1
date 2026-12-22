@@ -15,7 +15,7 @@ $base = "https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/"
 $html = (Invoke-WebRequest -Uri $base -UseBasicParsing).Content
 $names = [regex]::Matches($html,'href="(debian-[0-9.]+-amd64-netinst\.iso)"') | ForEach-Object { $_.Groups[1].Value }
 if (-not $names) { Abort "No se encontró una ISO netinst oficial en Debian Stable." }
-$isoName = $names | Sort-Object -Descending | Select-Object -First 1
+$isoName = $names | Sort-Object { [version]([regex]::Match($_,"[0-9.]+").Value) } -Descending | Select-Object -First 1
 $sums = Join-Path $Work "SHA512SUMS"
 $sig = Join-Path $Work "SHA512SUMS.sign"
 Invoke-WebRequest ($base+"SHA512SUMS") -OutFile $sums
@@ -85,9 +85,18 @@ Start-Sleep -Seconds 8
 $volume = Get-Partition -DiskNumber $disk.Number -ErrorAction SilentlyContinue | Get-Volume -ErrorAction SilentlyContinue | Where-Object FileSystemLabel -eq "Ventoy" | Select-Object -First 1
 if (-not $volume -or -not $volume.DriveLetter) { Abort "No se pudo montar la partición Ventoy." }
 $dest = "$($volume.DriveLetter):\ISO"
-New-Item -ItemType Directory -Force -Path $dest | Out-Null
+$meta = "$($volume.DriveLetter):\LINUX-PORTABLE"
+New-Item -ItemType Directory -Force -Path $dest,$meta | Out-Null
 $usbIso = Join-Path $dest $isoName
 Copy-Item -LiteralPath $iso -Destination $usbIso -Force
 if ((Hash $usbIso "SHA512") -ne $expected) { Abort "La lectura de verificación desde el pendrive falló." }
+@"
+Linux Portable USB
+Debian ISO: ISO/$isoName
+SHA512: $expected
+Debian SHA512SUMS signature: verified
+Ventoy release: $($release.tag_name)
+Prepared: $(Get-Date -Format o)
+"@ | Set-Content -Encoding UTF8 (Join-Path $meta "MANIFEST.txt")
 Write-Host "`nPASS: USB preparado y el ISO quedó guardado en ISO\$isoName" -ForegroundColor Green
 Write-Host "En el próximo uso de este mismo pendrive no hace falta descargar ni flashear de nuevo."
