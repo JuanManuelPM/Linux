@@ -1,0 +1,84 @@
+#requires -RunAsAdministrator
+$ErrorActionPreference = "Stop"
+$ProgressPreference = "SilentlyContinue"
+$Cache = Join-Path $env:LOCALAPPDATA "LinuxPortable\ISO"
+$Work = Join-Path $env:TEMP "LinuxPortable-Ventoy"
+New-Item -ItemType Directory -Force -Path $Cache,$Work | Out-Null
+function Abort([string]$m) { throw $m }
+function Hash([string]$p,[string]$a) { (Get-FileHash -LiteralPath $p -Algorithm $a).Hash.ToLowerInvariant() }
+
+Write-Host "LINUX PORTABLE USB PREPARER" -ForegroundColor Cyan
+if (-not (Get-Command gpg.exe -ErrorAction SilentlyContinue)) { Abort "Instalá Gpg4win antes de continuar." }
+
+# Debian Stable directory: resolve the current amd64 netinst filename.
+$base = "https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/"
+$html = (Invoke-WebRequest -Uri $base -UseBasicParsing).Content
+$names = [regex]::Matches($html,'href="(debian-[0-9.]+-amd64-netinst\.iso)"') | ForEach-Object { $_.Groups[1].Value }
+if (-not $names) { Abort "No se encontró una ISO netinst oficial en Debian Stable." }
+$isoName = $names | Sort-Object -Descending | Select-Object -First 1
+$sums = Join-Path $Work "SHA512SUMS"
+$sig = Join-Path $Work "SHA512SUMS.sign"
+Invoke-WebRequest ($base+"SHA512SUMS") -OutFile $sums
+Invoke-WebRequest ($base+"SHA512SUMS.sign") -OutFile $sig
+& gpg.exe --keyserver hkps://keyring.debian.org --recv-keys 0x6294BE9B
+if ($LASTEXITCODE -ne 0) { Abort "No se pudo obtener la clave pública Debian." }
+$fpr = (& gpg.exe --with-colons --fingerprint 0x6294BE9B) -join "`n"
+if ($fpr -notmatch "DF9B9C49EAA929842584358D76DA87E80D6294BE9B") { Abort "Huella de clave Debian incorrecta." }
+& gpg.exe --verify $sig $sums
+if ($LASTEXITCODE -ne 0) { Abort "La firma de SHA512SUMS no es válida." }
+$sumLine = Get-Content $sums | Where-Object { $_ -match ("\s"+[regex]::Escape($isoName)+"$") } | Select-Object -First 1
+if (-not $sumLine) { Abort "El ISO no aparece en el manifiesto firmado." }
+$expected = (($sumLine -split '\s+')[0]).ToLowerInvariant()
+$iso = Join-Path $Cache $isoName
+if (-not (Test-Path $iso)) { Write-Host "Descargando $isoName..."; Invoke-WebRequest ($base+$isoName) -OutFile $iso }
+if ((Hash $iso "SHA512") -ne $expected) { Remove-Item $iso -Force; Abort "SHA-512 incorrecto. ISO descartada." }
+Write-Host "ISO Debian verificada: $isoName" -ForegroundColor Green
+
+# Download official Ventoy Windows package and require its release checksum.
+$release = Invoke-RestMethod "https://api.github.com/repos/ventoy/Ventoy/releases/latest"
+$zipAsset = $release.assets | Where-Object { $_.name -match '^ventoy-[0-9.]+-windows\.zip$' } | Select-Object -First 1
+$sumAsset = $release.assets | Where-Object { $_.name -eq 'sha256.txt' } | Select-Object -First 1
+if (-not $zipAsset -or -not $sumAsset) { Abort "Release de Ventoy sin ZIP Windows o checksum." }
+$zip = Join-Path $Work $zipAsset.name
+$ventoySums = Join-Path $Work "ventoy-sha256.txt"
+Invoke-WebRequest $zipAsset.browser_download_url -OutFile $zip
+Invoke-WebRequest $sumAsset.browser_download_url -OutFile $ventoySums
+$ventoyLine = Get-Content $ventoySums | Where-Object { $_ -match [regex]::Escape($zipAsset.name) } | Select-Object -First 1
+if (-not $ventoyLine) { Abort "Ventoy no publicó checksum para el ZIP." }
+$ventoyHash = (($ventoyLine -split '\s+')[0]).ToLowerInvariant()
+if ((Hash $zip "SHA256") -ne $ventoyHash) { Abort "SHA-256 de Ventoy incorrecto." }
+
+$disks = @(Get-Disk | Where-Object { $_.BusType -eq "USB" -and -not $_.IsBoot -and -not $_.IsSystem })
+if (-not $disks) { Abort "No se detectaron pendrives USB elegibles." }
+Write-Host "`nPENDRIVES DETECTADOS" -ForegroundColor Cyan
+$disks | Format-Table Number,FriendlyName,SerialNumber,BusType,@{N="GB";E={[math]::Round($_.Size/1GB,1)}}
+$number = Read-Host "Número físico del pendrive"
+if ($number -notmatch '^\d+$') { Abort "Número inválido." }
+$disk = $disks | Where-Object Number -eq ([int]$number) | Select-Object -First 1
+if (-not $disk -or [string]::IsNullOrWhiteSpace([string]$disk.SerialNumber)) { Abort "Dispositivo no válido o sin serial." }
+if ($disk.Size -lt 8GB) { Abort "Se requiere un pendrive de al menos 8 GB." }
+$ventoyPresent = @(Get-Partition -DiskNumber $disk.Number -ErrorAction SilentlyContinue | Get-Volume -ErrorAction SilentlyContinue | Where-Object FileSystemLabel -eq "Ventoy").Count -gt 0
+$mode = if ($ventoyPresent) { "/U" } else { "/I" }
+if ($mode -eq "/I") { Write-Host "ATENCIÓN: la primera instalación borra todo el pendrive." -ForegroundColor Red }
+$confirmation = "ERASE-" + ([string]$disk.SerialNumber).Trim()
+Write-Host "Destino: $($disk.FriendlyName), $([math]::Round($disk.Size/1GB,1)) GB, serial $($disk.SerialNumber)"
+if ((Read-Host "Escribí exactamente $confirmation") -cne $confirmation) { Abort "Confirmación incorrecta." }
+
+Expand-Archive -LiteralPath $zip -DestinationPath $Work -Force
+$exe = Get-ChildItem $Work -Filter "Ventoy2Disk.exe" -Recurse | Select-Object -First 1
+if (-not $exe) { Abort "No se encontró Ventoy2Disk.exe." }
+Push-Location $exe.DirectoryName
+try {
+    & $exe.FullName VTOYCLI $mode "/PhyDrive:$($disk.Number)" /GPT
+    if ($LASTEXITCODE -ne 0) { Abort "Ventoy falló con código $LASTEXITCODE." }
+} finally { Pop-Location }
+Start-Sleep -Seconds 8
+$volume = Get-Partition -DiskNumber $disk.Number -ErrorAction SilentlyContinue | Get-Volume -ErrorAction SilentlyContinue | Where-Object FileSystemLabel -eq "Ventoy" | Select-Object -First 1
+if (-not $volume -or -not $volume.DriveLetter) { Abort "No se pudo montar la partición Ventoy." }
+$dest = "$($volume.DriveLetter):\ISO"
+New-Item -ItemType Directory -Force -Path $dest | Out-Null
+$usbIso = Join-Path $dest $isoName
+Copy-Item -LiteralPath $iso -Destination $usbIso -Force
+if ((Hash $usbIso "SHA512") -ne $expected) { Abort "La lectura de verificación desde el pendrive falló." }
+Write-Host "`nPASS: USB preparado y el ISO quedó guardado en ISO\$isoName" -ForegroundColor Green
+Write-Host "En el próximo uso de este mismo pendrive no hace falta descargar ni flashear de nuevo."
