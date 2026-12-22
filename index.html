@@ -141,14 +141,14 @@
             <div><h3>Linux</h3><small>Bash · amd64 / arm64</small></div>
             <button type="button" data-copy="linux-command">Copiar comando</button>
           </div>
-          <pre><code id="linux-command">bash <(curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/launcher/unix.sh)</code></pre>
+          <pre><code id="linux-command">bash -c 'script=$(curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/launcher/unix.sh 2>/dev/null || wget -qO- https://raw.githubusercontent.com/JuanManuelPM/Linux/main/launcher/unix.sh) && [ -n "$script" ] && exec bash -c "$script"'</code></pre>
         </article>
         <article class="command">
           <div class="command-top">
             <div><h3>macOS</h3><small>Terminal · Intel / Apple Silicon</small></div>
             <button type="button" data-copy="mac-command">Copiar comando</button>
           </div>
-          <pre><code id="mac-command">bash <(curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/launcher/unix.sh)</code></pre>
+          <pre><code id="mac-command">bash -c 'script=$(curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/launcher/unix.sh 2>/dev/null || wget -qO- https://raw.githubusercontent.com/JuanManuelPM/Linux/main/launcher/unix.sh) && [ -n "$script" ] && exec bash -c "$script"'</code></pre>
         </article>
       </div>
       <p class="note">La consola necesita Internet para descargar la versión actual. Si todavía no existe una release estable, el comando no podrá descargar el binario. macOS puede abrir la aplicación, pero la preparación automatizada de USB todavía no está soportada.</p>
