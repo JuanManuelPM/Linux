@@ -15,27 +15,27 @@ Este subproyecto prepara un pendrive multiboot con **Ventoy + Debian Stable DVD-
 
 ## Comandos
 
-**Windows 10/11:** abrí PowerShell (el script solicita elevación automáticamente), inspeccioná el script y ejecutá:
+**Windows 10/11 x64:** no instales nada manualmente. Abrí PowerShell y pegá esta única línea. El lanzador descarga el script desde este repositorio y lo ejecuta con la política de ejecución limitada a ese proceso:
 
 ```powershell
-$p = "$env:TEMP\linux-usb-preparer.ps1"; Invoke-WebRequest -UseBasicParsing -Uri https://raw.githubusercontent.com/JuanManuelPM/Linux/main/usb-preparer/windows/prepare.ps1 -OutFile $p; notepad $p; & $p
+$p="$env:TEMP\LinuxPortable-USB.ps1"; Invoke-WebRequest -UseBasicParsing -Uri https://raw.githubusercontent.com/JuanManuelPM/Linux/main/usb-preparer/windows/prepare.ps1 -OutFile $p; powershell.exe -NoProfile -ExecutionPolicy Bypass -File $p
 ```
 
-**Linux:** abrí una terminal, inspeccioná el script y ejecutá:
+El script solicita elevación cuando la necesita, instala Gpg4win automáticamente si falta y luego verifica la firma de Debian. Requiere Windows 10 versión 1809 o posterior, 64 bits e Internet. No requiere que instales Gpg4win ni descargues archivos manualmente.
+
+**Linux:** abrí una terminal y pegá esta única línea. El script instala dependencias faltantes con el gestor de paquetes compatible (APT, DNF, Pacman o Zypper):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/usb-preparer/linux/prepare.sh -o prepare.sh
-less prepare.sh
-bash prepare.sh
+bash <(curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/usb-preparer/linux/prepare.sh)
 ```
 
 ## Compatibilidad
 
 | Sistema anfitrión | Estado |
 |---|---|
-| Windows 10/11 x64 | Script PowerShell publicado; requiere administrador y Gpg4win |
-| Linux x86_64 | Script Bash publicado; requiere curl, gpg, jq, lsblk, udisksctl (para montaje) y sudo |
-| macOS | Sin flasheo automatizado en esta versión. Descargar/verificar y usar herramienta gráfica; Ventoy no publica instalador nativo oficial para macOS |
+| Windows 10 (1809+) / 11 x64 | Automatizado; instala Gpg4win si falta y solicita administrador |
+| Linux x86_64 | Automatizado; instala dependencias con APT, DNF, Pacman o Zypper; requiere sudo |
+| macOS | No soportado todavía. No hay un instalador oficial de Ventoy para macOS en este flujo; no se ejecuta un flasheo alternativo a ciegas |
 
 ## Uso repetido
 
