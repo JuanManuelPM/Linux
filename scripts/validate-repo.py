@@ -91,7 +91,7 @@ linux_usb = read("usb-preparer/linux/prepare.sh")
 install = read("install.sh")
 
 windows_command = "[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; & { irm https://raw.githubusercontent.com/JuanManuelPM/Linux/main/launcher/windows.ps1 | iex }"
-unix_command = "bash <(curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/launcher/unix.sh)"
+unix_command = """bash -c 'script=$(curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/launcher/unix.sh 2>/dev/null || wget -qO- https://raw.githubusercontent.com/JuanManuelPM/Linux/main/launcher/unix.sh) && [ -n "$script" ] && exec bash -c "$script"'"""
 require(windows_command in readme, "README Windows command is missing or changed")
 require(readme.count(unix_command) >= 2, "README must show the TTY-safe Linux and macOS commands")
 require("Extras" in readme and "<details>" in readme, "README must keep project notes inside Extras")
