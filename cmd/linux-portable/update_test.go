@@ -5,6 +5,7 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"testing"
+	"strings"
 )
 
 func TestParseChecksumForAsset(t *testing.T) {
@@ -51,5 +52,15 @@ func TestFetchBytesRejectsHTTP(t *testing.T) {
 func TestFetchBytesRejectsNonGitHubReleaseURL(t *testing.T) {
 	if _, err := fetchBytes(context.Background(), "https://example.com/file", 100); err == nil {
 		t.Fatal("non-GitHub release host must be rejected")
+	}
+}
+
+func TestReleaseDateShowsPublishedDay(t *testing.T) {
+	got := releaseDate("2026-12-22T15:04:05Z")
+	if !strings.Contains(got, "22/12/2026") {
+		t.Fatalf("release date %q does not show the publication day", got)
+	}
+	if releaseDate("") != "fecha no disponible" {
+		t.Fatal("missing release date must be reported explicitly")
 	}
 }
