@@ -1,13 +1,13 @@
 # Linux Portable · contexto canónico para humanos e IA
 
-> Última revisión: 2026-12-22. Esta es la memoria central del proyecto. Actualizarla cuando cambien arquitectura, estado, comandos o decisiones.
+> Última revisión: 2026-12-22. Esta es la memoria central del proyecto. Actualizarla cuando cambien arquitectura, estado, comandos o decisión.
 
 ## Propósito
 
 Crear un entorno Linux portable, repetible, seguro y personalizable, gestionado desde un repositorio público. La experiencia pública debe ser mínima: un punto reservado para el comando del Launcher, un prompt universal y notas desplegables. La complejidad vive en la terminal y en la documentación temática.
 
 La memoria del proyecto se divide en dos capas:
-- **Historial de sesiones:** registro cronológico e inmutable de cada sesión significativa de IA en docs/sessions/.
+- **Historial de sesiones:** registro cronológico e inmutable de cada chat de trabajo sobre el repositorio en docs/sessions/.
 - **Notas permanentes:** conocimiento técnico y decisiones actuales organizadas por tema en docs/notes/ y docs/projects/.
 
 La IA que mantenga el proyecto debe leer esta memoria, detectar contradicciones y proteger decisiones anteriores. No debe asumir que una idea ya está implementada ni que una conversación nueva conserva contexto.
@@ -26,29 +26,16 @@ La IA que mantenga el proyecto debe leer esta memoria, detectar contradicciones 
 10. No inventar compatibilidad: cada sistema operativo/distribución necesita implementación y pruebas.
 11. Apariencia validada en sistema real: no confundir capturas, conceptos y software instalado.
 12. IA local privada por defecto: sin telemetría, sin shell arbitrario y sin red implícita.
-13. Cada decisión, error repetido o cambio de estado se registra junto con el cambio de código. Cada chat de trabajo sobre el repositorio deja un registro de sesión, incluso si no modificó código.
-
-## Mapa de proyectos y estado
-
-| Proyecto | Objetivo | Estado |
-|---|---|---|
-| USB Preparer | Ventoy + ISO oficial Debian verificada | Windows/Linux implementados; falta prueba física |
-| Linux Setup | Configurar Debian 13 ya instalado | Perfil i3 base implementado; falta prueba real |
-| Terminal Launcher | Menú temporal universal que unifique tareas | Prototipo PowerShell de inventario/USB; menú pendiente |
-| Desktop Profiles / Rice | Dotfiles y perfiles visuales modulares | i3 base; presets y selector pendientes |
-| Local AI | IA autónoma local, segura, router y RAG | Planificación; no instalable hoy |
-| Multi-distro | Ubuntu/Fedora/Arch | Diseño futuro; Debian primero |
-
-No mezclar el proyecto Prometeo ni otros proyectos personales con este repositorio.
+13. Cada chat de trabajo sobre el repositorio deja un registro de sesión, incluso si no modificó código.
 
 ## Experiencia pública · README
 
 README.md contiene solo tres bloques principales:
-1. **Comando para descargar la aplicación de terminal:** reservado al futuro Launcher. Mientras no exista un entrypoint universal implementado y probado, mostrar claramente que no está disponible. No reemplazarlo con comandos de USB o Setup.
-2. **Prompt para continuar:** prompt universal copiable que ordena leer la memoria y registrar la siguiente sesión.
-3. **Notas:** toggles anidados que separan historial cronológico de conocimiento permanente.
+1. **Comando para descargar la aplicación de terminal:** reservado al futuro Launcher. Mientras no exista un entrypoint universal implementado y probado, mostrar claramente que no está disponible, usando un bloque de código con un comentario no ejecutable como placeholder.
+2. **Prompt para continuar:** prompt universal copiable en bloque de código, con enlace a AI-PROMPT.md.
+3. **Notas:** toggles anidados que separan historial cronológico de conocimiento permanente y organizan notas por tema.
 
-GitHub README admite Markdown y details/summary, pero no CSS/JavaScript arbitrario. Mantener una columna y jerarquía legible en móvil.
+Todos los toggles hermanos se separan con <code>&lt;br&gt;</code> fuera del <code>&lt;details&gt;</code>. Los summaries usan título en negrita y descripción secundaria. La sintaxis completa está en docs/notes/README-STYLE.md.
 
 ## Comandos públicos actuales
 
@@ -65,10 +52,6 @@ El lanzador descarga el preparador desde GitHub. El preparador solicita elevaci�
     bash <(curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/usb-preparer/linux/prepare.sh)
 
 El script admite APT, DNF, Pacman y Zypper para dependencias. El flujo requiere Linux, sudo, disco USB identificable y serial. Verifica firma Debian/SHA-512 y checksum SHA-256 de Ventoy.
-
-### macOS
-
-No existe preparador de flasheo automatizado. No presentar el script Linux como compatible con macOS.
 
 ### Debian 13 · Linux Setup
 
@@ -87,12 +70,12 @@ No declarar soporte Android/Termux, Linux o macOS para el Launcher hasta tener i
 ## Debian, desktop e i3
 
 - Debian 13 es la única distribución objetivo del Linux Setup actual.
-- Perfil base: i3wm sobre X11, i3bar+i3status, Rofi, Kitty, Picom y Firefox ESR.
+- Perfil base: i3wm sobre X11, i3bar+i3status, Rofi, Kitty y Firefox ESR.
+- Picom, Dunst y Feh se instalan, pero el archivo config/i3/config no contiene autostart explícito para ellos.
 - Polybar no forma parte del perfil instalado actual.
-- Los presets Balanced, Ultra-light, Familiar/Windows-like y Custom siguen pendientes.
-- El actualizador declarativo requiere manifiesto de propiedad, diff, backup, instalación atómica y rollback.
-
-Ver docs/notes/DEBIAN.md, docs/notes/I3-RICE.md y docs/projects/DESKTOP.md.
+- La dirección estética previa Black Mesa es una referencia oscura/minimal, no un preset implementado.
+- No hay capturas propias del perfil ejecutándose ni colección de wallpapers versionada.
+- Las alternativas conocidas y el estado exacto están en docs/notes/I3-RICE.md y docs/projects/DESKTOP.md.
 
 ## USB Preparer
 
@@ -110,9 +93,10 @@ Ver docs/projects/LOCAL-AI.md.
 
 - Prompt único: AI-PROMPT.md.
 - Reglas para agentes: AGENTS.md.
-- Historial cronológico: docs/sessions/README.md y un archivo por sesión significativa.
+- Historial cronológico: docs/sessions/README.md y un archivo por chat de trabajo.
 - Notas permanentes: docs/notes/README.md y archivos temáticos; las notas de proyectos siguen en docs/projects/.
-- Código, documentación y registro de sesión deben quedar en el mismo commit.
+- README y notas con toggles siguen docs/notes/README-STYLE.md.
+- Código, documentación y registro de sesión deben quedar juntos en el mismo cambio.
 - No inventar horas de inicio/cierre: registrar hora local cuando esté disponible y marcar los datos desconocidos como no registrados.
 
 ## Archivos clave
