@@ -8,7 +8,7 @@ Los estados son conservadores. “Implementado” no significa “validado en ha
 - [ ] Simular varios discos, USB con datos, serial vacío, Ventoy existente, interrupción de red y hashes inválidos.
 - [ ] Revalidar identidad del disco justo antes de ejecutar Ventoy.
 - [ ] Unificar documentos antiguos con Ventoy + Debian DVD-1.
-- [ ] Confirmar deployment de GitHub Pages.
+- [ ] Activar GitHub Pages desde Settings → Pages → Source: GitHub Actions y completar un deployment exitoso.
 - [ ] Ampliar CI: enlaces internos, rutas, shellcheck/PowerShell y seguridad estática.
 
 ## P1 · Terminal Launcher universal
