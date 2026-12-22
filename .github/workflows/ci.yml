@@ -23,6 +23,11 @@ jobs:
       - name: Resolve Go modules
         run: go mod tidy
 
+      - name: Verify module lock is committed
+        run: |
+          git diff --exit-code -- go.mod go.sum
+          go mod verify
+
       - name: Preserve module checksums
         uses: actions/upload-artifact@v4
         with:
