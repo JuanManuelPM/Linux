@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"os"
 	"os/exec"
+	"path/filepath"
 	"runtime"
 	"strings"
 	"time"
@@ -169,7 +170,11 @@ func runRemoteScript(host hostInfo, relativePath string) error {
 	if host.OS == "windows" {
 		suffix = ".ps1"
 	}
-	file, err := os.CreateTemp("", "linux-portable-script-*"+suffix)
+	executable, err := os.Executable()
+	if err != nil {
+		return err
+	}
+	file, err := os.CreateTemp(filepath.Dir(executable), "linux-portable-script-*"+suffix)
 	if err != nil {
 		return err
 	}
