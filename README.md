@@ -5,7 +5,7 @@
 ---
 
 <details>
-<summary><h2>01 · Comando para descargar la aplicación de terminal</h2></summary>
+<summary><strong>01 · COMANDO PARA DESCARGAR LA APLICACIÓN DE TERMINAL</strong></summary>
 
 <blockquote>
 <strong>EN DESARROLLO · TODAVÍA NO DISPONIBLE</strong>
@@ -22,7 +22,7 @@ Cuando el Launcher esté implementado, acá va a aparecer el comando de entrada 
 <br>
 
 <details>
-<summary><h2>02 · Prompt para continuar y mejorar las notas</h2></summary>
+<summary><strong>02 · PROMPT PARA CONTINUAR Y MEJORAR LAS NOTAS</strong></summary>
 
 Copiá este prompt completo al abrir un chat nuevo. La IA debe leer el estado actual del repositorio antes de tocar nada y dejar registro para la siguiente sesión.
 
@@ -66,7 +66,7 @@ La memoria durable vive en GitHub. No me hagas reconstruir el contexto a mano.
 <br>
 
 <details>
-<summary><h2>03 · Notas</h2></summary>
+<summary><strong>03 · NOTAS</strong></summary>
 
 <sub>CONOCIMIENTO PERMANENTE Y REGISTRO CRONOLÓGICO · DOS CAPAS, SIN MEZCLARLAS</sub>
 
