@@ -137,7 +137,7 @@ preview_html = preview_file.read_text(encoding="utf-8")
 preview_scripts = re.findall(r"<script[^>]*>(.*?)</script>", preview_html, flags=re.S | re.I)
 if preview_scripts:
     with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8", delete=False) as tmp:
-        tmp.write("\\n".join(preview_scripts))
+        tmp.write("\n".join(preview_scripts))
         preview_js_path = tmp.name
     try:
         result = subprocess.run(["node", "--check", preview_js_path], capture_output=True, text=True)
