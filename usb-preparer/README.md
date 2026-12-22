@@ -18,7 +18,7 @@ Este subproyecto prepara un pendrive multiboot con **Ventoy + Debian Stable DVD-
 **Windows 10/11 x64:** no instales nada manualmente. Abrí PowerShell y pegá esta única línea. El lanzador descarga el script desde este repositorio y lo ejecuta con la política de ejecución limitada a ese proceso:
 
 ```powershell
-$p="$env:TEMP\LinuxPortable-USB.ps1"; Invoke-WebRequest -UseBasicParsing -Uri https://raw.githubusercontent.com/JuanManuelPM/Linux/main/usb-preparer/windows/prepare.ps1 -OutFile $p; powershell.exe -NoProfile -ExecutionPolicy Bypass -File $p
+[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; irm https://raw.githubusercontent.com/JuanManuelPM/Linux/main/usb-preparer/windows/start.ps1 | iex
 ```
 
 El lanzador descarga el preparador desde este repositorio. El preparador solicita elevación cuando la necesita, instala Gpg4win automáticamente si falta y luego verifica la firma de Debian. Requiere Windows 10 versión 1809 o posterior, 64 bits e Internet. No requiere que instales Gpg4win ni descargues archivos manualmente.
