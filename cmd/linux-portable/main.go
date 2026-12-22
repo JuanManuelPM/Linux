@@ -2,11 +2,15 @@ package main
 
 import (
 	"bufio"
+	"context"
 	"fmt"
+	"io"
+	"net/http"
 	"os"
 	"os/exec"
 	"runtime"
 	"strings"
+	"time"
 
 	tea "charm.land/bubbletea/v2"
 
@@ -14,8 +18,7 @@ import (
 )
 
 var version = "dev"
-
-const rawBase = "https://raw.githubusercontent.com/JuanManuelPM/Linux/main"
+var sourceRef = "main"
 
 type hostInfo struct {
 	OS      string
@@ -52,11 +55,15 @@ func run() int {
 
 		switch state.action {
 		case platform.ActionUSB:
-			runAndReturn("PREPARAR UN PENDRIVE", usbCommand(host))
+			path := "usb-preparer/linux/prepare.sh"
+			if host.OS == "windows" {
+				path = "usb-preparer/windows/start.ps1"
+			}
+			runScriptAndReturn("PREPARAR UN PENDRIVE", host, path)
 		case platform.ActionGuide:
 			runAndReturn("INSTALACIÓN DE DEBIAN", openCommand(host, "https://github.com/JuanManuelPM/Linux/blob/main/docs/INSTALL.md"))
 		case platform.ActionSetup:
-			runAndReturn("CONFIGURAR ESTE DEBIAN", setupCommand(host))
+			runScriptAndReturn("CONFIGURAR ESTE DEBIAN", host, "install.sh")
 		case platform.ActionNotes:
 			runAndReturn("NOTAS Y PROYECTOS", openCommand(host, "https://github.com/JuanManuelPM/Linux"))
 		case platform.ActionUpdate:
@@ -109,18 +116,82 @@ func isTerminal() bool {
 	return err == nil && info.Mode()&os.ModeCharDevice != 0
 }
 
-func usbCommand(host hostInfo) *exec.Cmd {
-	if host.OS == "windows" {
-		script := "$ProgressPreference='SilentlyContinue'; Invoke-Expression (Invoke-WebRequest -UseBasicParsing -Uri '" + rawBase + "/usb-preparer/windows/start.ps1').Content"
-		return exec.Command("powershell.exe", "-NoLogo", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", script)
+func runScriptAndReturn(title string, host hostInfo, relativePath string) {
+	fmt.Printf("\n  %s\n  %s\n\n", title, strings.Repeat("─", len(title)+2))
+	if err := runRemoteScript(host, relativePath); err != nil {
+		fmt.Printf("\nLa operación terminó con un error: %v\n", err)
 	}
-	script := "tmp=$(mktemp) && trap 'rm -f \"$tmp\"' EXIT && curl -fsSL '" + rawBase + "/usb-preparer/linux/prepare.sh' -o \"$tmp\" && bash \"$tmp\""
-	return exec.Command("bash", "-lc", script)
+	pause()
 }
 
-func setupCommand(host hostInfo) *exec.Cmd {
-	script := "tmp=$(mktemp) && trap 'rm -f \"$tmp\"' EXIT && curl -fsSL '" + rawBase + "/install.sh' -o \"$tmp\" && bash \"$tmp\""
-	return exec.Command("bash", "-lc", script)
+func runRemoteScript(host hostInfo, relativePath string) error {
+	if relativePath == "" || strings.HasPrefix(relativePath, "/") || strings.Contains(relativePath, "..") || strings.Contains(relativePath, "\\") {
+		return fmt.Errorf("ruta de script no permitida")
+	}
+	ref := sourceRef
+	if ref != "main" && (len(ref) != 40 || strings.Trim(ref, "0123456789abcdef") != "") {
+		return fmt.Errorf("referencia de código no válida")
+	}
+	rawURL := "https://raw.githubusercontent.com/JuanManuelPM/Linux/" + ref + "/" + relativePath
+	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Minute)
+	defer cancel()
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, rawURL, nil)
+	if err != nil {
+		return err
+	}
+	req.Header.Set("User-Agent", "Linux-Portable-Terminal")
+	client := &http.Client{
+		Timeout: 90 * time.Second,
+		CheckRedirect: func(next *http.Request, via []*http.Request) error {
+			if next.URL.Scheme != "https" || next.URL.Hostname() != "raw.githubusercontent.com" || len(via) > 3 {
+				return fmt.Errorf("redirección de script no confiable")
+			}
+			return nil
+		},
+	}
+	resp, err := client.Do(req)
+	if err != nil {
+		return fmt.Errorf("no se pudo descargar el script desde GitHub: %w", err)
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != http.StatusOK {
+		return fmt.Errorf("GitHub respondió HTTP %d al descargar el script", resp.StatusCode)
+	}
+	data, err := io.ReadAll(io.LimitReader(resp.Body, 10<<20))
+	if err != nil {
+		return err
+	}
+	if len(data) == 0 || len(data) >= 10<<20 {
+		return fmt.Errorf("el script está vacío o supera el límite permitido")
+	}
+
+	suffix := ".sh"
+	if host.OS == "windows" {
+		suffix = ".ps1"
+	}
+	file, err := os.CreateTemp("", "linux-portable-script-*"+suffix)
+	if err != nil {
+		return err
+	}
+	scriptPath := file.Name()
+	defer os.Remove(scriptPath)
+	if _, err := file.Write(data); err != nil {
+		file.Close()
+		return err
+	}
+	if err := file.Close(); err != nil {
+		return err
+	}
+
+	var cmd *exec.Cmd
+	if host.OS == "windows" {
+		cmd = exec.Command("powershell.exe", "-NoLogo", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", scriptPath)
+		cmd.Env = append(os.Environ(), "LINUX_PORTABLE_SOURCE_REF="+ref)
+	} else {
+		cmd = exec.Command("bash", scriptPath)
+	}
+	cmd.Stdin, cmd.Stdout, cmd.Stderr = os.Stdin, os.Stdout, os.Stderr
+	return cmd.Run()
 }
 
 func openCommand(host hostInfo, url string) *exec.Cmd {
@@ -146,6 +217,10 @@ func runAndReturn(title string, cmd *exec.Cmd) {
 			fmt.Printf("\nLa operación terminó con un error: %v\n", err)
 		}
 	}
+	pause()
+}
+
+func pause() {
 	fmt.Print("\nPresioná Enter para volver al menú...")
 	_, _ = bufio.NewReader(os.Stdin).ReadString('\n')
 }
