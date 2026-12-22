@@ -55,7 +55,7 @@ if (!$target.DriveLetter) { $target = $target | Add-PartitionAccessPath -AssignD
 $root = "$($target.DriveLetter):\"
 $isoDir = Join-Path $root 'ISO\Debian'
 New-Item -ItemType Directory -Force -Path $isoDir | Out-Null
-$local = @((Join-Path (Get-Location) $IsoName), (Join-Path $Work $IsoName), (Join-Path $root "ISO\Debian\$IsoName"))
+$local = @((Join-Path (Get-Location) $IsoName), (Join-Path (Join-Path $HOME 'Downloads') $IsoName), (Join-Path $Work $IsoName), (Join-Path $root "ISO\Debian\$IsoName"))
 $iso = $local | Where-Object { Test-Path $_ } | Select-Object -First 1
 if (!$iso) { $iso = Join-Path $Work $IsoName; Invoke-WebRequest -Uri $IsoUrl -OutFile $iso }
 $sums = Join-Path $Work 'SHA512SUMS'
