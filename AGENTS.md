@@ -46,3 +46,7 @@ La memoria del proyecto vive en GitHub. Si encontrás contradicciones, registral
 - USB Preparer sigue siendo la única implementación USB; no copiar su lógica dentro del TUI.
 - No borrar ni cambiar la caché ISO al cerrar la app.
 - No publicar un release ni hacer merge a main sin autorización explícita.
+
+- Cada binario de release debe llevar sourceRef con el SHA completo del commit desde el que se construyó. Los scripts delegados se descargan desde raw.githubusercontent.com/<repo>/<sourceRef>/..., nunca desde main cuando se ejecuta una release. Mantener el fallback main solo para ejecución manual de scripts.
+- El comando Unix público usa process substitution (bash <(curl ...)); no cambiarlo por curl | bash porque el proceso hijo perdería stdin TTY y las pantallas interactivas fallarían.
+- Los scripts delegados se guardan dentro del directorio temporal del binario, se ejecutan con stdin/stdout/stderr heredados y se eliminan al terminar.
