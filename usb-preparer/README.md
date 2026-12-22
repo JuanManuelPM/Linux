@@ -1,6 +1,6 @@
 # USB Preparer (proyecto separado)
 
-Este subproyecto prepara un pendrive multiboot con **Ventoy + Debian Stable netinst**. El proyecto de escritorio está en la raíz del repositorio y se ejecuta después de instalar Debian.
+Este subproyecto prepara un pendrive multiboot con **Ventoy + Debian Stable DVD-1**. El proyecto de escritorio está en la raíz del repositorio y se ejecuta después de instalar Debian.
 
 ## Decisiones definitivas
 
