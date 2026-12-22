@@ -61,3 +61,6 @@ El Pac-Man del updater se mueve según bytes reales descargados. No simular un p
 
 ## L-020 · Un cierre forzado puede saltarse finally/defer
 La limpieza normal usa finally/trap/defer. Para cierres de consola o procesos terminados a la fuerza, cada carpeta temporal propia lleva .owner.pid; el siguiente launcher elimina solo carpetas con prefijo y marcador cuyo PID ya no existe. Las acciones delegadas deben escribir dentro del directorio temporal de la app.
+
+## L-021 · Una nota no indexada está perdida
+Toda nota nueva debe aparecer en README Extras, la página interactiva y el índice canónico AI-CONTEXT. El validador de CI debe rechazar notas huérfanas para que la memoria no dependa de que alguien recuerde dónde están.
