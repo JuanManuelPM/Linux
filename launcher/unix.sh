@@ -25,8 +25,12 @@ download() {
   if command -v curl >/dev/null 2>&1 && curl -fL --progress-bar --retry 2 --connect-timeout 10 --max-time "$timeout" "$url" -o "$destination"; then
     return 0
   fi
-  if command -v wget >/dev/null 2>&1 && wget --show-progress --timeout="$timeout" --tries=2 -O "$destination" "$url"; then
-    return 0
+  if command -v wget >/dev/null 2>&1; then
+    if wget --help 2>&1 | grep -q -- '--show-progress'; then
+      wget --show-progress --timeout="$timeout" --tries=2 -O "$destination" "$url" && return 0
+    else
+      wget --timeout="$timeout" --tries=2 -O "$destination" "$url" && return 0
+    fi
   fi
   printf 'No se pudo descargar desde GitHub. Revisá la conexión o la disponibilidad de curl/wget.\\n' >&2
   return 1
