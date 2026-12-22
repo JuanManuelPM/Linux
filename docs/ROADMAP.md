@@ -1,31 +1,43 @@
 # Roadmap
 
-Los estados son conservadores. “Implementado” no significa “validado en hardware”.
+Los estados son conservadores. “Implementado” no significa “validado en hardware”. El código de la nueva app está en una rama de trabajo hasta que CI y PR confirmen lo contrario.
 
-## P0 · Seguridad y coherencia
-- [ ] Prueba física de USB Preparer en Windows 10/11 y Linux.
-- [ ] Probar Debian 13 en UEFI y BIOS/Legacy cuando aplique.
-- [ ] Simular varios discos, USB con datos, serial vacío, Ventoy existente, interrupción de red y hashes inválidos.
-- [ ] Revalidar identidad del disco justo antes de ejecutar Ventoy.
-- [ ] Unificar documentos antiguos con Ventoy + Debian DVD-1.
-- [ ] Activar GitHub Pages desde Settings → Pages → Source: GitHub Actions y completar un deployment exitoso.
-- [ ] Ampliar CI: enlaces internos, rutas, shellcheck/PowerShell y seguridad estática.
+## P0 · Seguridad y publicación
+- [ ] CI verde para feat/temporary-terminal-launcher.
+- [ ] Revisar PR antes de integrar en main.
+- [ ] Crear release v0.1.0 con los cinco binarios y checksums.txt.
+- [ ] Probar launcher Windows PowerShell 5.1/7 y Windows Terminal.
+- [ ] Probar launcher Linux amd64 y arm64.
+- [ ] Probar launcher macOS Intel y Apple Silicon.
+- [ ] Verificar que la carpeta temporal se elimina en cierre normal, error y Ctrl+C.
+- [ ] Probar actualización desde una versión anterior en Windows/Linux/macOS.
+- [ ] Prueba física USB Windows y Linux.
+- [ ] Probar varios discos, serial ausente, USB con datos, Ventoy existente, desconexión y checksum inválido.
+- [ ] Probar Debian 13 en VM UEFI/BIOS y hardware.
+- [ ] Activar GitHub Pages desde Settings → Pages → Source: GitHub Actions y verificar deployment.
 
-## P1 · Terminal Launcher universal
-- [x] UI PowerShell inicial con banner, estado, barras e inventario.
-- [ ] Menú de acciones y navegación por teclado.
-- [ ] Entrada Windows estable de un comando.
-- [ ] Entrada Linux estable de un comando.
-- [ ] Entrada macOS para menú/documentación, con flasheo deshabilitado hasta soportarlo.
-- [ ] Interfaz coherente entre sistemas.
-- [ ] Acciones USB, setup, update, rice, IA y diagnóstico.
-- [ ] Permisos justo antes de la acción que los requiere.
-- [ ] Cancelación, logs, progreso real y recuperación de errores.
-- [ ] Fastfetch opcional y donut ASCII 3D opcional/desactivable.
-- [ ] Pruebas en PowerShell 5.1/7, Windows Terminal, Bash, Zsh y terminales estrechas.
+## P1 · Terminal Launcher
+- [x] Decidir TUI Go compartido (Bubble Tea + Lip Gloss).
+- [x] Implementar menú por host y limitar acciones según compatibilidad.
+- [x] Implementar donut ASCII 3D opcional y atajo A.
+- [x] Barra Pac-Man para descargas de actualización basada en bytes reales.
+- [x] Crear lanzadores temporales Windows y Unix con verificación SHA-256.
+- [x] Limpieza conservadora de temporales abandonados mediante PID marker.
+- [x] Crear workflow de releases multiplataforma.
+- [x] Delegar USB en los scripts canónicos y Linux Setup en install.sh.
+- [ ] CI y compilación real en Go 1.25.
+- [ ] Publicar primer release y probar el comando público.
+- [ ] Ajustar visualmente con capturas reales en Windows Terminal, GNOME Terminal y macOS Terminal.
+- [ ] Diagnóstico de host/hardware solo lectura.
+- [x] Especificar inventario USB de solo lectura y vista de nombres de primer nivel.
+- [ ] Implementar explorador USB con modelo, serial, capacidad, usado/libre, particiones, etiquetas y montajes.
+- [ ] Vista opcional de nombres de archivos/carpetas de primer nivel para identificar pendrives; no leer contenidos.
+- [ ] Cancelación y recuperación de cada operación delegada.
+- [ ] Mostrar última versión y hora de actualización sin inventar datos.
 
 ## P1 · Actualizador de dotfiles
-- [ ] Manifiesto de archivos administrados.
+- [x] Especificar manifiesto, diff, backups, atomicidad y rollback.
+- [ ] Implementar manifiesto de archivos administrados.
 - [ ] Separar instalación inicial de actualización.
 - [ ] Mostrar diff/plan antes de modificar.
 - [ ] Backup, instalación atómica y rollback.
@@ -48,13 +60,22 @@ Los estados son conservadores. “Implementado” no significa “validado en ha
 
 ## P2 · Instalación del sistema operativo
 - [x] Preparar USB reutilizable con Ventoy y Debian oficial.
-- [ ] Diseñar instalación guiada.
+- [x] Especificar flujo anfitrión/destino, dual boot y borrado avanzado.
+- [ ] Diseñar e implementar instalación guiada.
 - [ ] Distinguir instalar en esta PC vs preparar para otra PC.
 - [ ] Modo automático con comprobaciones fuertes y vista previa.
 - [ ] Dual boot solo con espacio no asignado real, Windows/EFI identificados y BitLocker/hibernación comprobados.
 - [ ] Modo manual/avanzado con vista previa y confirmación.
-- [ ] Pruebas en VM UEFI/BIOS antes de uso real.
 - [ ] No escribir discos internos hasta superar revisión de seguridad.
+
+## P2 · Catálogo de aplicaciones y packs
+- [x] Crear nota APP-CATALOG.md con candidatos y clasificación inicial.
+- [x] Crear nota MUSIC-PRODUCTION.md con categorías y candidatos iniciales.
+- [x] Crear nota WALLPAPERS.md con criterios de curaduría.
+- [ ] Fichas con imagen real, licencia, repositorio oficial, compatibilidad, tamaño y método de instalación.
+- [ ] Firefox, Discord, Obsidian y herramientas de sistema.
+- [ ] Pack de producción musical: DAW, plugins, instrumentos, efectos y dependencias libres.
+- [ ] Packs modulares, actualizables y retirables solo mediante manifiesto.
 
 ## P3 · IA local autónoma y segura
 - [ ] Inventario de hardware.
@@ -78,9 +99,24 @@ Los estados son conservadores. “Implementado” no significa “validado en ha
 - [ ] No declarar soporte hasta completar cada adaptador.
 
 ## P5 · Documentación y calidad visual
+- [x] Notas específicas para USB inventory, installation flow, dotfiles updater, app catalog, music production y wallpapers.
 - [x] Prompt corto de continuidad.
 - [x] Memoria canónica, decisiones, aprendizajes y roadmap.
 - [x] Instrucciones para agentes y Copilot.
-- [ ] Grabar GIF real del terminal cuando exista el menú.
+- [x] README command-first con Extras.
+- [x] Preview SVG conceptual del TUI.
+- [ ] Grabar GIF real del terminal después de ejecutar la app.
 - [ ] Capturas propias de perfiles probados.
 - [ ] Verificar accesibilidad, móvil y tamaño de assets.
+
+
+## P1 · Preview visual multiplataforma
+- [x] Crear preview web interactiva del menú TUI.
+- [x] Añadir selector Windows/Linux/macOS/Android (Android solo visual).
+- [x] Añadir vistas desktop, celular horizontal y celular vertical.
+- [x] Añadir navegación touch y teclado.
+- [x] Definir reglas visuales universales y prompt obligatorio para IA.
+- [ ] Validar HTML/JS con CI y probar en navegador móvil real.
+- [ ] Activar GitHub Pages y verificar URL pública.
+- [ ] Comparar la preview con ejecución real del binario y ajustar diferencias.
+- [ ] Grabar GIF/capturas reales de la terminal después de tener un release ejecutable.

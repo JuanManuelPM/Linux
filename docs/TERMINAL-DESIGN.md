@@ -1,78 +1,51 @@
-# Terminal Launcher · diseño y referencias
+# Terminal Launcher · diseño y estado
 
-## Estado real
+## Arquitectura
+La app usa Go, Bubble Tea v2 y Lip Gloss v2. Se mantiene una única TUI nativa para Windows, Linux y macOS. Los lanzadores solo descargan, verifican, ejecutan y limpian.
 
-La interfaz actual está en ui/powershell/terminal.ps1. Dibuja un banner ASCII, muestra host/CPU/memoria, barras y un inventario de discos/particiones/volúmenes. Se usa desde el preparador USB de Windows. No es un menú universal y no tiene animación de donut funcional.
+## Dirección visual vigente · Full-screen control center
+La TUI es la aplicación. No se representa como una ventana dentro de una terminal.
 
-Los temas default, minimal y matrix declaran colores y flags. Verificar el código antes de afirmar que todas sus opciones funcionan.
+- Ocupar todo el viewport usando alternate screen.
+- Sin marcos exteriores, barras de título, botones de ventana ni logos inventados.
+- El donut ASCII deja de ser decoración principal; la animación nunca desplaza información útil.
+- Escritorio: encabezado tipográfico breve, navegación izquierda y detalle contextual derecha.
+- Compacto: navegación y detalle apilados, sin controles externos.
+- Selección con fondo sutil y acento verde suave.
+- Espacio negativo, alineaciones limpias y animaciones discretas.
+- Sin neón, gradientes, glassmorphism ni exceso de cajas.
 
-## Dirección visual
+### Paleta Obsidian
+- Fondo #101310.
+- Superficies #171C17 y #1D241D.
+- Texto #E8EDE4; muted #879184; auxiliar #B5C0B0.
+- Acento #C7E8A0; secundario #91B875; detalle #D9B98C.
+- Líneas #2B342B.
 
-Terminal oscura, sobria y técnica. Dos o tres colores de acento como máximo. Tipografía monoespaciada legible, alineación consistente y espacio suficiente. Nada de festival de colores.
+### Interacción
+- Flechas arriba/abajo o J/K: navegar.
+- Enter: abrir.
+- Q/Esc: cerrar y restaurar terminal.
+- Mouse/touch cuando el emulador lo soporte.
+- En terminales estrechas se ocultan detalles secundarios, no acciones esenciales.
 
-### Referencias reales
-- Fastfetch: https://github.com/fastfetch-cli/fastfetch — resumen de hardware y sistema tipo Neofetch, con soporte declarado para Linux, macOS y Windows.
-- donut.c: https://github.com/arkorty/donut.c — toroide 3D animado con caracteres ASCII. Referencia para un easter egg opcional, no dependencia obligatoria.
-- Awesome README examples: https://github.com/agnezi/awesome-readme-examples
+## Referencias para estudiar
+- AppCUI-rs: widgets y galería https://github.com/gdt050579/AppCUI-rs
+- OpenTUI: layout flexbox, renderables, scroll boxes e input https://github.com/anomalyco/opentui
+- Bubble Tea + Lip Gloss https://github.com/charmbracelet/bubbletea
+- Showcase de Bubble Tea https://github.com/stephenmatheis/tui-showcase-bubbletea
 
-## Wireframe textual de referencia
+Son referencias, no dependencias nuevas. Mantener Go/Bubble Tea por ahora; no migrar framework solo por estética.
 
-Es una maqueta de texto, no una captura ni una función existente:
+## Preview web
+preview/index.html reproduce la composición en navegador a pantalla completa. Sin selectores externos. Ver docs/WEB-PREVIEW.md.
 
-    LINUX PORTABLE                                  v0.x
-    ─────────────────────────────────────────────────────
-    host     Windows 11 / x86_64
-    memory   12.4 / 32 GB
-    network  online
-    github   connected
+## Seguridad
+- No elevar permisos al abrir.
+- Binario en carpeta temporal única, eliminada al salir.
+- No borrar caches persistentes ni carpetas generales.
+- El TUI no particiona ni formatea discos.
+- SHA-256 detecta corrupción, pero no protege ante un repositorio comprometido.
 
-                     .-""""-.
-                  .-'  .--.  '-.
-                 /    /    \    \
-                |    |      |    |
-                 \    \    /    /
-                  '-.  '--'  .-'
-                     '-.__.-'
-
-    01  PREPARAR UN USB
-    02  CONFIGURAR ESTE DEBIAN
-    03  ACTUALIZAR DOTFILES
-    04  PERSONALIZAR ESCRITORIO
-    05  EXPLORAR IA LOCAL
-    06  DIAGNÓSTICO
-    07  DOCUMENTACIÓN
-
-    ↑↓ navegar   ENTER abrir   ESC volver   Q salir
-    ─────────────────────────────────────────────────────
-    GitHub: JuanManuelPM/Linux
-
-El dibujo es estático y conceptual. El donut animado debe ser opcional y desactivable, con fallback ASCII para terminales incompatibles.
-
-## Reglas de interacción
-- Menú con navegación de teclado y números como fallback.
-- Abrir una categoría nunca ejecuta una acción.
-- Mostrar resumen antes de ejecutar.
-- Cancelación disponible en cada etapa.
-- Progreso por etapa real; no inventar porcentajes ni ETA.
-- Errores con causa, acción segura y ruta de log.
-- Mantener la terminal abierta y devolver control al usuario.
-- No depender de Nerd Fonts ni emojis para funcionalidad.
-- Respetar terminales pequeñas.
-- Animación reducida/desactivada en perfil minimal.
-- No limpiar la pantalla si eso oculta información crítica.
-
-## Arquitectura a evaluar
-
-Separar presentación y módulos de acciones. Windows puede usar frontend PowerShell y Unix Bash, compartiendo un manifiesto/contrato de acciones. Evaluar binario único Go/Rust solo si releases, firmas y mantenimiento son más simples que dos frontends. No elegir tecnología por moda.
-
-## Menú final esperado
-1. USB: preparar para esta PC / otra PC.
-2. Sistema: instalación Debian guiada (futuro, no confundir con USB).
-3. Desktop: configurar Debian existente.
-4. Update: actualizar dotfiles con diff, backup y rollback.
-5. Rice: presets y personalización.
-6. IA: abrir documentación/estado y, cuando exista, instalar stack local opcional.
-7. Diagnóstico de solo lectura.
-8. Documentación.
-
-Ocultar o deshabilitar acciones no compatibles o no implementadas.
+## Roadmap
+No mostrar funciones como disponibles hasta implementarlas y probarlas: inventario USB, dual boot, borrado total, actualizador de dotfiles con rollback, presets, packs de aplicaciones, producción musical e IA local.

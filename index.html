@@ -1,136 +1,65 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101010">
-<meta name="description" content="Linux Portable: preparar USB, configurar Debian, personalizar i3 y explorar proyectos futuros.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090e14">
+<meta name="description" content="Linux Portable: una consola temporal para preparar USB y configurar Debian.">
 <title>Linux Portable</title>
 <style>
-:root{color-scheme:dark;--bg:#101010;--panel:#171717;--panel2:#1d1d1d;--line:#343434;--text:#ededed;--muted:#a4a4a4;--accent:#b8d6c2;--warn:#d7bd82;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 Inter,system-ui,sans-serif}main{max-width:900px;margin:auto;padding:36px 22px 90px}
-.eyebrow,.tag,.num{font:11px var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--accent)}header{padding:28px 0 28px;border-bottom:1px solid var(--line)}h1{font-size:clamp(42px,8vw,72px);line-height:.94;letter-spacing:-.065em;margin:12px 0}h2{font-size:22px;letter-spacing:-.03em;margin:4px 0 9px}h3{font-size:16px;margin:4px 0 6px}p{color:var(--muted);margin:7px 0 14px}.lead{font-size:17px;max-width:620px}.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:18px}.chip{font:11px var(--mono);padding:4px 8px;border:1px solid var(--line);color:#c9c9c9}
-section{padding:26px 0;border-bottom:1px solid var(--line)}.section-head{display:flex;gap:14px;align-items:baseline;margin-bottom:14px}.section-head .num{min-width:25px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.card{background:var(--panel);border:1px solid var(--line);padding:15px}.card p{font-size:13px}.cmd{display:flex;align-items:flex-start;gap:10px;background:#080808;border:1px solid #333;padding:11px;margin:10px 0}.cmd pre{margin:0;flex:1;white-space:pre-wrap;overflow-wrap:anywhere;color:#d9eadc;font:12px/1.6 var(--mono)}button{background:#d7e7db;color:#111;border:0;padding:8px 11px;font:11px var(--mono);cursor:pointer}button:hover{background:white}
-details{background:var(--panel);border:1px solid var(--line);margin:9px 0}summary{list-style:none;cursor:pointer;padding:13px 15px;display:flex;justify-content:space-between;gap:12px;align-items:center}summary::-webkit-details-marker{display:none}summary:after{content:'＋';font:16px var(--mono);color:var(--accent)}details[open]>summary:after{content:'−'}.inside{padding:0 15px 15px}.inside details{background:#121212}.inside details .inside{padding-top:0}.status{font:11px var(--mono);color:var(--warn)}.note{border-left:2px solid var(--warn);padding:9px 12px;background:#d7bd8210;color:#d4c49e;font-size:13px;margin:12px 0}.gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px}.shot{margin:0;background:#080808;border:1px solid var(--line)}.shot img{display:block;width:100%;height:auto;max-height:340px;object-fit:contain}.shot figcaption{padding:10px;font-size:12px;color:var(--muted)}.shot strong{display:block;color:var(--text)}a{color:var(--accent)}a:hover{color:white}.small{font-size:12px;color:#888}ul{padding-left:20px;color:var(--muted)}li{margin:5px 0}.ascii{font:12px/1.45 var(--mono);white-space:pre;overflow-x:auto;color:#d6e7da;background:#080808;border:1px solid #333;padding:14px}.links{display:flex;gap:14px;flex-wrap:wrap}footer{padding-top:24px;color:#777;font-size:12px}
-@media(max-width:650px){main{padding:24px 15px 60px}.gallery{grid-template-columns:1fr}.shot img{max-height:none}.cmd{flex-direction:column}.cmd button{align-self:flex-start}}
+:root{color-scheme:dark;--bg:#090e14;--panel:#111923;--line:#283646;--text:#e7edf5;--muted:#8794a5;--cyan:#75d7e8;--green:#9ad9b0;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 0%,#75d7e814,transparent 35rem),var(--bg);color:var(--text);font:15px/1.6 system-ui,sans-serif}
+main{width:min(760px,calc(100% - 36px));margin:0 auto;padding:clamp(42px,10vh,100px) 0}
+.eyebrow{color:var(--green);font:11px var(--mono);letter-spacing:.16em;text-transform:uppercase}
+h1{font-size:clamp(46px,10vw,82px);letter-spacing:-.07em;line-height:.92;margin:16px 0}h1 span{color:var(--cyan)}
+p{color:var(--muted);max-width:560px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 36px}
+a.primary,a.secondary{display:inline-block;padding:12px 16px;border-radius:9px;text-decoration:none;font:12px var(--mono)}
+a.primary{background:var(--cyan);color:#081017;font-weight:800}a.secondary{border:1px solid var(--line);color:var(--text)}a:hover{filter:brightness(1.12)}
+hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+details{border:1px solid var(--line);border-radius:10px;background:var(--panel);margin:10px 0}
+summary{padding:14px 16px;cursor:pointer}details div{padding:0 16px 16px;color:var(--muted);font-size:13px}details a{color:var(--cyan)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#080d13;border:1px solid var(--line);padding:12px;color:#dce7f2;font:11px/1.6 var(--mono)}
+small{color:var(--muted)}.links{display:flex;gap:8px 14px;flex-wrap:wrap}
 </style>
 </head>
 <body><main>
-<header>
 <div class="eyebrow">JuanManuelPM / open project</div>
-<h1>Linux<br>Portable.</h1>
-<p class="lead">Prepará un pendrive, instalá Debian y configurá tu escritorio. La parte complicada la hace la herramienta, no vos.</p>
-<div class="chips"><span class="chip">DEBIAN 13</span><span class="chip">USB</span><span class="chip">i3 / X11</span><span class="chip">OPEN SOURCE</span></div>
-</header>
-
-<section>
-<div class="section-head"><span class="num">01</span><div><div class="tag">Empezar</div><h2>Preparar un pendrive</h2></div></div>
-<p>Elegí el sistema operativo de la computadora desde la que vas a preparar el USB. Copiá un solo comando.</p>
-<div class="cards">
-<div class="card"><div class="tag">Windows 10 / 11</div><h3>PowerShell</h3><p>El preparador pedirá permisos de administrador cuando los necesite.</p><div class="cmd"><pre id="win">[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; irm https://raw.githubusercontent.com/JuanManuelPM/Linux/main/usb-preparer/windows/start.ps1 | iex</pre><button onclick="copy('win',this)">COPIAR</button></div></div>
-<div class="card"><div class="tag">Linux</div><h3>Terminal</h3><p>Instala dependencias faltantes con APT, DNF, Pacman o Zypper.</p><div class="cmd"><pre id="linux">bash &lt;(curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/usb-preparer/linux/prepare.sh)</pre><button onclick="copy('linux',this)">COPIAR</button></div></div>
-<div class="card"><div class="tag">macOS</div><h3>No disponible todavía</h3><p>El flasheo automatizado desde macOS está pendiente. No uses el script de Linux.</p><span class="status">PENDIENTE</span></div>
+<h1>Linux<br><span>Portable.</span></h1>
+<p>Una consola temporal para preparar un pendrive, instalar Debian y configurar el escritorio. Una sola aplicación, con acciones reales y límites claros.</p>
+<div class="actions">
+<a class="primary" href="preview/">ABRIR TERMINAL PREVIEW ↗</a>
+<a class="secondary" href="https://github.com/JuanManuelPM/Linux">CÓDIGO EN GITHUB</a>
 </div>
-<div class="note">La primera instalación de Ventoy borra el pendrive seleccionado. Revisá modelo, capacidad y serial. Esta herramienta prepara el USB: no instala Debian en discos internos.</div>
-</section>
-
-<section>
-<div class="section-head"><span class="num">02</span><div><div class="tag">Instalación</div><h2>Instalar Debian</h2></div></div>
-<p>Arrancá la computadora desde el pendrive y realizá la instalación normal de Debian. La automatización del particionado y la instalación del sistema operativo es un proyecto separado y todavía no está habilitada.</p>
-</section>
-
-<section>
-<div class="section-head"><span class="num">03</span><div><div class="tag">Después de instalar</div><h2>Configurar Debian</h2></div></div>
-<p>En Debian 13, abrí una terminal con tu usuario normal y permisos sudo.</p>
-<div class="cmd"><pre id="setup">curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/install.sh -o linux-portable-install.sh &amp;&amp; less linux-portable-install.sh &amp;&amp; bash linux-portable-install.sh</pre><button onclick="copy('setup',this)">COPIAR</button></div>
-<p class="small">Instala el perfil i3 inicial. No instala modelos de IA ni particiona discos. El actualizador completo de dotfiles sigue pendiente.</p>
-</section>
-
-<section>
-<div class="section-head"><span class="num">04</span><div><div class="tag">Espacio de trabajo</div><h2>Extras · proyectos y notas</h2></div></div>
-<p>Todo lo técnico queda acá. Abrí solo la parte que estés trabajando.</p>
-
-<details><summary><strong>USB Preparer · preparar el medio</strong><span class="status">WINDOWS / LINUX</span></summary><div class="inside">
-<p>Ventoy + Debian Stable DVD-1 amd64. Verifica firma OpenPGP del manifiesto Debian, SHA-512 de la ISO y checksum del paquete Ventoy. Reutiliza ISO verificada desde caché local o pendrive.</p>
-<ul><li>Primera instalación de Ventoy: destructiva para el USB elegido.</li><li>Actualización de Ventoy existente: debe preservar la partición de datos.</li><li>No instala Debian en el disco interno, no reduce NTFS y no hace dual boot.</li><li>Falta prueba física de escritura y arranque en equipos reales.</li></ul>
-<a href="docs/projects/USB-PREPARER.md">Notas del proyecto</a> · <a href="usb-preparer/README.md">Documentación técnica</a>
-</div></details>
-
-<details><summary><strong>Instalar el sistema operativo · en esta PC o en otra</strong><span class="status">DISEÑO FUTURO</span></summary><div class="inside">
-<p>Hoy se prepara el USB y Debian se instala normalmente. Más adelante el menú podrá distinguir instalar en esta PC o preparar el medio para otra PC.</p>
-<details><summary>Modo guiado</summary><div class="inside"><p>Instalación estándar con decisiones visibles y confirmación antes de escribir.</p></div></details>
-<details><summary>Modo automático / dual boot</summary><div class="inside"><p>Solo cuando se identifiquen con certeza disco, Windows, EFI, BitLocker, hibernación y espacio realmente no asignado. Nunca interpretar espacio libre dentro de NTFS como espacio sin asignar.</p></div></details>
-<details><summary>Modo manual / avanzado</summary><div class="inside"><p>Vista completa de particiones y plan previo. No ejecutar acciones que no puedan explicarse y revisarse antes.</p></div></details>
-<a href="docs/AI-CONTEXT.md">Criterios de seguridad y decisiones</a>
-</div></details>
-
-<details><summary><strong>Linux Setup · Debian ya instalado</strong><span class="status">BASE IMPLEMENTADA</span></summary><div class="inside">
-<p>El script actual instala paquetes y configura i3 en Debian 13. No es todavía un actualizador declarativo completo.</p>
-<ul><li>Hace backup de la configuración i3 existente.</li><li>No muestra diff de todos los archivos.</li><li>No retira componentes obsoletos con manifiesto.</li><li>No ofrece rollback transaccional todavía.</li></ul>
-<a href="docs/projects/DESKTOP.md">Notas de desktop y dotfiles</a> · <a href="install.sh">Ver instalador</a>
-</div></details>
-
-<details><summary><strong>Personalización · Rice y perfiles</strong><span class="status">EN DESARROLLO</span></summary><div class="inside">
-<p>La idea es elegir un preset y poder cambiar cada pieza antes de instalar.</p>
-<details><summary>Balanced / default</summary><div class="inside"><p>Base actual: i3wm, i3bar+i3status, Rofi, Kitty, Picom y Firefox ESR. Mejorar después de probar en hardware.</p></div></details>
-<details><summary>Ultra-light</summary><div class="inside"><p>Menos servicios, dependencias, efectos y consumo. Pendiente de medir y definir.</p></div></details>
-<details><summary>Familiar / Windows-like</summary><div class="inside"><p>Flujo reconocible para migrantes, sin fingir que i3 tiene botones de ventana clásicos. Hay que evaluar si el WM elegido encaja con ese objetivo.</p></div></details>
-<details><summary>Custom · cambiar componentes</summary><div class="inside"><p>WM, barra, launcher, terminal, compositor, shell, prompt, fuentes, iconos, cursor, tema, wallpaper y utilidades. Cada opción necesita preview real, dependencias y configuración probada.</p></div></details>
-<div class="note">Polybar es una alternativa visual investigada, pero no está instalada en el perfil actual. No ofrecer como función instalable hasta preparar y probar sus dotfiles.</div>
-<a href="docs/projects/DESKTOP.md">Especificación de perfiles</a>
-</div></details>
-
-<details><summary><strong>Terminal Launcher · una app para todo</strong><span class="status">PROTOTIPO PARCIAL</span></summary><div class="inside">
-<p>La terminal actual de Windows tiene banner ASCII, resumen de sistema, barras e inventario de discos. Todavía no existe el menú universal.</p>
-<div class="ascii">LINUX PORTABLE                         v0.x
-────────────────────────────────────────────
-01  PREPARAR UN USB
-02  CONFIGURAR ESTE DEBIAN
-03  ACTUALIZAR DOTFILES
-04  PERSONALIZAR ESCRITORIO
-05  EXPLORAR IA LOCAL
-06  DIAGNÓSTICO
-07  DOCUMENTACIÓN
-↑↓ navegar   ENTER abrir   ESC volver   Q salir</div>
-<p class="small">Wireframe conceptual, no captura de la aplicación terminada.</p>
-<details><summary>Fastfetch · resumen de sistema</summary><div class="inside"><p>Referencia para mostrar OS, kernel, CPU, memoria y otros datos con buena jerarquía visual.</p><a href="https://github.com/fastfetch-cli/fastfetch">Repositorio Fastfetch</a></div></details>
-<details><summary>Donut ASCII 3D · animación opcional</summary><div class="inside"><p>Un toroide que gira usando caracteres ASCII. Debe ser un easter egg breve, desactivable y sin bloquear la operación.</p><a href="https://github.com/arkorty/donut.c">Repositorio donut.c</a></div></details>
-<details><summary>Qué debería hacer el menú</summary><div class="inside"><ul><li>Preparar USB para esta PC o para otra.</li><li>Configurar Debian existente.</li><li>Actualizar dotfiles desde GitHub con diff, backup y rollback.</li><li>Elegir perfiles visuales.</li><li>Abrir documentación de IA local.</li><li>Diagnóstico de solo lectura.</li></ul></div></details>
-<a href="docs/TERMINAL-DESIGN.md">Diseño y reglas de la terminal</a> · <a href="ui/powershell/terminal.ps1">Código actual</a>
-</div></details>
-
-<details><summary><strong>IA local autónoma y segura</strong><span class="status">PLANIFICACIÓN</span></summary><div class="inside">
-<p>Proyecto opcional, independiente del instalador base. La idea es que funcione offline, seleccione modelos según hardware y tenga memoria/RAG local sin ejecutar acciones peligrosas por su cuenta.</p>
-<details><summary>Motor y modelos</summary><div class="inside"><p>Evaluar llama.cpp y modelos GGUF; elegir por RAM/VRAM, tamaño, quant, licencia y rendimiento. No descargar automáticamente.</p><a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a></div></details>
-<details><summary>RAG y memoria</summary><div class="inside"><p>Evaluar SQLite FTS5, fuentes citadas, Markdown y compatibilidad con Obsidian. Memoria editable y exportable.</p></div></details>
-<details><summary>Autonomía segura</summary><div class="inside"><p>Router determinista, policy gate, herramientas allowlist, sandbox, límites de recursos, red explícita y aprobación humana para shell, instalaciones, borrados y escritura externa.</p></div></details>
-<a href="docs/projects/LOCAL-AI.md">Especificación IA local</a>
-</div></details>
-
-<details><summary><strong>Otras distribuciones · Ubuntu / Fedora / Arch</strong><span class="status">FUTURO</span></summary><div class="inside"><p>Debian es la primera y única distribución soportada por Linux Setup. Cada distribución necesita un provider propio para paquetes, servicios, firmas, releases y pruebas. No reutilizar el mismo script APT.</p></div></details>
-
-<details><summary><strong>Referencias visuales reales · i3 rice</strong></summary><div class="inside">
-<p>Capturas de autores de r/unixporn, enlazadas a sus publicaciones originales. Son inspiración, no el perfil instalado.</p>
-<div class="gallery">
-<figure class="shot"><a href="https://www.reddit.com/r/unixporn/comments/1ow8i5j/i3_basic_retro_theme_for_an_old_thinkpad/" target="_blank" rel="noopener"><img loading="lazy" src="https://preview.redd.it/i3-basic-retro-theme-for-an-old-thinkpad-v0-k6zho1moe21g1.png?auto=webp&crop=smart&s=6000f74e330f50d5584deb35da8d0dfdd97cba14&width=1200" alt="Escritorio i3 retro real"></a><figcaption><strong>Retro / ThinkPad</strong>Debian · i3 · Polybar · Rofi. <a href="https://www.reddit.com/r/unixporn/comments/1ow8i5j/i3_basic_retro_theme_for_an_old_thinkpad/">Autor y publicación</a></figcaption></figure>
-<figure class="shot"><a href="https://www.reddit.com/r/unixporn/comments/p42g3l/i3_simple_man_rice_one_dark_nord_dracula_mixture/" target="_blank" rel="noopener"><img loading="lazy" src="https://preview.redd.it/i3-simple-man-rice-one-dark-nord-dracula-mixture-v0-wfu8rnvgi9h71.png?auto=webp&crop=smart&s=5833c0d98ec68746d44738220ad73d1c50a82ef7&width=1200" alt="Escritorio i3 Nord Dracula real"></a><figcaption><strong>Nord / Dracula</strong>i3 · Polybar · Rofi · Alacritty. <a href="https://www.reddit.com/r/unixporn/comments/p42g3l/i3_simple_man_rice_one_dark_nord_dracula_mixture/">Autor y publicación</a></figcaption></figure>
+<p><small>La preview permite probar el diseño en desktop y celular. Es una simulación: no ejecuta comandos ni accede al almacenamiento.</small></p>
+<hr>
+<details><summary><strong>Extras · comandos y proyectos</strong></summary><div>
+<p><strong>Windows · PowerShell</strong></p><pre>[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; & { irm https://raw.githubusercontent.com/JuanManuelPM/Linux/main/launcher/windows.ps1 | iex }</pre>
+<p><strong>Linux · Terminal</strong></p><pre>bash -c 'script=$(curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/launcher/unix.sh 2>/dev/null || wget -qO- https://raw.githubusercontent.com/JuanManuelPM/Linux/main/launcher/unix.sh) && [ -n "$script" ] && exec bash -c "$script"'</pre>
+<p><strong>macOS · Terminal</strong></p><pre>bash -c 'script=$(curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/launcher/unix.sh 2>/dev/null || wget -qO- https://raw.githubusercontent.com/JuanManuelPM/Linux/main/launcher/unix.sh) && [ -n "$script" ] && exec bash -c "$script"'</pre>
+<p>Los comandos se activan cuando el PR esté integrado en main y exista un release estable.</p>
+<div class="links">
+<a href="AI-PROMPT.md">Prompt universal</a><a href="docs/AI-VISUAL-RULES.md">Reglas visuales</a><a href="docs/WEB-PREVIEW.md">Preview web</a><a href="docs/AI-CONTEXT.md">Contexto</a><a href="docs/DECISIONS.md">Decisiones</a><a href="docs/LEARNINGS.md">Aprendizajes</a><a href="docs/ROADMAP.md">Roadmap</a><a href="docs/TERMINAL-DESIGN.md">Diseño TUI</a>
+</div>
+<div class="links">
+<a href="docs/projects/USB-PREPARER.md">USB Preparer</a>
+<a href="docs/projects/USB-INVENTORY.md">Inventario USB</a>
+<a href="docs/projects/INSTALLATION-FLOW.md">Instalación</a>
+<a href="docs/projects/DESKTOP.md">Debian / Rice</a>
+<a href="docs/projects/DOTFILES-UPDATER.md">Dotfiles</a>
+<a href="docs/projects/APP-CATALOG.md">Apps</a>
+<a href="docs/projects/MUSIC-PRODUCTION.md">Música</a>
+<a href="docs/projects/WALLPAPERS.md">Wallpapers</a>
+<a href="docs/projects/LOCAL-AI.md">IA local</a>
 </div>
 </div></details>
-
-<details><summary><strong>Memoria para cualquier IA · continuidad</strong><span class="status">IMPORTANTE</span></summary><div class="inside">
-<p>Para continuar en otro chat, copiá el prompt breve. La IA debe leer el contexto canónico, decisiones, aprendizajes y roadmap antes de cambiar nada.</p>
-<div class="cmd"><pre id="prompt">Vas a mantener JuanManuelPM/Linux. Antes de cambiar algo, leé https://raw.githubusercontent.com/JuanManuelPM/Linux/main/docs/AI-CONTEXT.md y https://raw.githubusercontent.com/JuanManuelPM/Linux/main/AGENTS.md. Después consultá decisiones, aprendizajes, roadmap y la nota del proyecto afectado. Inspeccioná código real, respetá decisiones, distinguí implementado de pendiente, probá y actualizá la memoria del repo en el mismo commit.</pre><button onclick="copy('prompt',this)">COPIAR</button></div>
-<a href="AI-PROMPT.md">Prompt completo</a> · <a href="docs/AI-CONTEXT.md">Contexto canónico</a> · <a href="AGENTS.md">Reglas para agentes</a>
-</div></details>
-
-<details><summary><strong>Críticas y pendientes prioritarios</strong></summary><div class="inside">
-<ul><li>Validar físicamente el preparador USB en Windows y Linux antes de declararlo confiable.</li><li>Unificar scripts y documentación viejos para que exista una sola implementación.</li><li>Construir el menú universal de terminal.</li><li>Convertir Linux Setup en un actualizador declarativo que retire solo archivos propios obsoletos.</li><li>Mejorar el perfil i3 con capturas del equipo real y presets editables.</li><li>Diseñar instalación del OS por separado, con simulaciones y protección de discos.</li><li>Construir IA local con permisos y aislamiento, no un shell controlado por el modelo.</li><li>Probar GitHub Pages y el sitio público antes de prometer una URL desplegada.</li></ul>
-<a href="docs/ROADMAP.md">Ver roadmap completo</a> · <a href="docs/LEARNINGS.md">Ver errores que no deben repetirse</a>
-</div></details>
-</section>
-
-<footer>Linux Portable · <a href="https://github.com/JuanManuelPM/Linux">código fuente en GitHub</a> · La memoria y las decisiones viven en el repositorio.</footer>
 </main>
 <script>
-function copy(id,button){const value=document.getElementById(id).innerText;const old=button.innerText;const fallback=()=>{const el=document.createElement('textarea');el.value=value;document.body.appendChild(el);el.select();try{document.execCommand('copy');button.innerText='COPIADO'}catch(e){button.innerText='SELECCIONÁ Y COPIÁ'}el.remove();setTimeout(()=>button.innerText=old,1400)};if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(value).then(()=>{button.innerText='COPIADO';setTimeout(()=>button.innerText=old,1400)}).catch(fallback)}else fallback()}
+document.querySelectorAll("details > summary").forEach((summary) => {
+  summary.setAttribute("aria-expanded", String(summary.parentElement.open));
+  summary.addEventListener("click", () => {
+    const details = summary.parentElement;
+    queueMicrotask(() => summary.setAttribute("aria-expanded", String(details.open)));
+  });
+});
 </script>
 </body></html>

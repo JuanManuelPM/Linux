@@ -1,0 +1,67 @@
+name: Release terminal application
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Verify release tag and main ancestry
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::Use a stable vMAJOR.MINOR.PATCH tag"; exit 1; }
+          git fetch origin main
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main || { echo "::error::Release tags must point to a commit already merged into main"; exit 1; }
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.25.0"
+          cache: true
+
+      - name: Resolve modules
+        run: go mod tidy
+
+      - name: Test
+        run: go test ./...
+
+      - name: Vet
+        run: go vet ./...
+
+      - name: Build cross-platform binaries
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          VERSION="${GITHUB_REF_NAME#v}"
+          build() {
+            local goos="$1" goarch="$2" name="$3"
+            echo "Building $name"
+            CGO_ENABLED=0 GOOS="$goos" GOARCH="$goarch" go build -trimpath -ldflags="-s -w -X main.version=$VERSION -X main.sourceRef=$GITHUB_SHA" -o "dist/$name" ./cmd/linux-portable
+          }
+          build windows amd64 linux-portable-windows-amd64.exe
+          build linux amd64 linux-portable-linux-amd64
+          build linux arm64 linux-portable-linux-arm64
+          build darwin amd64 linux-portable-darwin-amd64
+          build darwin arm64 linux-portable-darwin-arm64
+          cd dist
+          sha256sum linux-portable-* > checksums.txt
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            dist/linux-portable-*
+            dist/checksums.txt

@@ -1,115 +1,155 @@
-# Linux Portable · contexto canónico para humanos e IA
+# Linux Portable · contexto canónico
 
-> Última revisión: 2026-12-22. Esta es la memoria central del proyecto. Actualizarla cuando cambien arquitectura, estado, comandos o decisiones.
+> Revisión: 2026-12-22. Esta es la memoria viva del proyecto. Actualizarla en el mismo cambio que altere código, comandos, arquitectura o estado.
 
 ## Propósito
 
-Crear un entorno Linux portable, repetible, seguro y personalizable, gestionado desde un repositorio público. La experiencia inicial debe ser tan simple que una persona sin conocimientos técnicos pueda elegir su sistema anfitrión, copiar un comando y responder las confirmaciones. La complejidad vive en la terminal y en las notas desplegables.
+Un repositorio público que ofrece una consola temporal para preparar medios de instalación, configurar Debian y, en el futuro, gestionar perfiles de escritorio y herramientas locales. La experiencia pública debe ser extremadamente sencilla: abrir GitHub, copiar un comando según el sistema anfitrión y entrar a una aplicación de terminal.
 
-La IA que mantenga el proyecto debe leer esta memoria, detectar contradicciones y proteger decisiones anteriores. No debe asumir que una idea ya está implementada ni que una conversación nueva conserva contexto.
+La memoria durable vive en GitHub, no en el historial de chat. Toda IA que continúe el proyecto debe leer AGENTS.md y este documento antes de proponer o modificar código.
 
 ## Principios no negociables
 
-1. Minimalismo primero: la portada muestra solo lo necesario; lo demás va en Extras.
-2. Una entrada por sistema anfitrión: Windows, Linux y macOS requieren comandos propios por diferencias de shell/permisos. Después se busca un menú común.
-3. Una sola fuente de verdad: no mantener scripts duplicados ni documentación contradictoria.
-4. Proyectos separados: USB, instalación/configuración del escritorio e IA local son productos distintos.
-5. Sin automatismos destructivos ocultos: mostrar modelo, capacidad, serial, particiones y montajes; nunca elegir un disco automáticamente.
-6. Revalidar identidad del destino justo antes de escribir y exigir confirmación inequívoca.
-7. Privilegios mínimos: elevar solo para la operación que lo requiera.
-8. Idempotencia y reversibilidad: diff, backup, instalación atómica y rollback.
-9. No borrar archivos ajenos: solo limpiar archivos registrados como administrados por el proyecto.
-10. No inventar compatibilidad: cada sistema operativo/distribución necesita implementación y pruebas.
-11. Apariencia validada en sistema real: no confundir capturas, conceptos y software instalado.
-12. IA local privada por defecto: sin telemetría, sin shell arbitrario y sin red implícita.
-13. Cada decisión, error repetido o cambio de estado se registra junto con el cambio de código.
+1. Minimalismo primero: README muestra solo tres comandos por sistema y un bloque Extras.
+2. Una entrada por anfitrión: Windows, Linux y macOS necesitan comandos distintos por shell y permisos; luego se abre el mismo TUI.
+3. Una sola fuente de verdad por función. No duplicar USB Preparer, Linux Setup ni el launcher.
+4. Diferenciar preparado USB, instalación Debian, configuración de escritorio y futura IA.
+5. Privilegios mínimos: no elevar al abrir la consola; pedir permisos justo antes de una acción que los requiere.
+6. Nunca elegir un disco automáticamente ni borrar un disco interno por inferencia.
+7. Revalidar identidad de un USB justo antes de escribir y exigir confirmación inequívoca.
+8. Cambios idempotentes, reversibles y auditables.
+9. No borrar archivos del usuario: solo retirar archivos que un manifiesto declare propiedad del proyecto.
+10. No declarar compatibilidad sin implementación y pruebas en ese entorno.
+11. No confundir maqueta visual con captura real o función disponible.
+12. Sin telemetría. Sin ejecución remota arbitraria. Sin comandos de IA ejecutados directamente en shell.
+13. Cada decisión, error repetido y cambio de estado se documenta junto al código.
+14. Nunca afirmar que una prueba física pasó si no hay evidencia real.
 
-## Mapa de proyectos y estado
+## Estado de proyectos
 
-| Proyecto | Objetivo | Estado |
-|---|---|---|
-| USB Preparer | Ventoy + ISO oficial Debian verificada | Windows/Linux implementados; falta prueba física |
-| Linux Setup | Configurar Debian 13 ya instalado | Perfil i3 base implementado; falta prueba real |
-| Terminal Launcher | Menú temporal universal que unifique tareas | Prototipo PowerShell de inventario/USB; menú pendiente |
-| Desktop Profiles / Rice | Dotfiles y perfiles visuales modulares | i3 base; presets y selector pendientes |
-| Local AI | IA autónoma local, segura, router y RAG | Planificación; no instalable hoy |
-| Multi-distro | Ubuntu/Fedora/Arch | Diseño futuro; Debian primero |
+| Proyecto | Estado real |
+|---|---|
+| USB Preparer | Windows y Linux implementados; falta prueba física |
+| Linux Setup | Perfil i3 base para Debian 13; falta prueba VM/hardware |
+| Terminal Launcher | TUI Go/Bubble Tea implementado en rama de trabajo; pendiente CI, release y prueba en Windows/Linux/macOS |
+| Desktop Profiles / Rice | Base i3; presets e intercambios de componentes pendientes |
+| Dotfiles updater | Diseño; no existe todavía un gestor declarativo completo |
+| Local AI / RAG | Planificación; no instalar ni descargar modelos todavía |
+| Multi-distro | Debian primero; Ubuntu/Fedora/Arch futuros |
 
-No mezclar el proyecto Prometeo ni otros proyectos personales con este repositorio.
+No mezclar Prometeo ni otros proyectos personales en este repositorio.
 
-## Experiencia pública deseada
+## Entrada pública y comandos
 
-La primera pantalla debe mostrar:
-1. Nombre y propósito en una línea.
-2. Preparar pendrive con comandos separados por Windows y Linux. macOS debe decir que el flasheo automatizado no está soportado.
-3. Instalar Debian normalmente desde el pendrive.
-4. Configurar un Debian existente con el comando de Linux Setup.
-5. Un solo bloque Extras con toggles anidados para proyectos, notas, referencias, decisiones y pendientes.
-6. Un prompt corto para que otra IA lea este contexto.
+El README solo debe mostrar:
+- Windows PowerShell: `[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; & { irm https://raw.githubusercontent.com/JuanManuelPM/Linux/main/launcher/windows.ps1 | iex }`
+- Linux: `bash -c 'script=$(curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/launcher/unix.sh 2>/dev/null || wget -qO- https://raw.githubusercontent.com/JuanManuelPM/Linux/main/launcher/unix.sh) && [ -n "$script" ] && exec bash -c "$script"'`
+- macOS: el mismo launcher Unix.
 
-El README es una guía breve para principiantes. index.html es la página interactiva. No poner opciones técnicas ni una lista de pendientes en la portada.
+La consola temporal se descarga desde GitHub Releases, verifica SHA-256, ejecuta el binario y limpia el directorio temporal al cerrar. No requiere Go, Python ni instalar una aplicación. El botón de actualización consulta el último release, muestra su fecha, descarga el binario nuevo con progreso Pac-Man basado en bytes reales, verifica SHA-256 y relanza la aplicación desde otro directorio temporal.
 
-## Comandos públicos actuales
+**Estado de publicación:** estos comandos son el contrato público previsto. En la rama feat/temporary-terminal-launcher están los scripts y el TUI; no considerar el comando operativo hasta que el PR esté integrado en main y exista al menos un release v0.1.0 con los cinco assets y checksums.txt. No inventar URL de descarga alternativa.
 
-No cambiar estos comandos sin actualizar README, index.html, documentación y pruebas.
+### Assets de release
 
-### Windows · USB Preparer
+- linux-portable-windows-amd64.exe
+- linux-portable-linux-amd64
+- linux-portable-linux-arm64
+- linux-portable-darwin-amd64
+- linux-portable-darwin-arm64
+- checksums.txt
 
-Abrir PowerShell y ejecutar:
+El workflow .github/workflows/release.yml publica al crear un tag v*. El CI normal valida Go, Bash, PowerShell, JSON, enlaces y HTML/JS.
 
-    [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; irm https://raw.githubusercontent.com/JuanManuelPM/Linux/main/usb-preparer/windows/start.ps1 | iex
+### Tecnología elegida
 
-El lanzador descarga el preparador desde GitHub. El preparador solicita elevación de administrador, comprueba dependencias, verifica firma OpenPGP del manifiesto Debian y SHA-512 de la ISO, muestra discos y exige confirmación con serial. La primera instalación de Ventoy borra el pendrive elegido.
+- Go 1.25.0 para desarrollo/build.
+- Bubble Tea v2.0.2 para TUI.
+- Lip Gloss v2.0.2 para estilos y composición.
+- Builds CGO_ENABLED=0.
+- Un solo TUI compartido; lanzadores por OS solo descargan, verifican, ejecutan y limpian.
 
-### Linux · USB Preparer
+### Menú real previsto en esta primera versión
 
-    bash <(curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/usb-preparer/linux/prepare.sh)
+- Windows: Preparar un pendrive, Guía de instalación, Buscar actualizaciones, Notas y proyectos, Cerrar.
+- Linux Debian 13: las opciones anteriores más Configurar este Debian.
+- Linux de otra distribución: USB, guía, actualizaciones, notas y cerrar.
+- macOS: guía, actualizaciones, notas y cerrar. No flashea USB.
+- Opciones no implementadas no deben aparecer como activas.
 
-El script admite APT, DNF, Pacman y Zypper para dependencias. El flujo requiere Linux, sudo, disco USB identificable y serial. Verifica firma Debian/SHA-512 y checksum SHA-256 de Ventoy.
+El TUI usa alternate screen, navegación por teclado, panel oscuro, cian/violeta/verde y un donut ASCII 3D opcional. En terminales pequeñas se debe priorizar legibilidad y esconder adornos. No depender de Nerd Fonts.
 
-### macOS
+## Temporales, cachés y efectos persistentes
 
-No existe preparador de flasheo automatizado. No presentar el script Linux como compatible con macOS. Una herramienta gráfica externa puede usarse manualmente, pero no forma parte del flujo automatizado.
+La aplicación en sí:
+- Binario descargado a una carpeta temporal única.
+- Launcher Windows/Linux/macOS limpia esa carpeta al cerrar.
+- El auto-updater usa otra carpeta temporal para el proceso nuevo; ese proceso limpia su carpeta al salir.
+- No crea servicios, accesos directos ni carpetas de instalación.
+- Si GitHub está caído o no hay conexión, el launcher no puede descargar/actualizar.
 
-### Debian 13 · Linux Setup
+Datos que sí persisten intencionalmente:
+- ISO Debian verificada: Windows en LOCALAPPDATA/LinuxPortable/ISO; Linux en XDG_CACHE_HOME o ~/.cache/linux-portable/usb/iso. Se conserva para no descargar varios GB otra vez.
+- El USB ya preparado conserva Ventoy e ISO.
+- Windows USB Preparer puede instalar Gpg4win si falta GnuPG; esa dependencia queda instalada en Windows. No confundir con la app temporal.
+- Linux USB Preparer instala dependencias faltantes mediante el gestor de paquetes.
+- Linux Setup instala paquetes del sistema y conserva backups de configuración i3.
 
-    curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/install.sh -o linux-portable-install.sh && less linux-portable-install.sh && bash linux-portable-install.sh
-
-Se ejecuta después de instalar Debian 13, desde el usuario normal con sudo. Comprueba distribución/versión, pide confirmación, instala paquetes y respalda la configuración i3 existente antes de descargar la configuración del repositorio. No particiona ni formatea discos.
-
-**Importante:** install.sh todavía no es un gestor declarativo completo de dotfiles. No tiene manifiesto de propiedad, diff, rollback transaccional ni limpieza segura de componentes retirados.
+Temporales de trabajo del USB:
+- Windows: carpeta temporal única, eliminada en finally.
+- Linux: mktemp con trap de limpieza.
+- No borrar la caché ISO al cerrar la app.
 
 ## USB Preparer
 
-- Ventoy, no flasheo raw de la ISO, para guardar varias imágenes y reutilizar el USB.
-- Resolver Debian Stable DVD-1 amd64 desde el directorio oficial; no hardcodear versión puntual.
-- Verificar firma OpenPGP de SHA512SUMS antes de confiar en SHA-512 de ISO.
-- Verificar paquete Ventoy con checksum del release.
-- Reutilizar ISO verificada desde caché local/USB y comprobarla antes de usar.
-- Instalar Ventoy por primera vez es destructivo. Actualizar Ventoy existente debe preservar datos.
-- Mostrar modelo, capacidad, serial, bus, particiones, volúmenes y montajes.
-- No reducir NTFS, particionar discos internos ni instalar Debian en el disco de la PC.
-- DVD-1 permite una instalación base más útil sin red; paquetes/actualizaciones fuera del medio requieren Internet.
+Implementación única:
+- Windows: usb-preparer/windows/start.ps1 → prepare.ps1.
+- Linux: usb-preparer/linux/prepare.sh.
 
-Pendientes: pruebas físicas Windows/Linux; escenarios con varios discos, serial ausente, USB con datos, Ventoy existente, desconexión y hash incorrecto; revalidación Linux; macOS sin soporte de flasheo.
+Flujo:
+1. Detectar dependencias y host.
+2. Resolver Debian Stable DVD-1 amd64 desde el índice oficial.
+3. Verificar firma OpenPGP de SHA512SUMS con huella completa.
+4. Verificar SHA-512 de ISO.
+5. Descargar Ventoy oficial y verificar checksum del release.
+6. Mostrar dispositivos y sus datos de identificación.
+7. Elegir el USB manualmente.
+8. Confirmar con serial.
+9. Instalar Ventoy por primera vez (destructivo) o actualizar Ventoy existente preservando datos.
+10. Copiar ISO y verificarla de nuevo desde el USB.
+11. Escribir manifest.
 
-Ver docs/projects/USB-PREPARER.md y usb-preparer/ para la implementación.
+No hace hoy:
+- instalar Debian en disco interno;
+- automatizar dual boot;
+- borrar el disco actual;
+- reducir NTFS;
+- elegir automáticamente un USB;
+- flashear desde macOS;
+- mostrar una galería completa de nombres/archivos de cada USB.
 
-## Instalación del sistema operativo
+Pendientes: pruebas físicas Windows/Linux, múltiples discos, serial ausente, USB con datos, Ventoy existente, interrupciones, hash/firma inválidos y recuperación.
 
-Preparar USB no es instalar Debian. Hoy el usuario arranca Ventoy e instala Debian normalmente. La instalación automatizada futura puede tener:
-- modo guiado estándar;
-- instalación en esta PC o preparación para otra PC;
-- automático solo con hardware/particionado inequívocos;
-- dual boot solo con espacio no asignado real y Windows/EFI/BitLocker/hibernación comprobados;
-- modo manual/avanzado con vista previa.
+La futura vista de USB debe ser de solo lectura antes de elegir destino y mostrar modelo, serial, bus, capacidad, espacio usado/libre, particiones, etiquetas, montajes y nombres de archivos/carpetas de primer nivel bajo acción explícita. No leer contenido de archivos ni escanear todo el dispositivo automáticamente.
 
-No reducir ni borrar particiones por inferencia. Disk 0, /dev/sda, etiquetas de volumen o espacio libre dentro de NTFS no identifican por sí solos un destino seguro.
+Ver docs/projects/USB-PREPARER.md y usb-preparer/.
 
-## Linux Setup y desktop
+## Instalación de Debian
 
-### Perfil real actual
+Preparar un USB no instala Debian. Hoy se arranca Ventoy, se elige la ISO y se usa el instalador oficial de Debian normalmente.
 
+Futuro menú:
+- instalación guiada simple;
+- preparar USB para esta PC o para otra;
+- modo automático solo con hardware/particionado inequívocos y vista previa;
+- dual boot solo con espacio no asignado real y comprobaciones de EFI, Windows, BitLocker y hibernación;
+- modo avanzado/manual.
+
+El borrado total solo podría existir como opción avanzada, con identificación inequívoca del disco y confirmación de texto específico. No se implementa en esta versión.
+
+## Linux Setup y escritorio
+
+Perfil base actual:
 - Debian 13.
 - i3wm sobre X11.
 - i3bar + i3status.
@@ -118,97 +158,144 @@ No reducir ni borrar particiones por inferencia. Disk 0, /dev/sda, etiquetas de 
 - Picom.
 - Firefox ESR.
 
-i3 es tiling: organiza ventanas en contenedores y workspaces. No simular controles de minimizar/maximizar/cerrar de un escritorio tradicional.
+i3 es tiling: organiza ventanas en contenedores/workspaces. No simular botones minimizar/maximizar/cerrar como un escritorio tradicional.
 
-### Personalización futura
+`install.sh` solo funciona en Debian 13, requiere usuario normal y sudo, instala paquetes, respalda configuración i3 anterior y descarga la configuración actual. No particiona ni formatea. No es todavía un actualizador declarativo: no tiene manifiesto de propiedad, diff, rollback transaccional ni limpieza de componentes retirados.
 
-Crear perfiles coherentes:
-- **Balanced/default:** base actual mejorada.
-- **Ultra-light:** menos servicios, dependencias y efectos.
-- **Familiar/Windows-like:** flujo reconocible para migrantes, sin fingir que i3 es Windows.
-- **Custom:** elegir WM, barra, launcher, terminal, compositor, shell, prompt, fuentes, iconos, cursor, tema, wallpaper y utilidades.
+Futuros perfiles:
+- Balanced/default.
+- Ultra-light.
+- Familiar/Windows-like.
+- Custom por componentes: WM, barra, launcher, terminal, compositor, shell, prompt, fuentes, iconos, cursor, tema, wallpaper y utilidades.
 
-Cada preset debe tener previews reales, componentes exactos, impacto/compatibilidad y qué instalará/retirará. Debe poder editarse antes de generar plan. No ofrecer combinaciones sin dotfiles, dependencias y pruebas.
+Cada perfil requiere preview real, lista exacta de paquetes/dotfiles, compatibilidad, conflictos y plan antes de aplicar.
 
-### Actualizador declarativo deseado
+## Actualizador declarativo de dotfiles
 
-1. Descargar manifiesto y archivos versionados desde GitHub.
-2. Detectar sistema, versión y usuario.
+Objetivo futuro:
+1. Manifiesto de archivos administrados.
+2. Detectar SO, versión y usuario.
 3. Comparar estado actual con el deseado.
-4. Mostrar diff y lista de archivos a crear/cambiar/retirar.
-5. Respaldar archivos administrados existentes.
-6. Instalar atómicamente.
-7. Retirar solo archivos registrados como propiedad del proyecto y ausentes del manifiesto.
+4. Mostrar diff y lista de crear/cambiar/retirar.
+5. Backup.
+6. Instalación atómica.
+7. Retirar solo archivos propios registrados que desaparecen del manifiesto.
 8. Validar sintaxis/servicios.
 9. Rollback si falla.
 10. Registrar versión instalada y resultado.
 
-Nunca borrar ~/.config entero ni carpetas por coincidencia de nombre. No tocar configuraciones que no pertenezcan al manifiesto.
+Nunca borrar ~/.config entero ni carpetas por coincidencia de nombre. No tocar archivos desconocidos.
 
-Ver docs/projects/DESKTOP.md.
+## Packs de aplicaciones y producción
 
-## Terminal Launcher
+Pendiente de investigar y catalogar, no instalar aún:
+- Navegador: Firefox.
+- Comunicación: Discord.
+- Notas/conocimiento: Obsidian.
+- Producción musical: DAW, plugins, instrumentos, efectos y dependencias libres.
+- Fuentes, iconos, wallpapers y utilidades.
+- Cada ficha futura debe incluir imagen real, licencia, repositorio oficial, método de instalación, compatibilidad, tamaño y estado (investigando/listo/instalable).
 
-### Lo que existe
-ui/powershell/terminal.ps1 dibuja banner ASCII, estado del host/CPU/memoria, barras e inventario de discos/particiones/volúmenes en Windows. Se usa desde usb-preparer/windows/prepare.ps1. Linux tiene un script Bash separado. No existe todavía un menú universal. Los temas declaran flags Animation/Banner, pero el código actual no implementa la animación de donut.
-
-### Objetivo
-Una app de terminal temporal descargada desde GitHub con un comando propio por sistema anfitrión. Menú deseado:
-1. Preparar USB para esta PC o para otra PC.
-2. Instalar Debian en modo guiado (futuro).
-3. Configurar Debian existente.
-4. Actualizar dotfiles.
-5. Personalizar perfil de escritorio.
-6. Explorar/instalar IA local cuando exista.
-7. Diagnóstico de solo lectura.
-8. Abrir documentación web.
-
-Detectar anfitrión y mostrar solo acciones compatibles. Pedir privilegios justo antes de la acción que los requiere. No descargar modelos ni flashear discos al abrir el menú.
-
-Estética: terminal oscura, sobria, máximo tres acentos, banner opcional, progreso real, cancelación, fallback ASCII. Fastfetch como referencia: https://github.com/fastfetch-cli/fastfetch. Donut 3D ASCII opcional/desactivable: https://github.com/arkorty/donut.c. Ver docs/TERMINAL-DESIGN.md.
+Los packs deben ser modulares, actualizables y capaces de retirar solo componentes administrados por manifiesto.
 
 ## IA local autónoma y segura
 
 Estado: planificación. No descargar modelos en la instalación base.
 
-Objetivos: inventario de hardware; selección de modelos por RAM/VRAM, licencia, tamaño y latencia; evaluar llama.cpp/GGUF; router determinista; RAG local (evaluar SQLite FTS5 primero); documentos Markdown/Obsidian; memoria local editable; modos offline/online explícitos; herramientas con permisos granulares.
+Objetivos:
+- inventario de hardware;
+- selección de modelos por RAM/VRAM, licencia, tamaño, velocidad y cuantización;
+- evaluar llama.cpp y GGUF;
+- router determinista;
+- RAG local, primero evaluar SQLite FTS5;
+- documentos Markdown/Obsidian y memoria editable;
+- modo offline/online explícito;
+- harness con herramientas limitadas y permisos granulares.
 
-Seguridad: el modelo no es una política de seguridad. No ejecutar texto generado directamente en shell. Separar planner, policy gate y executor. Allowlist de herramientas y argumentos tipados, usuario sin privilegios, sandbox, red desactivada por defecto en modo offline, aprobación humana para acciones sensibles, defensa contra prompt injection, límites de recursos y logs sin secretos. Mostrar origen/licencia/checksum/espacio antes de descargar modelos.
+Seguridad:
+- el modelo no es una política de seguridad;
+- no ejecutar texto generado directamente en shell;
+- separar planner, policy gate y executor;
+- allowlist de herramientas y argumentos tipados;
+- usuario sin privilegios y sandbox;
+- red desactivada por defecto en modo offline;
+- aprobación humana para acciones sensibles;
+- defensa contra prompt injection;
+- límites de recursos y logs sin secretos;
+- mostrar origen/licencia/checksum/espacio antes de descargar modelos.
 
 Ver docs/projects/LOCAL-AI.md.
 
 ## Multi-distro
 
-Debian es el primer objetivo y la única distro soportada por Linux Setup hoy. Futuro: Ubuntu, Fedora y Arch con adaptadores separados para paquetes, versiones, cadena de confianza, servicios y pruebas. No reutilizar el mismo script APT para todas.
+Debian es la única distro soportada por Linux Setup hoy. Futuro: Ubuntu, Fedora y Arch con adaptadores separados para paquetes, versiones, servicios, cadena de confianza y pruebas. No reutilizar APT para todas.
 
-## README y GitHub
+## README, web y memoria
 
-- README: inicio corto, comandos por sistema anfitrión, tres pasos, límites y enlaces.
-- index.html: landing page interactiva con toggles anidados.
-- Extras: notas técnicas, proyectos, decisiones, roadmap y recursos.
-- Usar details/summary para contenido plegable.
-- GitHub admite imágenes/GIF, enlaces relativos y secciones plegables, pero no confiar en CSS/JavaScript arbitrario dentro del README.
-- No usar dos columnas para instrucciones críticas en móvil.
-- GIF solo cuando muestre una función real, con texto legible y peso razonable.
-- Referencias: https://github.com/agnezi/awesome-readme-examples y https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax
-
-## Archivos clave
-
-- README.md: inicio simple.
-- index.html: página interactiva (fuente HTML; requiere Pages habilitado).
-- AI-PROMPT.md: prompt corto para chats nuevos.
-- AGENTS.md: protocolo común.
-- .github/copilot-instructions.md: instrucciones Copilot.
-- docs/AI-CONTEXT.md: memoria canónica.
-- docs/DECISIONS.md: decisiones.
+- README.md: comandos por anfitrión + Extras plegable; no mostrar tres operaciones separadas.
+- index.html: misma experiencia de una columna, comandos copiables y Extras anidado.
+- docs/images/terminal-preview.svg: preview conceptual, no captura real.
+- AI-PROMPT.md: prompt para chats nuevos.
+- AGENTS.md: protocolo obligatorio.
+- docs/DECISIONS.md: decisiones vigentes.
 - docs/LEARNINGS.md: errores y prevención.
 - docs/ROADMAP.md: pendientes.
-- docs/TERMINAL-DESIGN.md: diseño y referencias de terminal.
-- docs/projects/: notas específicas.
+- docs/TESTING.md: pruebas reales/CI.
+- docs/projects/: notas específicas: USB Preparer, USB inventory, instalación, escritorio, dotfiles updater, app catalog, music production, wallpapers y Local AI.
 - usb-preparer/: única implementación USB.
-- install.sh y config/i3/: Linux Setup actual.
-- ui/powershell/: UI terminal Windows actual.
+- cmd/linux-portable/: TUI y actualización.
+- launcher/: bootstrap temporal por sistema.
+- .github/workflows/release.yml: releases por tag.
 
 ## Cierre obligatorio de cada sesión
 
-Actualizar estado y pendientes; registrar decisiones/aprendizajes; actualizar comandos/rutas si cambian; ejecutar pruebas; comprobar enlaces; dejar commit y limitaciones. El siguiente agente debe continuar desde estos archivos, no pedirle al usuario que reconstruya la historia.
+Leer memoria antes de empezar. Actualizar estado, decisiones, aprendizajes y pendientes junto con el código. Ejecutar pruebas y citar resultados exactos. Verificar enlaces, comandos y compatibilidad. Separar lo que está en rama, mergeado, publicado y probado. El siguiente agente no debe pedirle al usuario que reconstruya el contexto.
+
+### Pinning de scripts y TTY
+
+Los binarios release reciben dos variables por linker: version y sourceRef=GITHUB_SHA. USB Windows, USB Linux y install.sh se descargan desde raw.githubusercontent.com/<repo>/<sourceRef>/<path>. Así el script que se ejecuta corresponde al código exacto con el que se compiló el binario, incluso si main cambia después.
+
+Los scripts se guardan dentro del directorio temporal del ejecutable y se eliminan al volver al menú. El stdin/stdout/stderr se hereda para que Read-Host, read, sudo y las confirmaciones funcionen en la terminal original.
+
+El comando Unix usa un bash -c con command substitution y luego exec bash -c; conserva stdin de terminal y permite comprobar el código de descarga. No usar curl | bash ni process substitution sin validar el estado de curl.
+
+### Microinteracciones del TUI
+- Donut ASCII 3D propio, animación desactivable con A y oculta en terminales angostas.
+- Primer launcher: progreso nativo de curl/wget en Unix y PowerShell en Windows.
+- Auto-update: barra Pac-Man basada en bytes reales y Content-Length. Si no hay Content-Length, no mostrar porcentaje inventado.
+- Descarga ISO: Windows muestra progreso nativo de PowerShell; Linux conserva la barra de curl.
+- Fastfetch es una referencia para un futuro diagnóstico, no una dependencia instalada por la app.
+
+### Limpieza ante cierres forzados
+
+El launcher escribe .owner.pid en su directorio temporal. El actualizador hace lo mismo en el directorio de la nueva versión y espera a que termine, evitando que el shell recupere el prompt mientras el TUI nuevo sigue leyendo el teclado. En el siguiente arranque, el launcher elimina solo directorios con prefijo propio, marcador PID válido y proceso dueño inexistente. Nunca limpia carpetas sin marcador. Los temporales de USB/Linux Setup se colocan dentro del directorio de la app.
+
+## Índice obligatorio de notas por proyecto
+
+Antes de tocar una parte, abrir su documento específico:
+- USB y escritura de medios: docs/projects/USB-PREPARER.md
+- Inventario de dispositivos y vista de archivos: docs/projects/USB-INVENTORY.md
+- Instalación, equipo anfitrión/destino y dual boot: docs/projects/INSTALLATION-FLOW.md
+- Escritorio, rice y perfiles: docs/projects/DESKTOP.md
+- Actualizador declarativo y rollback de dotfiles: docs/projects/DOTFILES-UPDATER.md
+- Catálogo de aplicaciones y licencias: docs/projects/APP-CATALOG.md
+- Producción musical y plugins: docs/projects/MUSIC-PRODUCTION.md
+- Wallpapers: docs/projects/WALLPAPERS.md
+- IA local, harness, RAG y policy gate: docs/projects/LOCAL-AI.md
+
+El índice no sustituye el código real. Leer la nota, inspeccionar implementación y verificar qué está efectivamente disponible.
+
+- Diseño y evolución de la TUI: docs/TERMINAL-DESIGN.md.
+
+
+## Web preview y sistema visual (2026-12-22)
+
+- `preview/index.html` es una preview interactiva de la TUI para iterar desde celular y desktop.
+- Reproduce los tokens y la jerarquía de Bubble Tea/Lip Gloss, y refleja las opciones reales de `internal/platform.MenuItems`.
+- Hosts disponibles en la preview: Windows, Linux, macOS y Android. Android es solo exploración visual; no existe binario Android/Termux soportado.
+- Tamaños de prueba: desktop, 738×332 landscape y 332×738 portrait. Son marcos visuales, no una promesa sobre la densidad real de un terminal móvil.
+- Los controles simulan navegación. No ejecutan scripts, no instalan Termux y no acceden a discos ni archivos.
+- La preview no sustituye la TUI Go ni se considera captura real. La validación final requiere ejecutar el binario en Windows Terminal, GNOME Terminal y macOS Terminal.
+- Contrato visual universal: `docs/AI-VISUAL-RULES.md`. Antes de cualquier trabajo UI, cada IA debe leerlo y seguir la escala 4/8/12/16/24/32/48 px, dejar 12 px bajo cada control y 16–24 px bajo grupos, probar portrait/landscape/desktop y atribuir GIFs/imágenes.
+- README y landing page se mantienen deliberadamente mínimos; los detalles viven en Extras y documentos especializados.
+- La URL canónica prevista de Pages es `https://juanmanuelpm.github.io/Linux/preview/`, pero Pages no está habilitado todavía. No presentarla como activa hasta comprobar un deployment exitoso. Para revisión inmediata se usa un visor externo apuntando a la rama de preview.

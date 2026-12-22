@@ -37,3 +37,34 @@ Las columnas fijas pueden verse mal en teléfonos y GitHub elimina estilos. Mant
 
 ## L-012 · No usar progreso decorativo
 Un porcentaje solo aparece si el proceso informa progreso medible. Si no hay estimación, mostrar etapa y spinner, no un porcentaje inventado.
+
+## L-013 · Un TUI multiplataforma evita dos productos
+Mantener una UI PowerShell y otra Bash produciría diferencias visuales y lógica duplicada. Usar un binario Go compartido; los launchers por OS solo descargan/verifican/ejecutan/limpian.
+
+## L-014 · App temporal no significa borrar datos útiles
+Eliminar el binario y el directorio temporal de ejecución, pero conservar la caché ISO Debian para evitar repetir descargas grandes. Las dependencias instaladas por una acción (Gpg4win/paquetes APT) son efectos persistentes distintos y deben informarse.
+
+## L-015 · SHA-256 no es firma del publicador
+Un checksum descargado junto al binario detecta corrupción accidental, pero si el release o el repositorio se comprometen, ambos pueden sustituirse. No llamarlo firma. Evaluar GitHub Artifact Attestations o firma verificable en una etapa posterior.
+
+## L-016 · Código en rama no es aplicación publicada
+El launcher de main requiere que scripts estén mergeados y que exista un GitHub Release con todos los assets. No presentar comandos como operativos antes de verificar main + release + checksum + ejecución.
+
+## L-017 · No alimentar una TUI por stdin de un pipe
+Si se ejecuta curl URL | bash, Bash hereda el pipe como stdin y el binario hijo no ve una terminal interactiva. Usar bash -c 'script=$(curl ... || wget ...) && [ -n "$script" ] && exec bash -c "$script"' en el comando público. Para scripts internos, descargarlos a un archivo temporal y ejecutar bash archivo, heredando stdin/stdout/stderr.
+
+## L-018 · Fijar scripts al commit de la app
+Un binario release que descarga scripts desde main puede ejecutar código más nuevo que su propia versión. Inyectar sourceRef=GITHUB_SHA en el binario y descargar todos los scripts/configuración de ese commit. El fallback main solo aplica a ejecución manual.
+
+## L-019 · Animar no es fingir progreso
+El Pac-Man del updater se mueve según bytes reales descargados. No simular un porcentaje en acciones cuyo progreso no se puede medir. En esos casos usar una animación de espera sin porcentaje o mostrar etapas.
+
+## L-020 · Un cierre forzado puede saltarse finally/defer
+La limpieza normal usa finally/trap/defer. Para cierres de consola o procesos terminados a la fuerza, cada carpeta temporal propia lleva .owner.pid; el siguiente launcher elimina solo carpetas con prefijo y marcador cuyo PID ya no existe. Las acciones delegadas deben escribir dentro del directorio temporal de la app.
+
+## L-021 · Una nota no indexada está perdida
+Toda nota nueva debe aparecer en README Extras, la página interactiva y el índice canónico AI-CONTEXT. El validador de CI debe rechazar notas huérfanas para que la memoria no dependa de que alguien recuerde dónde están.
+
+
+## L-022 · Una preview web no es una TUI ejecutada
+Una página puede recrear la cuadrícula, colores y navegación para iterar desde móvil, pero no sustituye la salida real de Bubble Tea/Lip Gloss ni ejecuta comandos. Etiquetar siempre «preview web / simulación», reflejar el menú Go real y validar después en terminales anfitrionas. Android/Termux no se debe mostrar como plataforma ejecutable hasta que haya un build y pruebas reales.

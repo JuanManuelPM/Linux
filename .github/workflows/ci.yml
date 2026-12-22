@@ -1,47 +1,117 @@
 name: Linux Portable CI
 on:
   push:
-    branches: [main]
+    branches: ["**"]
   pull_request:
     branches: [main]
   workflow_dispatch:
+concurrency:
+  group: ci-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
 jobs:
   checks:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.25.0"
+          cache: true
+
+      - name: Resolve Go modules
+        run: go mod tidy
+
+      - name: Verify module lock is committed
+        run: |
+          git diff --exit-code -- go.mod go.sum
+          go mod verify
+
+      - name: Preserve module checksums
+        uses: actions/upload-artifact@v4
+        with:
+          name: go-module-checksums
+          path: |
+            go.mod
+            go.sum
+          retention-days: 7
+
+      - name: Go formatting
+        run: |
+          files="$(gofmt -l cmd internal)"
+          if [ -n "$files" ]; then
+            echo "Unformatted Go files:"
+            echo "$files"
+            exit 1
+          fi
+
+      - name: Go tests and vet
+        run: |
+          go test ./...
+          go vet ./...
+          go build ./...
+
+      - name: Cross-compile release targets
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/linux-portable-builds
+          build() {
+            local goos="$1" goarch="$2" suffix="$3"
+            CGO_ENABLED=0 GOOS="$goos" GOARCH="$goarch" go build -trimpath -o "/tmp/linux-portable-builds/$suffix" ./cmd/linux-portable
+          }
+          build windows amd64 windows-amd64.exe
+          build linux amd64 linux-amd64
+          build linux arm64 linux-arm64
+          build darwin amd64 darwin-amd64
+          build darwin arm64 darwin-arm64
+
       - name: Bash syntax
         run: |
           bash -n install.sh
           bash -n scripts/doctor.sh
           bash -n usb-preparer/linux/prepare.sh
+          bash -n launcher/unix.sh
+
       - name: JSON validation
         run: python3 -m json.tool ai/model-catalog.json >/dev/null
+
       - name: Required files
         run: |
           test -s README.md
           test -s index.html
+          test -s preview/index.html
+          test -s docs/AI-VISUAL-RULES.md
+          test -s docs/WEB-PREVIEW.md
           test -s config/i3/config
           test -s docs/INSTALL.md
           test -s usb-preparer/README.md
           test -s usb-preparer/windows/prepare.ps1
           test -s usb-preparer/windows/start.ps1
           test -s usb-preparer/linux/prepare.sh
-          test -s ui/powershell/terminal.ps1
-          test -s ui/powershell/themes/default.psd1
-          test -s ui/powershell/themes/minimal.psd1
-          test -s ui/powershell/themes/matrix.psd1
+          test -s launcher/windows.ps1
+          test -s launcher/unix.sh
+          test -s cmd/linux-portable/main.go
+          test -s cmd/linux-portable/update.go
+          test -s docs/images/terminal-preview.svg
+          test -s scripts/validate-repo.py
+
       - name: Repository documentation validation
         run: python3 scripts/validate-repo.py
+
       - name: PowerShell syntax
         shell: pwsh
         run: |
-          $script = Get-Content usb-preparer/windows/prepare.ps1 -Raw
-          [scriptblock]::Create($script) | Out-Null
-          $launcher = Get-Content usb-preparer/windows/start.ps1 -Raw
-          [scriptblock]::Create($launcher) | Out-Null
-          $ui = Get-Content ui/powershell/terminal.ps1 -Raw
-          [scriptblock]::Create($ui) | Out-Null
+          foreach ($path in @(
+            "launcher/windows.ps1",
+            "usb-preparer/windows/prepare.ps1",
+            "usb-preparer/windows/start.ps1",
+            "ui/powershell/terminal.ps1"
+          )) {
+            $script = Get-Content $path -Raw
+            [scriptblock]::Create($script) | Out-Null
+          }
           foreach ($theme in Get-ChildItem ui/powershell/themes/*.psd1) {
             Import-PowerShellDataFile -Path $theme.FullName | Out-Null
           }

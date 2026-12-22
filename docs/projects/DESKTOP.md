@@ -25,3 +25,17 @@ Polybar no está incluida en el perfil actual.
 
 ## Actualizador declarativo
 Crear manifiesto de propiedad por archivo, diff, backup versionado, instalación atómica, validación, rollback y limpieza limitada a archivos propios retirados. No borrar carpetas generales ni archivos ajenos.
+
+
+## Referencia visual · Polybar
+
+Polybar es una alternativa de barra para i3, pero **no forma parte del perfil instalado**. La referencia siguiente es una captura del README oficial del proyecto, no una captura de nuestro escritorio.
+
+![Captura oficial de la configuración por defecto de Polybar](https://raw.githubusercontent.com/polybar/polybar/3.7.2/doc/_static/default.png)
+
+- Proyecto y documentación: https://github.com/polybar/polybar
+- README fijado a la versión 3.7.2: https://github.com/polybar/polybar/blob/3.7.2/README.md
+- Configuración: https://github.com/polybar/polybar/wiki
+- Licencia del proyecto: MIT. La imagen se enlaza desde el repositorio original, no se copia al nuestro.
+
+Todavía no agrego un GIF de terceros: no encontré uno oficial con procedencia y condiciones de reutilización suficientemente claras. Para una ficha futura, primero usar capturas oficiales; después GIFs de autores que permitan su reutilización. Ver `docs/AI-VISUAL-RULES.md`.
