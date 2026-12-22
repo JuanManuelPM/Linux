@@ -21,7 +21,7 @@ En la rama feat/temporary-terminal-launcher:
 - Los scripts se descargan a un temporal junto al ejecutable y se ejecutan con stdin/stdout/stderr heredados.
 - La app delega USB en usb-preparer/ y setup en install.sh.
 - El menú solo habilita USB Windows/Linux, guía Debian, Setup Debian 13, Update, Notes y Exit.
-- El auto-updater compara la versión, descarga el binario de release, verifica checksum y lanza un nuevo proceso desde otra carpeta temporal.
+- El auto-updater compara la versión, muestra fecha de publicación, descarga el binario de release con barra Pac-Man basada en bytes reales, verifica checksum y lanza un nuevo proceso desde otra carpeta temporal.
 - Todavía falta CI verde, release v0.1.0, prueba de comandos y validación visual en sistemas reales.
 
 ## Diseño visual elegido
