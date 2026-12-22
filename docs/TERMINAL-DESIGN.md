@@ -1,78 +1,70 @@
-# Terminal Launcher · diseño y referencias
+# Terminal Launcher · diseño y estado
 
-## Estado real
+## Decisión de arquitectura
 
-La interfaz actual está en ui/powershell/terminal.ps1. Dibuja un banner ASCII, muestra host/CPU/memoria, barras y un inventario de discos/particiones/volúmenes. Se usa desde el preparador USB de Windows. No es un menú universal y no tiene animación de donut funcional.
+La app usa un único TUI nativo escrito en Go 1.25:
+- Bubble Tea v2.0.2 para entrada, eventos, alternate screen y render declarativo.
+- Lip Gloss v2.0.2 para color, espaciado, bordes y composición.
+- Builds sin CGO para Windows, Linux y macOS.
+- Lanzadores PowerShell/Bash pequeños: descargan release, verifican SHA-256, ejecutan y limpian.
 
-Los temas default, minimal y matrix declaran colores y flags. Verificar el código antes de afirmar que todas sus opciones funcionan.
+No mantener una interfaz distinta por sistema. No introducir Python/Textual ni PowerShell como segunda UI.
 
-## Dirección visual
+## Estado de implementación
 
-Terminal oscura, sobria y técnica. Dos o tres colores de acento como máximo. Tipografía monoespaciada legible, alineación consistente y espacio suficiente. Nada de festival de colores.
+En la rama feat/temporary-terminal-launcher:
+- cmd/linux-portable/ contiene el TUI, menú, donut ASCII y actualización.
+- internal/platform/ limita acciones por host y mapea assets.
+- launcher/windows.ps1 y launcher/unix.sh crean directorio temporal único, descargan el binario y checksums.txt, verifican SHA-256, ejecutan y limpian.
+- .github/workflows/release.yml compila Windows amd64, Linux amd64/arm64 y macOS amd64/arm64 al crear tags v*.
+- La app delega USB en usb-preparer/ y setup en install.sh.
+- El menú solo habilita USB Windows/Linux, guía Debian, Setup Debian 13, Update, Notes y Exit.
+- El auto-updater compara la versión, descarga el binario de release, verifica checksum y lanza un nuevo proceso desde otra carpeta temporal.
+- Todavía falta CI verde, release v0.1.0, prueba de comandos y validación visual en sistemas reales.
 
-### Referencias reales
-- Fastfetch: https://github.com/fastfetch-cli/fastfetch — resumen de hardware y sistema tipo Neofetch, con soporte declarado para Linux, macOS y Windows.
-- donut.c: https://github.com/arkorty/donut.c — toroide 3D animado con caracteres ASCII. Referencia para un easter egg opcional, no dependencia obligatoria.
-- Awesome README examples: https://github.com/agnezi/awesome-readme-examples
+## Diseño visual elegido
 
-## Wireframe textual de referencia
+- Fondo oscuro; acentos cian (#75D7E8), violeta (#B9A4F4) y verde (#9AD9B0).
+- Encabezado LINUX / PORTABLE, host, arquitectura y versión.
+- Donut 3D ASCII discreto, generado en Go y desactivable con A.
+- Navegación ↑/↓ o J/K; Enter abre; Q/Esc cierra.
+- Alternate screen: al cerrar, restaura el contenido previo de la terminal.
+- Panel con borde redondeado, descripciones cortas y estados legibles.
+- Terminal estrecha: esconder donut y priorizar menú; no depender de Nerd Fonts.
+- No inventar porcentajes; solo spinner/etapa si no existe progreso medible.
 
-Es una maqueta de texto, no una captura ni una función existente:
+La vista docs/images/terminal-preview.svg es un concepto visual de la app, no una captura real.
 
-    LINUX PORTABLE                                  v0.x
-    ─────────────────────────────────────────────────────
-    host     Windows 11 / x86_64
-    memory   12.4 / 32 GB
-    network  online
-    github   connected
+## Referencias de calidad
 
-                     .-""""-.
-                  .-'  .--.  '-.
-                 /    /    \    \
-                |    |      |    |
-                 \    \    /    /
-                  '-.  '--'  .-'
-                     '-.__.-'
+- Fastfetch: resumen de sistema y jerarquía de información. https://github.com/fastfetch-cli/fastfetch
+- donut.c: referencia de toroide ASCII 3D. https://github.com/arkorty/donut.c
+- Bubble Tea: framework TUI y ejemplos. https://github.com/charmbracelet/bubbletea
+- Lip Gloss: layout, color y bordes. https://github.com/charmbracelet/lipgloss
+- Bubble Tea v2 tutorial/API: https://github.com/charmbracelet/bubbletea
+- README visual examples: https://github.com/agnezi/awesome-readme-examples
 
-    01  PREPARAR UN USB
-    02  CONFIGURAR ESTE DEBIAN
-    03  ACTUALIZAR DOTFILES
-    04  PERSONALIZAR ESCRITORIO
-    05  EXPLORAR IA LOCAL
-    06  DIAGNÓSTICO
-    07  DOCUMENTACIÓN
+## Seguridad y ciclo de vida
 
-    ↑↓ navegar   ENTER abrir   ESC volver   Q salir
-    ─────────────────────────────────────────────────────
-    GitHub: JuanManuelPM/Linux
+- No elevar permisos al abrir.
+- El binario de la app vive en una carpeta temporal única.
+- El launcher limpia su carpeta al salir; el proceso de auto-update limpia su propia carpeta.
+- No borrar caches persistentes ni carpetas generales.
+- La caché ISO Debian permanece para evitar descargas repetidas.
+- USB Preparer puede instalar Gpg4win si falta; Linux USB puede instalar dependencias; Linux Setup instala paquetes. Esos cambios pertenecen a la acción elegida, no al TUI.
+- SHA-256 de checksums.txt detecta corrupción, pero no es firma del publicador y no protege contra repositorio/cuenta comprometidos.
+- El TUI nunca implementa lógica propia de particionado, formateo ni escritura de USB.
 
-El dibujo es estático y conceptual. El donut animado debe ser opcional y desactivable, con fallback ASCII para terminales incompatibles.
+## Futuras funciones (no habilitar hasta implementar y probar)
 
-## Reglas de interacción
-- Menú con navegación de teclado y números como fallback.
-- Abrir una categoría nunca ejecuta una acción.
-- Mostrar resumen antes de ejecutar.
-- Cancelación disponible en cada etapa.
-- Progreso por etapa real; no inventar porcentajes ni ETA.
-- Errores con causa, acción segura y ruta de log.
-- Mantener la terminal abierta y devolver control al usuario.
-- No depender de Nerd Fonts ni emojis para funcionalidad.
-- Respetar terminales pequeñas.
-- Animación reducida/desactivada en perfil minimal.
-- No limpiar la pantalla si eso oculta información crítica.
+- Inventario USB con capacidad, espacio usado/libre, serial, particiones, montajes y etiquetas.
+- Vista de nombres de archivos/carpetas de primer nivel para ayudar a identificar pendrives, sin leer contenido.
+- Preparar para esta PC vs otra PC.
+- Instalador guiado, dual boot y borrado total con revisión de seguridad.
+- Actualizador declarativo de dotfiles con manifiesto, diff, backup, atomicidad y rollback.
+- Presets Balanced, Ultra-light, Familiar/Windows-like y Custom.
+- Packs de aplicaciones, producción musical y plugins.
+- Local AI, RAG, harness y diagnóstico.
+- Fastfetch real opcional, después de verificar disponibilidad/licencia y decidir si aporta más que el resumen nativo.
 
-## Arquitectura a evaluar
-
-Separar presentación y módulos de acciones. Windows puede usar frontend PowerShell y Unix Bash, compartiendo un manifiesto/contrato de acciones. Evaluar binario único Go/Rust solo si releases, firmas y mantenimiento son más simples que dos frontends. No elegir tecnología por moda.
-
-## Menú final esperado
-1. USB: preparar para esta PC / otra PC.
-2. Sistema: instalación Debian guiada (futuro, no confundir con USB).
-3. Desktop: configurar Debian existente.
-4. Update: actualizar dotfiles con diff, backup y rollback.
-5. Rice: presets y personalización.
-6. IA: abrir documentación/estado y, cuando exista, instalar stack local opcional.
-7. Diagnóstico de solo lectura.
-8. Documentación.
-
-Ocultar o deshabilitar acciones no compatibles o no implementadas.
+No mostrar estas funciones como disponibles en el menú hasta que exista implementación, documentación y prueba.
