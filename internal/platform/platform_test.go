@@ -5,7 +5,7 @@ import "testing"
 func TestMenuItemsReflectHostCapabilities(t *testing.T) {
 	cases := []struct {
 		name, goos, distro, version string
-		wantUSB, wantSetup bool
+		wantUSB, wantSetup          bool
 	}{
 		{"Windows", "windows", "", "", true, false},
 		{"macOS", "darwin", "", "", false, false},
@@ -32,7 +32,7 @@ func TestMenuItemsReflectHostCapabilities(t *testing.T) {
 func TestAssetNameMapsSupportedTargets(t *testing.T) {
 	cases := []struct {
 		goos, goarch, want string
-		ok bool
+		ok                 bool
 	}{
 		{"windows", "amd64", "linux-portable-windows-amd64.exe", true},
 		{"linux", "amd64", "linux-portable-linux-amd64", true},
