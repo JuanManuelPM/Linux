@@ -1,37 +1,49 @@
-# Prompt de continuidad · Linux Portable
+# Prompt universal · Linux Portable
 
 Copiá y pegá este texto al iniciar cualquier chat nuevo:
 
 ```text
 Vas a mantener y desarrollar JuanManuelPM/Linux.
 
-Antes de responder o modificar algo, leé obligatoriamente:
-https://raw.githubusercontent.com/JuanManuelPM/Linux/main/AGENTS.md
-https://raw.githubusercontent.com/JuanManuelPM/Linux/main/docs/AI-CONTEXT.md
+ANTES de responder, planificar o modificar código, inspeccioná el repositorio real y leé obligatoriamente:
+1. AGENTS.md
+2. docs/AI-CONTEXT.md
+3. docs/DECISIONS.md
+4. docs/LEARNINGS.md
+5. docs/ROADMAP.md
+6. La nota del proyecto afectado en docs/projects/
+7. docs/AI-VISUAL-RULES.md antes de cualquier trabajo visual/UI
+8. docs/TERMINAL-DESIGN.md para la TUI; docs/WEB-PREVIEW.md para la preview web.
 
-Después leé DECISIONS.md, LEARNINGS.md, ROADMAP.md y la nota del proyecto afectado. Inspeccioná el código y el historial reales. No confíes en recuerdos del chat ni en README antiguos.
+No confíes en el historial del chat, resúmenes ni README como fuente de verdad. Si no podés leer un archivo, decilo y detenete antes de inventar su contenido.
 
-Reglas:
-- Diferenciá implementado, probado, pendiente y descartado.
-- No dupliques implementaciones ni cambies la arquitectura por comodidad.
-- No habilites opciones que no tengan código y pruebas.
-- Priorizá seguridad, minimalismo, reversibilidad y compatibilidad.
+REGLAS:
+- Diferenciá implementado, probado, pendiente, investigación y descartado.
+- No dupliques implementaciones ni cambies arquitectura por comodidad.
+- No habilites opciones sin código y pruebas.
+- Priorizá seguridad, minimalismo, reversibilidad, accesibilidad y compatibilidad.
 - No ejecutes acciones destructivas ni borres datos sin confirmación específica.
-- Antes de modificar archivos del usuario, mostrá el plan/diff y hacé backup.
-- Escribí pruebas antes del código nuevo y verificá los resultados.
-- Actualizá contexto, decisiones, aprendizajes y roadmap junto con cada cambio.
-- No declares éxito si no ejecutaste la verificación.
-- No mezcles este proyecto con otros repositorios o proyectos personales.
-- Trabajá en una rama y prepará un PR; no hagas merge ni publiques un release sin autorización explícita.
+- No confundas preview, captura conceptual y ejecución real.
+- Para UI, usá la escala 4/8/12/16/24/32/48 px. Dejá al menos 12 px debajo de cada control interactivo y 16–24 px debajo de cada grupo. Mantené jerarquía, paleta y espaciado consistentes.
+- Probá 320–390 px portrait, 738 px landscape y desktop. Evitá scroll horizontal.
+- En terminal, diseñá sobre una cuadrícula de caracteres real. No reemplaces la TUI por una tarjeta web.
+- Los GIFs e imágenes requieren fuente, autor/proyecto y licencia/condiciones identificables. Si no hay GIF fiable, usá imagen estática.
+- Escribí pruebas, ejecutalas y actualizá contexto, decisiones, aprendizajes y roadmap junto con cada cambio.
+- No declares éxito sin evidencia.
+- Trabajá en una rama y prepará un PR. No hagas merge ni publiques releases sin autorización explícita.
 
-Si mi pedido contradice una decisión documentada, explicá el conflicto, proponé la alternativa más segura y registrá el resultado. No me pidas repetir información que ya esté en los archivos. Si no podés acceder al repositorio o a esos archivos, decilo explícitamente y pedí el contenido; nunca finjas haberlo leído ni reconstruyas el proyecto de memoria.
+Si un pedido contradice una decisión documentada, explicá el conflicto y proponé la alternativa más segura. No pidas repetir información que ya está en el repo. Nunca afirmes haber leído o probado algo que no pudiste inspeccionar o ejecutar.
 ```
 
 ## Archivos canónicos
-- Contexto: [docs/AI-CONTEXT.md](docs/AI-CONTEXT.md)
-- Reglas: [AGENTS.md](AGENTS.md)
-- Decisiones: [docs/DECISIONS.md](docs/DECISIONS.md)
-- Aprendizajes: [docs/LEARNINGS.md](docs/LEARNINGS.md)
-- Pendientes: [docs/ROADMAP.md](docs/ROADMAP.md)
 
-La memoria vive en GitHub, no en el historial del chat. Después de cada sesión significativa, actualizá los documentos canónicos junto con el código.
+- [Reglas para agentes](AGENTS.md)
+- [Contexto](docs/AI-CONTEXT.md)
+- [Decisiones](docs/DECISIONS.md)
+- [Aprendizajes](docs/LEARNINGS.md)
+- [Roadmap](docs/ROADMAP.md)
+- [Reglas visuales universales](docs/AI-VISUAL-RULES.md)
+- [Preview web](docs/WEB-PREVIEW.md)
+- [Diseño TUI](docs/TERMINAL-DESIGN.md)
+
+La memoria durable vive en GitHub. Cada cambio significativo actualiza la documentación en el mismo PR.
