@@ -18,7 +18,24 @@ case "$MACHINE" in
 esac
 
 ASSET="linux-portable-$PLATFORM-$ARCH"
-TMP_DIR="$(mktemp -d "${TMPDIR:-/tmp}/linux-portable.XXXXXX")"
+TEMP_BASE="${TMPDIR:-/tmp}"
+
+cleanup_stale() {
+  shopt -s nullglob
+  for candidate in "$TEMP_BASE"/linux-portable.* "$TEMP_BASE"/linux-portable-update-*; do
+    [[ -d "$candidate" ]] || continue
+    owner_file="$candidate/.owner.pid"
+    [[ -f "$owner_file" ]] || continue
+    owner="$(cat "$owner_file" 2>/dev/null || true)"
+    if [[ "$owner" =~ ^[0-9]+$ ]] && ! kill -0 "$owner" 2>/dev/null; then
+      rm -rf "$candidate"
+    fi
+  done
+}
+
+cleanup_stale
+TMP_DIR="$(mktemp -d "$TEMP_BASE/linux-portable.XXXXXX")"
+printf '%s\\n' "$" > "$TMP_DIR/.owner.pid"
 cleanup() { rm -rf "$TMP_DIR"; }
 trap cleanup EXIT
 trap 'exit 130' INT
