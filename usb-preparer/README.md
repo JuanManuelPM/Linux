@@ -15,12 +15,10 @@ Este subproyecto prepara un pendrive multiboot con **Ventoy + Debian Stable DVD-
 
 ## Comandos
 
-**Windows 10/11:** abrí PowerShell como Administrador, inspeccioná el script y ejecutá:
+**Windows 10/11:** abrí PowerShell (el script solicita elevación automáticamente), inspeccioná el script y ejecutá:
 
 ```powershell
-Invoke-WebRequest -Uri https://raw.githubusercontent.com/JuanManuelPM/Linux/main/usb-preparer/windows/prepare.ps1 -OutFile prepare.ps1
-notepad .\prepare.ps1
-.\prepare.ps1
+$p = "$env:TEMP\linux-usb-preparer.ps1"; Invoke-WebRequest -UseBasicParsing -Uri https://raw.githubusercontent.com/JuanManuelPM/Linux/main/usb-preparer/windows/prepare.ps1 -OutFile $p; notepad $p; & $p
 ```
 
 **Linux:** abrí una terminal, inspeccioná el script y ejecutá:
