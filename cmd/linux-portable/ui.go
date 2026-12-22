@@ -22,10 +22,7 @@ var (
 // fake terminal window, logo, window chrome, or decorative ASCII art.
 func renderMain(m model) string {
 	width, height := m.width, m.height
-	if width < 40 {
-		width = 40
-	}
-	if height < 12 {
+		if height < 12 {
 		height = 12
 	}
 
@@ -58,7 +55,10 @@ func renderMain(m model) string {
 		if !compact && i == m.cursor {
 			label += lipgloss.NewStyle().Foreground(colorMuted).Render("   " + item.Description)
 		}
-		rowWidth := max(18, min(34, width/3))
+		rowWidth := width - 4
+		if !compact {
+			rowWidth = min(34, width/3)
+		}
 		navigation = append(navigation, lipgloss.NewStyle().Width(rowWidth).Padding(0, 1).Render(label))
 	}
 	nav := lipgloss.JoinVertical(lipgloss.Left, navigation...)
