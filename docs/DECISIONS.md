@@ -64,3 +64,6 @@ La actualización de la app usa una barra Pac-Man basada en bytes leídos y Cont
 
 ## D-021 · Limpieza segura de temporales abandonados
 Los launchers guardan un PID owner marker y en el siguiente arranque limpian solo carpetas propias con marcador válido cuyo proceso ya no existe. Los temporales de USB y Setup viven dentro del directorio temporal de la app. No borrar carpetas ajenas ni carpetas sin marcador.
+
+## D-022 · Releases solo desde main integrado
+El workflow de release exige tag semver estable y que el commit sea ancestro de origin/main. No se publican binarios desde ramas de prueba ni antes de revisión/merge. Esto evita publicar accidentalmente una versión incompleta.
