@@ -47,3 +47,9 @@ func TestFetchBytesRejectsHTTP(t *testing.T) {
 		t.Fatal("non-HTTPS URL must be rejected")
 	}
 }
+
+func TestFetchBytesRejectsNonGitHubReleaseURL(t *testing.T) {
+	if _, err := fetchBytes(context.Background(), "https://example.com/file", 100); err == nil {
+		t.Fatal("non-GitHub release host must be rejected")
+	}
+}
