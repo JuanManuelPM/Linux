@@ -90,7 +90,13 @@ $sumLine = Get-Content $sums | Where-Object { $_ -match ("\s"+[regex]::Escape($i
 if (-not $sumLine) { Abort "El ISO no aparece en el manifiesto firmado." }
 $expected = (($sumLine -split '\s+')[0]).ToLowerInvariant()
 $iso = Join-Path $Cache $isoName
-if (-not (Test-Path $iso)) { Write-Host "Descargando $isoName..."; Invoke-WebRequest -UseBasicParsing -Uri ($base+$isoName) -OutFile $iso }
+if (-not (Test-Path $iso)) {
+    Write-Host "Descargando $isoName..."
+    $previousProgressPreference = $ProgressPreference
+    $ProgressPreference = "Continue"
+    try { Invoke-WebRequest -UseBasicParsing -Uri ($base+$isoName) -OutFile $iso }
+    finally { $ProgressPreference = $previousProgressPreference }
+}
 if ((Hash $iso "SHA512") -ne $expected) { Remove-Item $iso -Force; Abort "SHA-512 incorrecto. ISO descartada." }
 Write-Host "ISO Debian verificada: $isoName" -ForegroundColor Green
 
