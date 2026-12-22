@@ -2,7 +2,7 @@
 
 - **Fecha:** 2026-12-22
 - **Hora local de inicio:** 19:01 (America/Argentina/Buenos_Aires, UTC-3)
-- **Hora local de cierre:** se completará al cerrar la sesión.
+- **Hora local de cierre:** 2026-12-22 19:05:47 (America/Argentina/Buenos_Aires, UTC-3)
 - **Área:** README, documentación visual, i3/Rice y continuidad entre chats
 - **Estado:** IMPLEMENTADO en documentación; render de GitHub y hardware no probados.
 
@@ -65,4 +65,4 @@ Mejorar el espaciado de los toggles, normalizar bloques copiables, recuperar el 
 
 ## Commit
 
-- Se completará al integrar esta sesión en main.
+- Commit integrado en main: c6d382e65593dc9914298cbe74e379a7876e3ed5.
