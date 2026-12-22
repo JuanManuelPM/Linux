@@ -25,12 +25,16 @@ type hostInfo struct {
 }
 
 func main() {
+	os.Exit(run())
+}
+
+func run() int {
 	if cleanup := os.Getenv("LINUX_PORTABLE_CLEANUP_DIR"); cleanup != "" {
 		defer os.RemoveAll(cleanup)
 	}
 	if !isTerminal() {
 		fmt.Println("Linux Portable necesita una terminal interactiva. Abrilo desde PowerShell, Terminal o una terminal de escritorio.")
-		os.Exit(2)
+		return 2
 	}
 
 	host := detectHost()
@@ -39,11 +43,11 @@ func main() {
 		final, err := program.Run()
 		if err != nil {
 			fmt.Fprintf(os.Stderr, "\nNo se pudo iniciar la interfaz: %v\n", err)
-			os.Exit(1)
+			return 1
 		}
 		state, ok := final.(model)
 		if !ok {
-			return
+			return 0
 		}
 
 		switch state.action {
@@ -54,7 +58,7 @@ func main() {
 		case platform.ActionSetup:
 			runAndReturn("CONFIGURAR ESTE DEBIAN", setupCommand(host))
 		case platform.ActionNotes:
-			runAndReturn("NOTAS Y PROYECTOS", openCommand(host, "https://github.com/JuanManuelPM/Linux#extras"))
+			runAndReturn("NOTAS Y PROYECTOS", openCommand(host, "https://github.com/JuanManuelPM/Linux"))
 		case platform.ActionUpdate:
 			fmt.Println("\nConsultando GitHub y verificando la versión...")
 			updated, message, updateErr := checkAndUpdate(host)
@@ -63,14 +67,14 @@ func main() {
 				continue
 			}
 			if updated {
-				return
+				return 0
 			}
 			runAndReturn("ACTUALIZACIONES", commandMessage(message))
 		case platform.ActionExit:
 			fmt.Println("Linux Portable cerrado. Los archivos temporales se eliminarán.")
-			return
+			return 0
 		default:
-			return
+			return 0
 		}
 	}
 }
