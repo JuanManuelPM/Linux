@@ -43,7 +43,7 @@ No mezclar Prometeo ni otros proyectos personales en este repositorio.
 
 El README solo debe mostrar:
 - Windows PowerShell: `irm https://raw.githubusercontent.com/JuanManuelPM/Linux/main/launcher/windows.ps1 | iex`
-- Linux: `curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/launcher/unix.sh | bash`
+- Linux: `bash <(curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/launcher/unix.sh)`
 - macOS: el mismo launcher Unix.
 
 La consola temporal se descarga desde GitHub Releases, verifica SHA-256, ejecuta el binario y limpia el directorio temporal al cerrar. No requiere Go, Python ni instalar una aplicación. El botón de actualización consulta el último release, verifica el binario nuevo y relanza la aplicación desde otro directorio temporal.
