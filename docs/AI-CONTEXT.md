@@ -283,3 +283,5 @@ Antes de tocar una parte, abrir su documento específico:
 - IA local, harness, RAG y policy gate: docs/projects/LOCAL-AI.md
 
 El índice no sustituye el código real. Leer la nota, inspeccionar implementación y verificar qué está efectivamente disponible.
+
+- Diseño y evolución de la TUI: docs/TERMINAL-DESIGN.md.
