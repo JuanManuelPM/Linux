@@ -12,52 +12,41 @@ Linux Portable tiene dos proyectos independientes:
 > [!IMPORTANT]
 > El perfil predeterminado es el único perfil de escritorio implementado actualmente. Las opciones Polybar, otros temas y combinaciones personalizadas se muestran como ideas de configuración, no como funciones instalables todavía.
 
-## Página visual e interactiva
+## Explorador visual
 
-La página pública incluye un selector visual por capas, vistas conceptuales de i3/Polybar y un constructor que sólo habilita el comando cuando la combinación coincide con el perfil realmente implementado. Las opciones futuras se pueden explorar, pero no generan comandos falsos.
+La [página principal](index.html) ahora usa **capturas reales de r/unixporn**, con enlaces al post original y a los componentes usados por cada autor. No son renders inventados.
 
-- [Abrir la página interactiva](index.html)
-- [Ver la maqueta de escritorio](docs/images/default-desktop-concept.svg)
-- [Ver la maqueta conceptual de Polybar](docs/images/polybar-concept.svg)
+<details open>
+<summary><strong>01 · i3 retro en ThinkPad</strong></summary>
 
-## Vista previa del escritorio
+![i3 retro rice de r/unixporn](https://preview.redd.it/i3-basic-retro-theme-for-an-old-thinkpad-v0-k6zho1moe21g1.png?auto=webp&crop=smart&s=6000f74e330f50d5584deb35da8d0dfdd97cba14&width=1200)
 
-![Maqueta conceptual de Linux Portable con i3, Kitty, Rofi y Firefox](docs/images/default-desktop-concept.svg)
+Debian 12 · i3wm · Polybar · Rofi · FiraMono Nerd · qutebrowser · Yazi.
 
-![Vistas conceptuales de Kitty, Rofi y Firefox ESR](docs/images/applications-concept.svg)
-
-<details>
-<summary><strong>Ver barra Polybar alternativa</strong></summary>
-
-![Concepto de Polybar](docs/images/polybar-concept.svg)
-
-Polybar es una alternativa visual en evaluación. El perfil instalado sigue usando i3bar + i3status.
+[Publicación original](https://www.reddit.com/r/unixporn/comments/1ow8i5j/i3_basic_retro_theme_for_an_old_thinkpad/)
 
 </details>
 
-<sub>Maqueta conceptual para visualizar la distribución de ventanas. No es una captura real ni promete que el escritorio instalado se vea idéntico.</sub>
-
 <details>
-<summary><strong>Ver qué incluye el perfil predeterminado</strong></summary>
+<summary><strong>02 · i3 Nord / Dracula</strong></summary>
 
-| Función | Selección actual |
-|---|---|
-| Distribución | Debian 13 |
-| Gestor de ventanas | i3wm |
-| Launcher | Rofi |
-| Terminal | Kitty |
-| Navegador | Firefox ESR |
-| Barra | i3bar + i3status |
-| Compositor | Picom |
-| Notificaciones | Dunst |
-| Fondo | Feh |
-| Explorador | Thunar |
-| Captura de pantalla | Flameshot |
-| Audio | PipeWire + WirePlumber |
+![i3 Nord Dracula rice de r/unixporn](https://preview.redd.it/i3-simple-man-rice-one-dark-nord-dracula-mixture-v0-wfu8rnvgi9h71.png?auto=webp&crop=smart&s=5833c0d98ec68746d44738220ad73d1c50a82ef7&width=1200)
 
-**Importante:** Polybar todavía no está instalado en el perfil actual. La barra que instala el script es i3bar con i3status. Polybar queda como una variante futura, no como una selección que ya esté aplicada.
+i3-gaps · Polybar · Rofi · Alacritty · Picom · Papirus · Dunst · Zsh.
+
+[Publicación original y dotfiles](https://www.reddit.com/r/unixporn/comments/p42g3l/i3_simple_man_rice_one_dark_nord_dracula_mixture/)
 
 </details>
+
+### Cómo leer estos ejemplos
+
+- **i3:** organiza ventanas en contenedores y workspaces. No tiene por defecto los botones clásicos de minimizar/maximizar/cerrar.
+- **Polybar:** barra modular con workspaces, reloj, red, audio, batería y otros módulos.
+- **Rofi:** launcher, selector de ventanas y menús.
+- **Picom:** sombras, transparencia y efectos opcionales en X11.
+- **Dotfiles:** configuraciones reales que permiten reproducir el aspecto.
+
+La página tiene toggles anidados para abrir cada categoría y explorar las herramientas. El perfil instalable actual sigue siendo i3bar + i3status, Rofi, Kitty, Picom y Firefox ESR; Polybar se mantiene como alternativa hasta preparar y probar su configuración.
 
 ## 01 · Preparar el pendrive
 
