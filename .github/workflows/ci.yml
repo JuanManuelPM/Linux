@@ -27,6 +27,10 @@ jobs:
           test -s usb-preparer/windows/prepare.ps1
           test -s usb-preparer/windows/start.ps1
           test -s usb-preparer/linux/prepare.sh
+          test -s ui/powershell/terminal.ps1
+          test -s ui/powershell/themes/default.psd1
+          test -s ui/powershell/themes/minimal.psd1
+          test -s ui/powershell/themes/matrix.psd1
       - name: PowerShell syntax
         shell: pwsh
         run: |
@@ -34,3 +38,8 @@ jobs:
           [scriptblock]::Create($script) | Out-Null
           $launcher = Get-Content usb-preparer/windows/start.ps1 -Raw
           [scriptblock]::Create($launcher) | Out-Null
+          $ui = Get-Content ui/powershell/terminal.ps1 -Raw
+          [scriptblock]::Create($ui) | Out-Null
+          foreach ($theme in Get-ChildItem ui/powershell/themes/*.psd1) {
+            Import-PowerShellDataFile -Path $theme.FullName | Out-Null
+          }
