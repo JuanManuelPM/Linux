@@ -71,7 +71,7 @@ El workflow .github/workflows/release.yml publica al crear un tag v*. El CI norm
 
 ### Menú real previsto en esta primera versión
 
-- Windows: Preparar un pendrive, Instalar Debian (guía), Buscar actualizaciones, Notas y proyectos, Cerrar.
+- Windows: Preparar un pendrive, Guía de instalación, Buscar actualizaciones, Notas y proyectos, Cerrar.
 - Linux Debian 13: las opciones anteriores más Configurar este Debian.
 - Linux de otra distribución: USB, guía, actualizaciones, notas y cerrar.
 - macOS: guía, actualizaciones, notas y cerrar. No flashea USB.
