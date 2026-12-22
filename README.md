@@ -23,7 +23,7 @@ irm https://raw.githubusercontent.com/JuanManuelPM/Linux/main/launcher/windows.p
 Abrí una terminal y pegá:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/launcher/unix.sh | bash
+bash <(curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/launcher/unix.sh)
 ```
 </details>
 
