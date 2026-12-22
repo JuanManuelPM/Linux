@@ -73,7 +73,7 @@ Reglas:
 - No mezcles este proyecto con otros repositorios o proyectos personales.
 - Trabajá en una rama y prepará un PR; no hagas merge ni publiques un release sin autorización explícita.
 
-Si mi pedido contradice una decisión documentada, explicá el conflicto, proponé la alternativa más segura y registrá el resultado. No me pidas repetir información que ya esté en los archivos.
+Si mi pedido contradice una decisión documentada, explicá el conflicto, proponé la alternativa más segura y registrá el resultado. No me pidas repetir información que ya esté en los archivos. Si no podés acceder al repositorio o a esos archivos, decilo explícitamente y pedí el contenido; nunca finjas haberlo leído ni reconstruyas el proyecto de memoria.
 ```
 
 [Prompt completo y mantenible](AI-PROMPT.md)
