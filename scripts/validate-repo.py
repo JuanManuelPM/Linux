@@ -52,7 +52,7 @@ for source in ROOT.rglob("*.md"):
     if any(part in (".git", ".venv", "node_modules") for part in source.parts):
         continue
     markdown = source.read_text(encoding="utf-8")
-    for match in re.finditer(r"!?[[^]]*](([^)]+))", markdown):
+    for match in re.finditer(r"!?\[[^\]]*\]\(([^)]+)\)", markdown):
         target = match.group(1).strip().split()[0].strip("<>")
         check_target(source, target)
 
