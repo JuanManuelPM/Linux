@@ -11,13 +11,13 @@ Un flasheo raw tradicional reemplaza el contenido del USB con los bloques de la 
 
 ## Reutilización de ISO
 - ISO verificada en caché local del host.
-- ISO verificada guardada en `/ISO/debian-stable-amd64-netinst.iso` del pendrive.
+- ISO verificada guardada en `/ISO/debian-stable-amd64-DVD-1.iso` del pendrive.
 - Si se reutiliza el mismo pendrive, no se vuelve a descargar ni flashear la ISO.
 - Si se prepara otro USB en la misma computadora, se reutiliza la caché local.
 - En otra computadora, el ISO se puede copiar desde el pendrive a la caché local, previa verificación de nuevo.
 
 ## Debian Stable, no un número congelado
-El alias Stable cambia de versión cuando Debian publica una nueva estable. El preparador debe resolver el ISO netinst actual desde el directorio oficial y validar su firma y hash. No debe hardcodear 13.8 para siempre. Para esta fecha, Debian 13 Trixie es Stable y su ciclo previsto llega hasta LTS en 2030.
+El alias Stable cambia de versión cuando Debian publica una nueva estable. El preparador debe resolver el ISO DVD-1 actual desde el directorio oficial y validar su firma y hash. No debe hardcodear 13.8 para siempre. Para esta fecha, Debian 13 Trixie es Stable y su ciclo previsto llega hasta LTS en 2030.
 
 ## Futuras distribuciones
 Crear adaptadores separados:
