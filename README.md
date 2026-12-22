@@ -73,7 +73,7 @@ La memoria durable vive en GitHub. No me hagas reconstruir el contexto a mano.
 <details>
 <summary><strong>01 · Historial de sesiones</strong><br><sub>Qué hizo cada IA, cuándo, por qué y qué dejó pendiente</sub></summary>
 
-Cada sesión significativa tiene su propio archivo. Los registros son cronológicos e inmutables: una sesión nueva agrega una nota, no reescribe las anteriores.
+Cada chat de trabajo sobre este repositorio termina con su propio archivo, aunque no haya cambios de código. Los registros son cronológicos e inmutables: una sesión nueva agrega una nota, no reescribe las anteriores.
 
 - [Índice del historial](docs/sessions/README.md)
 - [Sesión: estructura inicial de memoria y README · 2026-12-22](docs/sessions/2026-12-22-1850-readme-and-memory.md)

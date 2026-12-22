@@ -4,7 +4,7 @@ Registro cronológico de sesiones significativas de trabajo sobre el repositorio
 
 ## Convención
 
-- Un archivo nuevo por sesión significativa.
+- Un archivo nuevo por cada chat de trabajo sobre el repositorio, aunque no haya cambios de código. Los chats casuales ajenos al proyecto no se registran.
 - Nombre: `YYYY-MM-DD-HHMM-area.md`.
 - Hora local: America/Argentina/Buenos_Aires (UTC-3 en la fecha de esta nota).
 - No sobrescribir ni fusionar sesiones anteriores.

@@ -21,7 +21,7 @@ Antes de trabajar, leé: docs/AI-CONTEXT.md, docs/DECISIONS.md, docs/LEARNINGS.m
 
 ## Memoria de dos capas
 
-- **Historial:** cada sesión significativa agrega un archivo nuevo en docs/sessions/ con fecha y hora local; no sobrescribir sesiones anteriores.
+- **Historial:** cada chat de trabajo sobre el repositorio agrega un archivo nuevo en docs/sessions/ con fecha y hora local, aunque no haya cambios de código; no sobrescribir sesiones anteriores. Los chats casuales ajenos al repositorio no requieren registro.
 - **Notas permanentes:** conocimiento técnico y decisiones actuales por tema en docs/notes/ o en la nota canónica del proyecto.
 - El índice de sesiones es docs/sessions/README.md; el índice de notas es docs/notes/README.md.
 - Actualizá ambas capas cuando corresponda y evitá duplicar contenido. El historial enlaza notas permanentes; las notas permanentes no narran conversaciones.

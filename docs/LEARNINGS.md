@@ -47,5 +47,5 @@ Un README que destaca USB Preparer como acción principal contradice la arquitec
 **Fecha:** 2026-12-22.
 
 ## L-015 · La cronología y el conocimiento permanente son memorias distintas
-Las notas de sesión responden qué pasó y cuándo. Las notas permanentes responden cómo funciona actualmente cada área. Mezclarlas hace que los chats nuevos deban reconstruir decisiones y que las notas técnicas se vuelvan cronologías difíciles de mantener.
+Las notas de sesión responden qué pasó y cuándo. Cada chat de trabajo sobre el repositorio debe dejar una, aunque no haya cambios de código. Las notas permanentes responden cómo funciona actualmente cada área. Mezclarlas hace que los chats nuevos deban reconstruir decisiones y que las notas técnicas se vuelvan cronologías difíciles de mantener.
 **Fecha:** 2026-12-22.
