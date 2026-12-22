@@ -3,7 +3,7 @@
 ## CI
 
 El workflow Linux Portable CI debe ejecutar:
-- go mod tidy, go test ./..., go vet ./..., go build ./... con Go 1.25;
+- go mod tidy, verificación del lock (git diff), go mod verify, go test ./..., go vet ./..., go build ./... con Go 1.25;
 - cross-build sin CGO para Windows amd64, Linux amd64/arm64 y macOS amd64/arm64;
 - comprobación gofmt;
 - bash -n para install.sh, doctor, USB Linux y launcher Unix;
