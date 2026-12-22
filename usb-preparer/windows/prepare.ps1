@@ -2,16 +2,20 @@ $principal = New-Object Security.Principal.WindowsPrincipal([Security.Principal.
 if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
     $argsLine = '-NoProfile -ExecutionPolicy Bypass -File "' + $PSCommandPath + '"'
     $elevated = Start-Process -FilePath "powershell.exe" -Verb RunAs -ArgumentList $argsLine -Wait -PassThru
-    exit $elevated.ExitCode
+    if ($elevated.ExitCode -ne 0) { throw "El preparador elevado terminó con código $($elevated.ExitCode)." }
+    return
 }
 $ErrorActionPreference = "Stop"
 $ProgressPreference = "SilentlyContinue"
 if ($PSVersionTable.PSVersion.Major -lt 6) { [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12 }
-$UiPath = Join-Path $env:TEMP "LinuxPortable-terminal.ps1"
+$WorkRoot = Join-Path $env:TEMP ("LinuxPortable-USB-" + [guid]::NewGuid().ToString("N"))
+New-Item -ItemType Directory -Path $WorkRoot -Force | Out-Null
+try {
+$UiPath = Join-Path $WorkRoot "terminal.ps1"
 $UiUrl = "https://raw.githubusercontent.com/JuanManuelPM/Linux/main/ui/powershell/terminal.ps1"
 Invoke-WebRequest -UseBasicParsing -Uri $UiUrl -OutFile $UiPath -TimeoutSec 30
 if ((Get-Item -LiteralPath $UiPath).Length -lt 1000) { throw "El módulo visual descargado está incompleto." }
-$ThemeDir = Join-Path $env:TEMP "themes"
+$ThemeDir = Join-Path $WorkRoot "themes"
 New-Item -ItemType Directory -Force -Path $ThemeDir | Out-Null
 foreach ($themeName in @("default","minimal","matrix")) {
     $themeUri = "https://raw.githubusercontent.com/JuanManuelPM/Linux/main/ui/powershell/themes/$themeName.psd1"
@@ -21,7 +25,7 @@ foreach ($themeName in @("default","minimal","matrix")) {
 Write-LPBanner
 Show-LPSystem
 $Cache = Join-Path $env:LOCALAPPDATA "LinuxPortable\ISO"
-$Work = Join-Path $env:TEMP "LinuxPortable-Ventoy"
+$Work = Join-Path $WorkRoot "Ventoy"
 New-Item -ItemType Directory -Force -Path $Cache,$Work | Out-Null
 function Abort([string]$m) { throw $m }
 function Hash([string]$p,[string]$a) { (Get-FileHash -LiteralPath $p -Algorithm $a).Hash.ToLowerInvariant() }
@@ -146,3 +150,10 @@ Prepared: $(Get-Date -Format o)
 "@ | Set-Content -Encoding UTF8 (Join-Path $meta "MANIFEST.txt")
 Write-Host "`nPASS: USB preparado y el ISO quedó guardado en ISO\$isoName" -ForegroundColor Green
 Write-Host "En el próximo uso de este mismo pendrive no hace falta descargar ni flashear de nuevo."
+
+}
+finally {
+    if (Test-Path -LiteralPath $WorkRoot) {
+        Remove-Item -LiteralPath $WorkRoot -Recurse -Force -ErrorAction SilentlyContinue
+    }
+}
