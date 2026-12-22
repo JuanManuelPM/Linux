@@ -134,7 +134,7 @@
             <div><h3>Windows 10 / 11</h3><small>PowerShell</small></div>
             <button type="button" data-copy="win-command">Copiar comando</button>
           </div>
-          <pre><code id="win-command">irm https://raw.githubusercontent.com/JuanManuelPM/Linux/main/launcher/windows.ps1 | iex</code></pre>
+          <pre><code id="win-command">[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; & { irm https://raw.githubusercontent.com/JuanManuelPM/Linux/main/launcher/windows.ps1 | iex }</code></pre>
         </article>
         <article class="command">
           <div class="command-top">
