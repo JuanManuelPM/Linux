@@ -24,7 +24,7 @@ La imagen predeterminada es **Debian Stable DVD-1**, no netinst, porque el objet
 **Windows:** abrí PowerShell y pegá una sola línea:
 
 ```powershell
-$p="$env:TEMP\LinuxPortable-USB.ps1"; Invoke-WebRequest -UseBasicParsing -Uri https://raw.githubusercontent.com/JuanManuelPM/Linux/main/usb-preparer/windows/prepare.ps1 -OutFile $p; powershell.exe -NoProfile -ExecutionPolicy Bypass -File $p
+[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; irm https://raw.githubusercontent.com/JuanManuelPM/Linux/main/usb-preparer/windows/start.ps1 | iex
 ```
 
 No requiere instalar Gpg4win manualmente: el preparador lo instala si falta. **Linux:**
@@ -59,6 +59,10 @@ i3wm es un gestor de ventanas X11 que puede utilizarse en distintas distribucion
 - [x] Scripts de preparación USB para Windows y Linux publicados.
 - [x] Firma Debian + SHA-512 y checksum del paquete Ventoy incorporados.
 - [x] Confirmación explícita del dispositivo USB.
+- [x] Interfaz modular de terminal Windows con inventario de hardware de solo lectura y temas default/minimal/matrix.
+- [x] Elevación de PowerShell espera al proceso hijo y propaga su código de salida.
+- [ ] Interfaz equivalente Linux y pruebas de temas.
+- [ ] Detección fiable de Windows/Linux por firmas de partición, GUID y metadatos, no solo etiquetas.
 - [x] CI: sintaxis Bash, PowerShell y JSON aprobadas.
 - [ ] Prueba de escritura y arranque real en hardware Windows.
 - [ ] Prueba de escritura y arranque real en hardware Linux.
