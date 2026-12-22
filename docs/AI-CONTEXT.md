@@ -26,7 +26,7 @@ La IA que mantenga el proyecto debe leer esta memoria, detectar contradicciones 
 10. No inventar compatibilidad: cada sistema operativo/distribución necesita implementación y pruebas.
 11. Apariencia validada en sistema real: no confundir capturas, conceptos y software instalado.
 12. IA local privada por defecto: sin telemetría, sin shell arbitrario y sin red implícita.
-13. Cada decisión, error repetido o cambio de estado se registra junto con el cambio de código.
+13. Cada decisión, error repetido o cambio de estado se registra junto con el cambio de código. Cada chat de trabajo sobre el repositorio deja un registro de sesión, incluso si no modificó código.
 
 ## Mapa de proyectos y estado
 
