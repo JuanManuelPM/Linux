@@ -2,39 +2,80 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Linux Portable</title>
+<meta name="theme-color" content="#101820">
+<title>Linux Portable · Debian + i3</title>
 <style>
-:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#111;color:#eee}
-body{max-width:900px;margin:7vh auto;padding:0 22px;line-height:1.6}
-h1{font-size:clamp(3rem,9vw,6rem);line-height:.95;margin:12px 0}
-h2{margin:0 0 8px}p{color:#bbb}.eyebrow{letter-spacing:.16em;color:#aaa;font-size:.75rem}
-.panel{background:#1c1c1c;border:1px solid #383838;border-radius:16px;padding:22px;margin:22px 0}
-code{display:block;overflow-wrap:anywhere;background:#101010;padding:14px;border-radius:8px;color:#b8e0c2}
-a{color:#b8d8ff}.note{font-size:.9rem;color:#999}
-</style></head>
-<body>
-<div class="eyebrow">DEBIAN STABLE · VENTOY · i3WM</div>
+:root{color-scheme:dark;--bg:#0d141a;--panel:#15212a;--line:#30424d;--text:#e7eef1;--muted:#a7b7bf;--accent:#82c8b5;--code:#0a1015}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1c303b 0,transparent 42%),var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:42px 22px 90px}.eyebrow{font:12px/1.4 ui-monospace,monospace;letter-spacing:.18em;color:var(--accent)}
+h1{font-size:clamp(48px,9vw,92px);line-height:.92;letter-spacing:-.06em;margin:18px 0}h2{font-size:24px;margin:0 0 8px}h3{font-size:18px;margin:0 0 8px}p{color:var(--muted);margin:8px 0 16px}.lead{font-size:19px;max-width:680px}
+a{color:#a8d7ff}.topline{display:flex;gap:14px;flex-wrap:wrap;margin:22px 0}.pill{border:1px solid var(--line);border-radius:99px;padding:5px 11px;color:var(--muted);font-size:13px}
+.panel{background:color-mix(in srgb,var(--panel) 92%,transparent);border:1px solid var(--line);border-radius:18px;padding:22px;margin:18px 0;box-shadow:0 14px 40px #0002}
+.heroimg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;margin-top:18px}
+.command{background:var(--code);border:1px solid #293b45;border-radius:12px;padding:15px;display:flex;gap:12px;align-items:flex-start;justify-content:space-between;margin:12px 0}
+code,pre{font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}pre{white-space:pre-wrap;margin:0;color:#bde5d5;flex:1}
+button{background:#243943;color:var(--text);border:1px solid #45616c;border-radius:9px;padding:9px 13px;cursor:pointer;font-weight:650}button:hover{background:#31505b}
+details{border-top:1px solid var(--line);padding:14px 0}details:first-of-type{border-top:0}summary{cursor:pointer;font-weight:650}summary::marker{color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.tile{background:#101a21;border:1px solid var(--line);border-radius:13px;padding:16px}.tile p{font-size:14px}
+.tag{font-size:11px;letter-spacing:.08em;color:var(--accent);text-transform:uppercase}.small{font-size:13px;color:#8fa3ad}.warning{border-left:3px solid #d4ad69;padding:10px 14px;background:#d4ad6910;color:#e8d5ae}
+footer{margin-top:42px;color:#82949e;font-size:13px}
+</style>
+</head>
+<body><main>
+<div class="eyebrow">DEBIAN 13 · LINUX PORTABLE · DESKTOP SETUP</div>
 <h1>Linux<br>Portable.</h1>
-<p>Dos proyectos separados: preparar un USB reutilizable y configurar Debian después de instalarlo.</p>
-<section class="panel">
-<h2>01 / Preparar el pendrive desde Windows</h2>
-<p>Presioná <b>Win + R</b>, escribí <b>powershell</b> y presioná Enter. Pegá esta única línea. No hace falta instalar Gpg4win manualmente: el script lo instala si falta.</p>
-<code>[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; irm https://raw.githubusercontent.com/JuanManuelPM/Linux/main/usb-preparer/windows/start.ps1 | iex</code>
-<p class="note">Windows 10 (1809+) de 64 bits o Windows 11. La primera instalación de Ventoy borra el USB seleccionado. Confirmá el número de serie. Falta la prueba física en hardware real.</p>
-<p><a href="https://github.com/JuanManuelPM/Linux/tree/main/usb-preparer">Documentación del USB Preparer</a></p>
+<p class="lead">Prepará el USB. Instalá Debian. Después armá tu escritorio i3 con una configuración que vive en GitHub y se puede actualizar.</p>
+<div class="topline"><span class="pill">Debian 13</span><span class="pill">i3wm</span><span class="pill">Rofi</span><span class="pill">Kitty</span><span class="pill">Firefox ESR</span></div>
+
+<section class="panel"><div class="tag">01 / perfil predeterminado</div><h2>Así está pensado el escritorio</h2>
+<p>Una base oscura, limpia y liviana. La imagen es una maqueta conceptual, no una captura del sistema instalado.</p>
+<img class="heroimg" src="docs/images/default-desktop-concept.svg" alt="Maqueta de escritorio Linux Portable con i3, terminal Kitty, Rofi y Firefox">
 </section>
-<section class="panel">
-<h2>02 / Preparar el pendrive desde Linux</h2>
-<p>Terminal Bash. El script instala dependencias faltantes automáticamente con el gestor de paquetes compatible.</p>
-<code>bash &lt;(curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/usb-preparer/linux/prepare.sh)</code>
-<p class="note">La primera instalación de Ventoy borra el USB seleccionado.</p>
+
+<section class="panel"><div class="tag">02 / preparador USB</div><h2>Prepará Debian desde Windows</h2>
+<p>Win + R → escribí <b>powershell</b> → Enter. Pegá este comando. El preparador descarga y verifica Debian y prepara Ventoy.</p>
+<div class="command"><pre id="usbwin">[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; irm https://raw.githubusercontent.com/JuanManuelPM/Linux/main/usb-preparer/windows/start.ps1 | iex</pre><button onclick="copyText('usbwin',this)">Copiar</button></div>
+<p class="warning">La primera instalación de Ventoy borra el pendrive seleccionado. Revisá modelo, capacidad y número de serie antes de confirmar. Las pruebas físicas todavía deben completarse.</p>
+<details><summary>Preparar desde Linux</summary><div class="command"><pre id="usblinux">bash &lt;(curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/usb-preparer/linux/prepare.sh)</pre><button onclick="copyText('usblinux',this)">Copiar</button></div></details>
+<details><summary>¿Qué verifica?</summary><p>Firma OpenPGP del manifiesto oficial de Debian, SHA-512 de la ISO y checksum de Ventoy. El detalle y las limitaciones están en <a href="usb-preparer/README.md">USB Preparer</a>.</p></details>
 </section>
-<section class="panel">
-<h2>03 / Configurar Debian después de instalar</h2>
-<p>Instalá Debian Stable normalmente, creá un usuario con sudo y ejecutá:</p>
-<code>curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/install.sh -o linux-portable-install.sh &amp;&amp; less linux-portable-install.sh &amp;&amp; bash linux-portable-install.sh</code>
-<p><a href="https://github.com/JuanManuelPM/Linux">Repositorio y documentación completa</a></p>
+
+<section class="panel"><div class="tag">03 / instalar el escritorio</div><h2>Después de instalar Debian</h2>
+<p>Iniciá sesión con tu usuario normal, con sudo. El comando descarga el instalador, te deja inspeccionarlo y pide confirmación antes de instalar paquetes.</p>
+<div class="command"><pre id="setup">curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/install.sh -o linux-portable-install.sh &amp;&amp; less linux-portable-install.sh &amp;&amp; bash linux-portable-install.sh</pre><button onclick="copyText('setup',this)">Copiar</button></div>
+<details><summary>Qué instala el perfil default</summary><div class="grid">
+<div class="tile"><div class="tag">Window manager</div><h3>i3wm</h3><p>Ventanas en mosaico y atajos de teclado.</p></div>
+<div class="tile"><div class="tag">Launcher</div><h3>Rofi</h3><p>Buscador y lanzador de aplicaciones.</p></div>
+<div class="tile"><div class="tag">Terminal</div><h3>Kitty</h3><p>Terminal acelerada con soporte gráfico.</p></div>
+<div class="tile"><div class="tag">Browser</div><h3>Firefox ESR</h3><p>Navegador estable de Debian.</p></div>
+<div class="tile"><div class="tag">Bar</div><h3>i3bar + i3status</h3><p>Barra de espacios, reloj y estado. Es lo que instala hoy el proyecto.</p></div>
+<div class="tile"><div class="tag">Desktop</div><h3>Picom · Dunst · Feh</h3><p>Composición, notificaciones y fondo de pantalla.</p></div>
+</div></details>
 </section>
-<section class="panel"><h2>macOS</h2><p>Sin automatización de flasheo en esta versión. No se ofrece un comando que pueda borrar un disco usando un método alternativo no probado.</p></section>
-<p class="note">Debian Stable se actualiza con el tiempo. La ISO se verifica mediante firma OpenPGP de SHA512SUMS y SHA-512. Windows/Linux tienen bootstrap de dependencias; macOS aún no está soportado. Falta la prueba física de escritura y arranque.</p>
+
+<section class="panel"><div class="tag">04 / constructor de perfiles</div><h2>Elegí las piezas</h2>
+<p>La idea es que cada parte pueda cambiarse sin reinstalar el resto. Por ahora, solamente el perfil predeterminado está implementado como instalador completo. Los toggles siguientes documentan las alternativas que estamos evaluando.</p>
+<details open><summary>Paso A · Sistema operativo</summary><p><b>Debian 13</b> · disponible. Fedora, Arch y Ubuntu quedan para providers futuros.</p></details>
+<details><summary>Paso B · Gestor de ventanas</summary><p><b>i3wm</b> · seleccionado. Sway y bspwm son alternativas para comparar, todavía no instalables desde este repo.</p></details>
+<details><summary>Paso C · Barra</summary><p><b>Actual: i3bar + i3status.</b> Polybar es una variante futura, no está instalada actualmente.</p><img class="heroimg" src="docs/images/polybar-concept.svg" alt="Maqueta conceptual de Polybar con espacios de trabajo y módulos de estado"><p class="small">La maqueta muestra una posible distribución de módulos. No es una captura ni una configuración ejecutable.</p></details>
+<details><summary>Paso D · Launcher</summary><p><b>Actual: Rofi.</b> Alternativas a evaluar: j4-dmenu-desktop, Ulauncher.</p></details>
+<details><summary>Paso E · Terminal</summary><p><b>Actual: Kitty.</b> Alternativas a evaluar: Alacritty y foot (Wayland).</p></details>
+<details><summary>Paso F · Navegador</summary><p><b>Actual: Firefox ESR.</b> Alternativas: Firefox estándar y Chromium.</p></details>
+<details><summary>Paso G · Apariencia</summary><p>Paleta oscura, fuentes DejaVu/Noto, Picom y Feh. Más adelante agregaremos perfiles completos de colores, iconos, cursor y fondos.</p></details>
+<div class="warning">No copies combinaciones de opciones como si ya fueran flags soportados: el instalador todavía no acepta selectores modulares. Primero implementaremos y probaremos cada perfil, después aparecerán sus comandos.</div>
+</section>
+
+<section class="panel"><div class="tag">05 / referencias</div><h2>Rices reales para comparar</h2><div class="grid">
+<div class="tile"><h3>Minimal blanco y negro</h3><p>i3, i3bar, Kitty y Picom.</p><a href="https://www.reddit.com/r/unixporn/comments/1200h9o">Ver publicación</a></div>
+<div class="tile"><h3>i3 + Polybar + Rofi</h3><p>Ubuntu, Polybar, Rofi, Picom y Kitty.</p><a href="https://www.reddit.com/r/unixporn/comments/1dl5jbc">Ver publicación</a></div>
+<div class="tile"><h3>Oscuro con Polybar</h3><p>Gentoo, i3, Kitty y Rofi.</p><a href="https://www.reddit.com/r/unixporn/comments/1t13x3q">Ver publicación</a></div>
+<div class="tile"><h3>Catppuccin</h3><p>Dotfiles i3 + Polybar + Kitty + Rofi.</p><a href="https://github.com/VoidKeishi/dotfiles">Ver dotfiles</a></div>
+</div></section>
+
+<section class="panel"><h2>El proyecto</h2><p><a href="https://github.com/JuanManuelPM/Linux">Abrir repositorio en GitHub</a> · <a href="README.md">Leer README</a> · <a href="install.sh">Inspeccionar instalador</a></p><p class="small">El USB Preparer y Linux Setup son proyectos separados. La IA local/RAG también será un proyecto separado.</p></section>
+<footer>Linux Portable · Debian + i3 · El código y el estado de implementación están en GitHub.</footer>
+</main>
+<script>
+function copyText(id,button){const text=document.getElementById(id).innerText;navigator.clipboard.writeText(text).then(()=>{const old=button.innerText;button.innerText='Copiado';setTimeout(()=>button.innerText=old,1400)}).catch(()=>{button.innerText='Seleccioná y copiá'})}
+</script>
 </body></html>
