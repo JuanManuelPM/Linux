@@ -4,7 +4,6 @@ import (
 	"fmt"
 	"strings"
 
-	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
 
 	"github.com/JuanManuelPM/Linux/internal/platform"
@@ -21,25 +20,32 @@ var (
 )
 
 func renderMain(m model) string {
-	width := m.width
-	height := m.height
+	width, height := m.width, m.height
 	if width < 44 {
 		width = 44
 	}
 	if height < 18 {
 		height = 18
 	}
-	panelWidth := min(width-4, 96)
-	innerWidth := panelWidth - 6
+	compact := width < 66
+	panelWidth := min(width-8, 90)
+	if panelWidth < 30 {
+		panelWidth = 30
+	}
+	innerWidth := panelWidth
 
 	title := lipgloss.NewStyle().Foreground(colorCyan).Bold(true).Render("LINUX")
 	title += lipgloss.NewStyle().Foreground(colorBright).Bold(true).Render(" / PORTABLE")
-	subtitle := lipgloss.NewStyle().Foreground(colorMuted).Render("UN SOLO LUGAR PARA PREPARAR · CONFIGURAR · ACTUALIZAR")
+	subtitleText := "UN SOLO LUGAR PARA PREPARAR · CONFIGURAR · ACTUALIZAR"
+	if compact {
+		subtitleText = "MENÚ TEMPORAL · MULTIPLATAFORMA"
+	}
+	subtitle := lipgloss.NewStyle().Foreground(colorMuted).Render(subtitleText)
 	meta := lipgloss.NewStyle().Foreground(colorViolet).Render(strings.ToUpper(m.host.OS) + "  ·  " + m.host.Arch + "  ·  " + "v" + strings.TrimPrefix(m.version, "v"))
 
 	heroLeft := lipgloss.JoinVertical(lipgloss.Left, title, subtitle, "", meta)
 	hero := heroLeft
-	if width >= 78 && height >= 22 && m.animate {
+	if width >= 104 && height >= 22 && m.animate {
 		donut := lipgloss.NewStyle().Foreground(colorCyan).Render(renderDonut(m.angle, 20, 9))
 		hero = lipgloss.JoinHorizontal(lipgloss.Top, heroLeft, lipgloss.NewStyle().PaddingLeft(3).Render(donut))
 	}
@@ -51,19 +57,28 @@ func renderMain(m model) string {
 		pointer := "  "
 		titleStyle := lipgloss.NewStyle().Foreground(colorBright)
 		descStyle := lipgloss.NewStyle().Foreground(colorMuted)
-		rowStyle := lipgloss.NewStyle().Width(innerWidth).Padding(0, 1)
+		rowStyle := lipgloss.NewStyle().Width(innerWidth-2).Padding(0, 1)
 		if i == m.cursor {
 			pointer = "› "
 			titleStyle = titleStyle.Foreground(colorCyan).Bold(true)
 			descStyle = descStyle.Foreground(colorBright)
 			rowStyle = rowStyle.Background(colorPanel)
 		}
-		line := lipgloss.JoinHorizontal(lipgloss.Left, lipgloss.NewStyle().Foreground(colorViolet).Bold(true).Render(pointer), titleStyle.Render(item.Title))
-		row := lipgloss.JoinVertical(lipgloss.Left, line, descStyle.Render("  "+item.Description))
-		rows = append(rows, rowStyle.Render(row))
+		line := lipgloss.JoinHorizontal(lipgloss.Left,
+			lipgloss.NewStyle().Foreground(colorViolet).Bold(true).Render(pointer),
+			titleStyle.Render(item.Title),
+		)
+		if !compact {
+			line += descStyle.Render("  ·  " + item.Description)
+		}
+		rows = append(rows, rowStyle.Render(line))
 	}
 
-	foot := lipgloss.NewStyle().Foreground(colorMuted).Render("↑ ↓  MOVER     ENTER  ABRIR     A  ANIMACIÓN     Q  CERRAR")
+	footText := "↑ ↓  MOVER     ENTER  ABRIR     A  ANIMACIÓN     Q  CERRAR"
+	if compact {
+		footText = "↑ ↓ MOVER   ENTER ABRIR   Q CERRAR"
+	}
+	foot := lipgloss.NewStyle().Foreground(colorMuted).Render(footText)
 	brand := lipgloss.NewStyle().Foreground(colorGreen).Render("github.com/JuanManuelPM/Linux")
 	body := lipgloss.JoinVertical(lipgloss.Left,
 		hero,
@@ -98,5 +113,3 @@ func menuAction(items []platform.MenuItem, index int) platform.Action {
 	}
 	return items[index].Action
 }
-
-var _ tea.Model = model{}
