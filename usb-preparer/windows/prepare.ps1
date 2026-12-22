@@ -11,9 +11,9 @@ Write-Host "LINUX PORTABLE USB PREPARER" -ForegroundColor Cyan
 if (-not (Get-Command gpg.exe -ErrorAction SilentlyContinue)) { Abort "Instalá Gpg4win antes de continuar." }
 
 # Debian Stable directory: resolve the current amd64 netinst filename.
-$base = "https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/"
+$base = "https://cdimage.debian.org/debian-cd/current/amd64/iso-dvd/"
 $html = (Invoke-WebRequest -Uri $base -UseBasicParsing).Content
-$names = [regex]::Matches($html,'href="(debian-[0-9.]+-amd64-netinst\.iso)"') | ForEach-Object { $_.Groups[1].Value }
+$names = [regex]::Matches($html,'href="(debian-[0-9.]+-amd64-DVD-1\.iso)"') | ForEach-Object { $_.Groups[1].Value }
 if (-not $names) { Abort "No se encontró una ISO netinst oficial en Debian Stable." }
 $isoName = $names | Sort-Object { [version]([regex]::Match($_,"[0-9.]+").Value) } -Descending | Select-Object -First 1
 $sums = Join-Path $Work "SHA512SUMS"
