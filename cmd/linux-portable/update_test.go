@@ -4,8 +4,8 @@ import (
 	"context"
 	"crypto/sha256"
 	"encoding/hex"
-	"testing"
 	"strings"
+	"testing"
 )
 
 func TestParseChecksumForAsset(t *testing.T) {
