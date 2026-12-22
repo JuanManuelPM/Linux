@@ -1,72 +1,197 @@
 # Linux Portable
 
-Dos proyectos independientes, complementarios y con etapas separadas:
+<sub>DEBIAN 13 · i3wm · ROFI · KITTY · FIREFOX ESR</sub>
 
-1. **USB Preparer** (`usb-preparer/`): crea un pendrive reutilizable con Ventoy y una ISO oficial de Debian verificada.
-2. **Linux Setup** (raíz del repositorio): se ejecuta después de instalar Debian y configura i3wm y las herramientas de escritorio.
+**Un comando para instalar el sistema. Una configuración versionada para repetirla.**
 
-## 1. USB Preparer
+Linux Portable tiene dos proyectos independientes:
 
-Documentación: [usb-preparer/README.md](usb-preparer/README.md).
+1. **USB Preparer:** prepara un pendrive reutilizable con Ventoy y una ISO oficial de Debian verificada.
+2. **Linux Setup:** configura Debian después de la instalación, con i3wm y herramientas de escritorio.
 
-Decisión técnica: Ventoy en lugar de flashear la ISO directamente. Ventoy deja una partición de datos normal en el pendrive y permite arrancar ISOs copiadas como archivos. Así, la ISO queda guardada dentro de `ISO/` y se puede volver a usar sin descargarla ni flashearla otra vez.
+> [!IMPORTANT]
+> El perfil predeterminado es el único perfil de escritorio implementado actualmente. Las opciones Polybar, otros temas y combinaciones personalizadas se muestran como ideas de configuración, no como funciones instalables todavía.
 
-La imagen predeterminada es **Debian Stable DVD-1**, no netinst, porque el objetivo es poder instalar sin conexión a Internet. Recomendación: pendrive de 16 GB o más.
+## Vista previa del escritorio
 
-- Resuelve Debian Stable desde el directorio oficial; no congela una versión 13.8 para siempre.
-- Verifica la firma OpenPGP de `SHA512SUMS` con una huella Debian fijada.
-- Después verifica el SHA-512 del ISO.
-- Descarga Ventoy desde el release oficial y comprueba el SHA-256 publicado.
-- Guarda el ISO verificado en el USB y en una caché local.
-- La primera instalación de Ventoy borra el pendrive. Las actualizaciones de Ventoy conservan los archivos de la partición principal.
-- Scripts publicados: Windows PowerShell y Linux Bash. macOS queda explícitamente fuera de soporte por ahora; no se improvisa un flasheo distinto.
+![Maqueta conceptual de Linux Portable con i3, Kitty, Rofi y Firefox](docs/images/default-desktop-concept.svg)
 
-**Windows:** abrí PowerShell y pegá una sola línea:
+<sub>Maqueta conceptual para visualizar la distribución de ventanas. No es una captura real ni promete que el escritorio instalado se vea idéntico.</sub>
+
+<details>
+<summary><strong>Ver qué incluye el perfil predeterminado</strong></summary>
+
+| Función | Selección actual |
+|---|---|
+| Distribución | Debian 13 |
+| Gestor de ventanas | i3wm |
+| Launcher | Rofi |
+| Terminal | Kitty |
+| Navegador | Firefox ESR |
+| Barra | i3bar + i3status |
+| Compositor | Picom |
+| Notificaciones | Dunst |
+| Fondo | Feh |
+| Explorador | Thunar |
+| Captura de pantalla | Flameshot |
+| Audio | PipeWire + WirePlumber |
+
+**Importante:** Polybar todavía no está instalado en el perfil actual. La barra que instala el script es i3bar con i3status. Polybar queda como una variante futura, no como una selección que ya esté aplicada.
+
+</details>
+
+## 01 · Preparar el pendrive
+
+<details open>
+<summary><strong>Windows · comando único</strong></summary>
+
+Abrí PowerShell y pegá:
 
 ```powershell
 [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; irm https://raw.githubusercontent.com/JuanManuelPM/Linux/main/usb-preparer/windows/start.ps1 | iex
 ```
 
-No requiere instalar Gpg4win manualmente: el preparador lo instala si falta. **Linux:**
+El programa detecta unidades USB, descarga Debian Stable, verifica la firma OpenPGP y el SHA-512, y prepara Ventoy.
+
+La primera instalación de Ventoy borra el pendrive seleccionado. Revisá modelo, capacidad y número de serie antes de confirmar.
+
+[Documentación del USB Preparer](usb-preparer/README.md)
+
+</details>
+
+<details>
+<summary><strong>Linux · comando único</strong></summary>
 
 ```bash
 bash <(curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/usb-preparer/linux/prepare.sh)
 ```
 
-Comandos, compatibilidad y advertencias: [USB Preparer](usb-preparer/README.md).
+[Ver implementación Linux](usb-preparer/linux/prepare.sh)
 
-## 2. Linux Setup: después de instalar Debian
+</details>
 
-Instalá Debian normalmente desde el USB. Creá un usuario normal con `sudo`, abrí una terminal y ejecutá:
+<details>
+<summary><strong>macOS · estado</strong></summary>
+
+El preparador macOS todavía no está implementado. No ejecutes comandos de flasheo alternativos sin validación.
+
+</details>
+
+## 02 · Instalar Debian y configurar el escritorio
+
+Instalá Debian normalmente desde el pendrive. Después iniciá sesión con tu usuario normal, con permisos sudo, abrí una terminal y ejecutá:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/install.sh -o linux-portable-install.sh && less linux-portable-install.sh && bash linux-portable-install.sh
 ```
 
-El instalador actual está preparado para Debian 13. Instala Xorg, LightDM, i3wm, Rofi, Kitty, Firefox ESR y utilidades. No particiona ni formatea discos internos.
+El script comprueba que sea Debian 13, muestra una confirmación antes de instalar paquetes, crea una copia de seguridad de la configuración anterior de i3 y descarga la configuración desde este repositorio.
 
-## Debian Stable y LTS
+[Ver install.sh](install.sh) · [Ver configuración i3](config/i3/config)
 
-No existe una ISO separada llamada “Debian LTS”. Se instala Debian Stable. A fecha del 22 de diciembre de 2026, Debian 13.8 Trixie es la versión estable vigente. Su ciclo de soporte llega hasta el 30 de junio de 2030, con dos años finales de LTS. El USB Preparer resuelve la versión estable actual al ejecutarse, en lugar de fijar 13.8 indefinidamente.
+## 03 · Personalizar por módulos
 
-## Otras distribuciones en el futuro
+La idea es que puedas elegir cada capa sin tener que reemplazar todo el escritorio. Por ahora, el comando anterior instala el perfil predeterminado completo. Esta tabla distingue lo que existe de lo que todavía está en diseño.
 
-i3wm es un gestor de ventanas X11 que puede utilizarse en distintas distribuciones, pero los nombres de paquetes, gestores de paquetes, dependencias y gestores de sesión varían. Por eso el primer provider es Debian. La arquitectura separa los providers para incorporar Fedora, Arch o Ubuntu después sin reutilizar comandos APT incorrectamente.
+<details>
+<summary><strong>Paso A · Sistema operativo</strong></summary>
 
-## Estado de validación
+- **Disponible:** Debian 13.
+- **Futuro:** perfiles para otras distribuciones, con gestores de paquetes y dependencias propios.
 
-- [x] Dos proyectos separados en carpetas y flujos.
-- [x] Scripts de preparación USB para Windows y Linux publicados.
-- [x] Firma Debian + SHA-512 y checksum del paquete Ventoy incorporados.
-- [x] Confirmación explícita del dispositivo USB.
-- [x] Interfaz modular de terminal Windows con inventario de hardware de solo lectura y temas default/minimal/matrix.
-- [x] Elevación de PowerShell espera al proceso hijo y propaga su código de salida.
-- [ ] Interfaz equivalente Linux y pruebas de temas.
-- [ ] Detección fiable de Windows/Linux por firmas de partición, GUID y metadatos, no solo etiquetas.
-- [x] CI: sintaxis Bash, PowerShell y JSON aprobadas.
-- [ ] Prueba de escritura y arranque real en hardware Windows.
-- [ ] Prueba de escritura y arranque real en hardware Linux.
-- [ ] Flasheo automatizado macOS.
-- [ ] IA local, RAG y agente de configuración funcionales.
+</details>
 
-No consideres aprobadas las pruebas físicas hasta ejecutarlas en equipos reales. Revisá los scripts antes de ejecutarlos.
+<details>
+<summary><strong>Paso B · Gestor de ventanas</strong></summary>
+
+- **Disponible:** i3wm.
+- **Futuro:** comparar i3 con alternativas como bspwm o Sway. Sway es Wayland, por lo que no es un reemplazo binario de i3/X11.
+
+</details>
+
+<details>
+<summary><strong>Paso C · Barra de estado</strong></summary>
+
+- **Actual:** i3bar + i3status.
+- **Alternativa futura:** Polybar, con más control visual y módulos.
+- **Decisión pendiente:** publicar un perfil Polybar completo, probarlo y recién entonces ofrecerlo como comando instalable.
+
+</details>
+
+<details>
+<summary><strong>Paso D · Launcher</strong></summary>
+
+- **Actual:** Rofi.
+- **Alternativas para evaluar:** j4-dmenu-desktop y Ulauncher. No están incluidas en el instalador actual.
+
+</details>
+
+<details>
+<summary><strong>Paso E · Terminal</strong></summary>
+
+- **Actual:** Kitty.
+- **Alternativas para evaluar:** Alacritty y foot. foot es principalmente una opción Wayland.
+
+</details>
+
+<details>
+<summary><strong>Paso F · Navegador</strong></summary>
+
+- **Actual:** Firefox ESR.
+- **Alternativas:** Firefox estándar o Chromium, según disponibilidad en Debian y preferencia.
+
+</details>
+
+<details>
+<summary><strong>Paso G · Apariencia</strong></summary>
+
+- **Actual:** configuración oscura sencilla, Picom, Feh y fuentes DejaVu/Noto.
+- **Futuro:** perfiles de colores, iconos, cursores, wallpapers y temas coordinados.
+
+</details>
+
+## 04 · Perfiles visuales de referencia
+
+Estas publicaciones sirven para comparar estilos reales de i3. Son referencias de terceros, no configuraciones incluidas en este repositorio.
+
+- [i3 minimalista blanco y negro](https://www.reddit.com/r/unixporn/comments/1200h9o) · i3, i3bar, Kitty y Picom.
+- [i3 + Polybar + Rofi](https://www.reddit.com/r/unixporn/comments/1dl5jbc) · Ubuntu, Polybar, Rofi, Picom y Kitty.
+- [i3 + Polybar + Kitty, estilo oscuro](https://www.reddit.com/r/unixporn/comments/1t13x3q) · Gentoo, Polybar, Rofi y Kitty.
+- [Catppuccin i3 + Polybar](https://github.com/VoidKeishi/dotfiles) · dotfiles y capturas del proyecto.
+
+<details>
+<summary><strong>¿Qué significa cada parte del rice?</strong></summary>
+
+- **Rice:** conjunto de personalizaciones visuales y funcionales del escritorio.
+- **Dotfiles:** archivos de configuración que guardan esas personalizaciones.
+- **Launcher:** buscador/menú para abrir aplicaciones.
+- **Bar:** barra con espacios de trabajo, reloj y estado del sistema.
+- **Compositor:** gestiona transparencias, sombras y efectos de ventanas.
+- **Terminal:** emulador de terminal, independiente del shell.
+
+</details>
+
+## 05 · Seguridad y límites
+
+- La ISO se verifica mediante firma OpenPGP del manifiesto oficial y SHA-512.
+- Ventoy se verifica con el checksum publicado por su proyecto.
+- El USB Preparer modifica el pendrive elegido, no instala Debian en discos internos.
+- Linux Setup instala paquetes y archivos de configuración; no particiona ni formatea discos.
+- El instalador de escritorio todavía no ofrece selección modular real por argumentos.
+- Las pruebas de escritura y arranque deben realizarse en hardware físico antes de considerar certificada una versión.
+
+## Estado del proyecto
+
+| Componente | Estado |
+|---|---|
+| USB Preparer Windows | Implementado; falta validación física |
+| USB Preparer Linux | Implementado; falta validación física |
+| Debian 13 como objetivo | Implementado |
+| Linux Setup i3 predeterminado | Implementado; falta validar en máquina real |
+| Rofi / Kitty / Firefox ESR | Incluidos |
+| Polybar | No incluido todavía |
+| Perfiles modulares por CLI | Pendiente |
+| macOS USB Preparer | Pendiente |
+| IA local / RAG | Proyecto separado, pendiente |
+
+**Repositorio:** [JuanManuelPM/Linux](https://github.com/JuanManuelPM/Linux)
