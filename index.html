@@ -53,16 +53,24 @@ footer{margin-top:42px;color:#82949e;font-size:13px}
 </div></details>
 </section>
 
-<section class="panel"><div class="tag">04 / constructor de perfiles</div><h2>Elegí las piezas</h2>
-<p>La idea es que cada parte pueda cambiarse sin reinstalar el resto. Por ahora, solamente el perfil predeterminado está implementado como instalador completo. Los toggles siguientes documentan las alternativas que estamos evaluando.</p>
-<details open><summary>Paso A · Sistema operativo</summary><p><b>Debian 13</b> · disponible. Fedora, Arch y Ubuntu quedan para providers futuros.</p></details>
-<details><summary>Paso B · Gestor de ventanas</summary><p><b>i3wm</b> · seleccionado. Sway y bspwm son alternativas para comparar, todavía no instalables desde este repo.</p></details>
-<details><summary>Paso C · Barra</summary><p><b>Actual: i3bar + i3status.</b> Polybar es una variante futura, no está instalada actualmente.</p><img class="heroimg" src="docs/images/polybar-concept.svg" alt="Maqueta conceptual de Polybar con espacios de trabajo y módulos de estado"><p class="small">La maqueta muestra una posible distribución de módulos. No es una captura ni una configuración ejecutable.</p></details>
-<details><summary>Paso D · Launcher</summary><p><b>Actual: Rofi.</b> Alternativas a evaluar: j4-dmenu-desktop, Ulauncher.</p></details>
-<details><summary>Paso E · Terminal</summary><p><b>Actual: Kitty.</b> Alternativas a evaluar: Alacritty y foot (Wayland).</p></details>
-<details><summary>Paso F · Navegador</summary><p><b>Actual: Firefox ESR.</b> Alternativas: Firefox estándar y Chromium.</p></details>
-<details><summary>Paso G · Apariencia</summary><p>Paleta oscura, fuentes DejaVu/Noto, Picom y Feh. Más adelante agregaremos perfiles completos de colores, iconos, cursor y fondos.</p></details>
-<div class="warning">No copies combinaciones de opciones como si ya fueran flags soportados: el instalador todavía no acepta selectores modulares. Primero implementaremos y probaremos cada perfil, después aparecerán sus comandos.</div>
+<section class="panel" id="profiles"><div class="tag">04 / selector visual de perfiles</div><h2>Armá tu escritorio por capas</h2>
+<p>El perfil Default ya está implementado y se instala con un solo comando. El modo personalizado permite explorar combinaciones y ver qué cambiaría. Las alternativas que todavía no tienen instalador aparecen marcadas como referencia, sin fingir que están listas.</p>
+<div class="grid">
+<div class="tile"><div class="tag">Perfil listo · recomendado</div><h3>Default · i3 minimal</h3><p>Debian 13 · i3wm · i3bar · Rofi · Kitty · Firefox ESR · Picom · Dunst.</p><img class="heroimg" src="docs/images/default-desktop-concept.svg" alt="Vista conceptual del perfil i3 minimal"><button type="button" onclick="setDefault()">Usar perfil Default</button></div>
+<div class="tile"><div class="tag">Referencia visual · futuro</div><h3>i3 + Polybar</h3><p>Más módulos y control de la barra. Todavía no forma parte del instalador.</p><img class="heroimg" src="docs/images/polybar-concept.svg" alt="Concepto de barra Polybar"><button type="button" onclick="selectBar('polybar')">Explorar Polybar</button></div>
+</div>
+<details open><summary><strong>Modo personalizado · seleccionar componentes</strong></summary>
+<div class="grid" style="margin-top:14px">
+<div class="tile"><div class="tag">A · Sistema</div><h3>Distribución</h3><label><input type="radio" name="distro" value="debian13" checked> Debian 13 <span class="small">Disponible</span></label></div>
+<div class="tile"><div class="tag">B · Ventanas</div><h3>Window manager</h3><label><input type="radio" name="wm" value="i3" checked> i3wm <span class="small">Disponible</span></label><br><label><input type="radio" name="wm" value="sway"> Sway <span class="small">Futuro · Wayland</span></label><br><label><input type="radio" name="wm" value="bspwm"> bspwm <span class="small">Futuro</span></label></div>
+<div class="tile"><div class="tag">C · Barra</div><h3>Status bar</h3><label><input type="radio" name="bar" value="i3bar" checked> i3bar + i3status <span class="small">Disponible</span></label><br><label><input type="radio" name="bar" value="polybar"> Polybar <span class="small">Futuro</span></label></div>
+<div class="tile"><div class="tag">D · Launcher</div><h3>Aplicaciones</h3><label><input type="radio" name="launcher" value="rofi" checked> Rofi <span class="small">Disponible</span></label><br><label><input type="radio" name="launcher" value="j4"> j4-dmenu-desktop <span class="small">Futuro</span></label><br><label><input type="radio" name="launcher" value="ulauncher"> Ulauncher <span class="small">Futuro</span></label></div>
+<div class="tile"><div class="tag">E · Terminal</div><h3>Terminal</h3><label><input type="radio" name="terminal" value="kitty" checked> Kitty <span class="small">Disponible</span></label><br><label><input type="radio" name="terminal" value="alacritty"> Alacritty <span class="small">Futuro</span></label><br><label><input type="radio" name="terminal" value="foot"> foot <span class="small">Futuro · Wayland</span></label></div>
+<div class="tile"><div class="tag">F · Navegador</div><h3>Browser</h3><label><input type="radio" name="browser" value="firefox-esr" checked> Firefox ESR <span class="small">Disponible</span></label><br><label><input type="radio" name="browser" value="chromium"> Chromium <span class="small">Futuro</span></label></div>
+</div>
+<div class="command" style="display:block"><div class="tag">Tu combinación</div><pre id="profile-summary">Debian 13 · i3wm · i3bar + i3status · Rofi · Kitty · Firefox ESR</pre><p id="profile-status" class="small">Este conjunto coincide con el perfil instalado actualmente.</p><button type="button" id="profile-copy" onclick="copyProfile()">Copiar comando de instalación</button></div>
+</details>
+<div class="warning">Las selecciones personalizadas son un configurador visual en desarrollo. El único comando de escritorio soportado hoy instala el perfil Default completo. No se generará un comando que prometa instalar componentes que el repositorio todavía no instala.</div>
 </section>
 
 <section class="panel"><div class="tag">05 / referencias</div><h2>Rices reales para comparar</h2><div class="grid">
@@ -73,9 +81,17 @@ footer{margin-top:42px;color:#82949e;font-size:13px}
 </div></section>
 
 <section class="panel"><h2>El proyecto</h2><p><a href="https://github.com/JuanManuelPM/Linux">Abrir repositorio en GitHub</a> · <a href="README.md">Leer README</a> · <a href="install.sh">Inspeccionar instalador</a></p><p class="small">El USB Preparer y Linux Setup son proyectos separados. La IA local/RAG también será un proyecto separado.</p></section>
-<footer>Linux Portable · Debian + i3 · El código y el estado de implementación están en GitHub.</footer>
+<footer>Linux Portable · Debian + i3 · Selector visual: el perfil Default es el único instalador completo actualmente.</footer>
 </main>
 <script>
 function copyText(id,button){const text=document.getElementById(id).innerText;navigator.clipboard.writeText(text).then(()=>{const old=button.innerText;button.innerText='Copiado';setTimeout(()=>button.innerText=old,1400)}).catch(()=>{button.innerText='Seleccioná y copiá'})}
+const defaultProfile={distro:'debian13',wm:'i3',bar:'i3bar',launcher:'rofi',terminal:'kitty',browser:'firefox-esr'};
+const labels={distro:{debian13:'Debian 13'},wm:{i3:'i3wm',sway:'Sway',bspwm:'bspwm'},bar:{i3bar:'i3bar + i3status',polybar:'Polybar'},launcher:{rofi:'Rofi',j4:'j4-dmenu-desktop',ulauncher:'Ulauncher'},terminal:{kitty:'Kitty',alacritty:'Alacritty',foot:'foot'},browser:{'firefox-esr':'Firefox ESR',chromium:'Chromium'}};
+function selected(){const o={};for(const k of Object.keys(labels)){const el=document.querySelector('input[name="'+k+'"]:checked');o[k]=el?el.value:defaultProfile[k]}return o}
+function updateProfile(){const o=selected();const keys=Object.keys(labels);document.getElementById('profile-summary').textContent=keys.map(k=>labels[k][o[k]]).join(' · ');const ready=keys.every(k=>o[k]===defaultProfile[k]);document.getElementById('profile-status').textContent=ready?'Este conjunto coincide con el perfil instalado actualmente.':'Esta combinación todavía no tiene un instalador validado. El comando Default no cambiará para evitar una instalación engañosa.';const b=document.getElementById('profile-copy');b.disabled=!ready;b.style.opacity=ready?'1':'.45';b.textContent=ready?'Copiar comando de instalación':'Perfil todavía no instalable'}
+function setDefault(){for(const k of Object.keys(defaultProfile)){const el=document.querySelector('input[name="'+k+'"][value="'+defaultProfile[k]+'"]');if(el)el.checked=true}updateProfile();document.getElementById('profiles').scrollIntoView({behavior:'smooth'})}
+function selectBar(v){const el=document.querySelector('input[name="bar"][value="'+v+'"]');if(el)el.checked=true;updateProfile();document.getElementById('profiles').scrollIntoView({behavior:'smooth'})}
+function copyProfile(){const cmd='curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/install.sh -o linux-portable-install.sh && less linux-portable-install.sh && bash linux-portable-install.sh';navigator.clipboard.writeText(cmd).then(()=>{document.getElementById('profile-copy').textContent='Copiado'}).catch(()=>{document.getElementById('profile-copy').textContent='Copiá el comando del paso 03'})}
+document.querySelectorAll('#profiles input').forEach(el=>el.addEventListener('change',updateProfile));updateProfile();
 </script>
 </body></html>
