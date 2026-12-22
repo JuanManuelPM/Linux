@@ -10,11 +10,11 @@ need(){ command -v "$1" >/dev/null 2>&1 || die "Falta el comando requerido: $1";
 for c in curl gpg sha512sum sha256sum jq lsblk sort awk findmnt; do need "$c"; done
 [[ "$(uname -s)" == Linux ]] || die "Este script solo funciona en Linux."
 log "Linux USB Preparer: Debian Stable + Ventoy"
-log "Resolviendo la ISO netinst amd64 oficial de Debian Stable..."
+log "Resolviendo la ISO DVD-1 amd64 oficial de Debian Stable..."
 BASE="https://cdimage.debian.org/debian-cd/current/amd64/iso-dvd"
 HTML="$(curl -fsSL "$BASE/")"
 ISO_NAME="$(printf '%s' "$HTML" | grep -oE 'debian-[0-9.]+-amd64-DVD-1\.iso' | sort -Vu | tail -n1)"
-[[ -n "$ISO_NAME" ]] || die "No se encontró ISO netinst amd64 en Debian Stable."
+[[ -n "$ISO_NAME" ]] || die "No se encontró ISO DVD-1 amd64 en Debian Stable."
 curl -fsSL "$BASE/SHA512SUMS" -o "$WORK/SHA512SUMS"
 curl -fsSL "$BASE/SHA512SUMS.sign" -o "$WORK/SHA512SUMS.sign"
 EXPECTED_FPR="DF9B9C49EAA929842584358D76DA87E80D6294BE9B"
