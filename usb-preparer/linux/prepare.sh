@@ -7,8 +7,28 @@ mkdir -p "$WORK" "$CACHE"
 log(){ printf '\n[USB Preparer] %s\n' "$*"; }
 die(){ printf '\n[ABORTADO] %s\n' "$*" >&2; exit 1; }
 need(){ command -v "$1" >/dev/null 2>&1 || die "Falta el comando requerido: $1"; }
-for c in curl gpg sha512sum sha256sum jq lsblk sort awk findmnt; do need "$c"; done
 [[ "$(uname -s)" == Linux ]] || die "Este script solo funciona en Linux."
+
+# Bootstrap missing tools through the host package manager.
+missing=()
+for c in curl gpg sha512sum sha256sum jq lsblk sort awk findmnt; do
+  command -v "$c" >/dev/null 2>&1 || missing+=("$c")
+done
+if (("${#missing[@]}" > 0)); then
+  log "Faltan dependencias: ${missing[*]}. Intentando instalarlas..."
+  if command -v apt-get >/dev/null 2>&1; then
+    sudo apt-get update && sudo apt-get install -y curl gnupg coreutils jq util-linux udisks2
+  elif command -v dnf >/dev/null 2>&1; then
+    sudo dnf install -y curl gnupg2 coreutils jq util-linux udisks2
+  elif command -v pacman >/dev/null 2>&1; then
+    sudo pacman -Sy --needed --noconfirm curl gnupg coreutils jq util-linux udisks2
+  elif command -v zypper >/dev/null 2>&1; then
+    sudo zypper --non-interactive install curl gpg2 coreutils jq util-linux udisks2
+  else
+    die "No reconozco un gestor de paquetes compatible. No se tocó ningún disco."
+  fi
+fi
+for c in curl gpg sha512sum sha256sum jq lsblk sort awk findmnt; do need "$c"; done
 log "Linux USB Preparer: Debian Stable + Ventoy"
 log "Resolviendo la ISO DVD-1 amd64 oficial de Debian Stable..."
 BASE="https://cdimage.debian.org/debian-cd/current/amd64/iso-dvd"
