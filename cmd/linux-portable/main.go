@@ -56,6 +56,7 @@ func main() {
 		case platform.ActionNotes:
 			runAndReturn("NOTAS Y PROYECTOS", openCommand(host, "https://github.com/JuanManuelPM/Linux#extras"))
 		case platform.ActionUpdate:
+			fmt.Println("\nConsultando GitHub y verificando la versión...")
 			updated, message, updateErr := checkAndUpdate(host)
 			if updateErr != nil {
 				runAndReturn("ACTUALIZACIONES", commandError(updateErr))
