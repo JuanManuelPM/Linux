@@ -7,18 +7,21 @@ if ($PSVersionTable.PSVersion.Major -lt 6) {
 $asset = "linux-portable-windows-amd64.exe"
 $releaseBase = "https://github.com/JuanManuelPM/Linux/releases/latest/download/"
 $tempBase = $env:TEMP
-Get-ChildItem -LiteralPath $tempBase -Directory -ErrorAction SilentlyContinue |
-    Where-Object { $_.Name -like "LinuxPortable-*" -or $_.Name -like "linux-portable-update-*" } |
-    ForEach-Object {
-        $ownerFile = Join-Path $_.FullName ".owner.pid"
-        if (Test-Path -LiteralPath $ownerFile) {
-            $ownerText = (Get-Content -LiteralPath $ownerFile -Raw).Trim()
-            $ownerId = 0
-            if ([int]::TryParse($ownerText, [ref]$ownerId) -and -not (Get-Process -Id $ownerId -ErrorAction SilentlyContinue)) {
-                Remove-Item -LiteralPath $_.FullName -Recurse -Force -ErrorAction SilentlyContinue
+$tempBases = @($env:TEMP, $env:TMP) | Where-Object { -not [string]::IsNullOrWhiteSpace($_) } | Select-Object -Unique
+foreach ($base in $tempBases) {
+    Get-ChildItem -LiteralPath $base -Directory -ErrorAction SilentlyContinue |
+        Where-Object { $_.Name -like "LinuxPortable-*" -or $_.Name -like "linux-portable-update-*" } |
+        ForEach-Object {
+            $ownerFile = Join-Path $_.FullName ".owner.pid"
+            if (Test-Path -LiteralPath $ownerFile) {
+                $ownerText = (Get-Content -LiteralPath $ownerFile -Raw).Trim()
+                $ownerId = 0
+                if ([int]::TryParse($ownerText, [ref]$ownerId) -and -not (Get-Process -Id $ownerId -ErrorAction SilentlyContinue)) {
+                    Remove-Item -LiteralPath $_.FullName -Recurse -Force -ErrorAction SilentlyContinue
+                }
             }
         }
-    }
+}
 
 $tempDir = Join-Path $tempBase ("LinuxPortable-" + [guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Path $tempDir -Force | Out-Null
