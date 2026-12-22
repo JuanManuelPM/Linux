@@ -14,3 +14,4 @@ Registro cronológico de sesiones significativas de trabajo sobre el repositorio
 ## Sesiones
 
 - [2026-12-22 · README y sistema de memoria](2026-12-22-1850-readme-and-memory.md)
+- [2026-12-22 · Explorador visual de i3/Rice y sintaxis de notas](2026-12-22-1901-rice-explorer-and-style.md)
