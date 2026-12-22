@@ -21,7 +21,7 @@ Antes de trabajar, leé: docs/AI-CONTEXT.md, docs/DECISIONS.md, docs/LEARNINGS.m
 
 ## Memoria de dos capas
 
-- **Historial:** cada chat de trabajo sobre el repositorio agrega un archivo nuevo en docs/sessions/ con fecha y hora local, aunque no haya cambios de código; no sobrescribir sesiones anteriores. Los chats casuales ajenos al repositorio no requieren registro.
+- **Historial:** cada chat de trabajo sobre el repositorio agrega un archivo nuevo en docs/sessions/ con fecha y hora local, aunque no haya cambios de código; no sobrescribir sesiones anteriores. Los chats casuales ajenos al proyecto no requieren registro.
 - **Notas permanentes:** conocimiento técnico y decisiones actuales por tema en docs/notes/ o en la nota canónica del proyecto.
 - El índice de sesiones es docs/sessions/README.md; el índice de notas es docs/notes/README.md.
 - Actualizá ambas capas cuando corresponda y evitá duplicar contenido. El historial enlaza notas permanentes; las notas permanentes no narran conversaciones.
@@ -38,6 +38,18 @@ Toda nota debe incluir, cuando corresponda:
 6. **Pendientes:** siguiente acción concreta.
 7. **Riesgos/compatibilidad:** solo sistemas y condiciones comprobados.
 
+## Convención visual obligatoria
+
+Antes de editar README o notas con toggles, leé docs/notes/README-STYLE.md y aplicá esa sintaxis:
+- Tres toggles principales en README: Comando, Prompt y Notas.
+- Separar toggles hermanos con una línea en blanco y <code>&lt;br&gt;</code> fuera de cada <code>&lt;details&gt;</code>.
+- Summary de dos líneas: título en <code>&lt;strong&gt;</code> y subtítulo en <code>&lt;sub&gt;</code>.
+- Comandos/prompts en bloques de código copiables; nunca inventar comandos.
+- Componentes de rice: selección actual, estado, evidencia visual etiquetada y toggle independiente de Alternativas.
+- Capturas externas/GIFs con autor y fuente; nunca presentarlas como capturas propias.
+- Si no hay captura propia, indicarlo explícitamente.
+- Mantener una columna, legible en móvil, sin CSS/JS en README.
+
 Estilo: títulos descriptivos, listas breves, una idea por viñeta. Separar hechos de hipótesis y propuestas. No inventar métricas, resultados ni compatibilidad. La memoria central resume y enlaza a notas específicas. Nunca guardar secretos. Código y memoria deben entrar en el mismo commit.
 
 ## Al modificar código o documentación
@@ -47,7 +59,7 @@ Estilo: títulos descriptivos, listas breves, una idea por viñeta. Separar hech
 3. Ejecutá las pruebas disponibles y agregá pruebas del comportamiento nuevo.
 4. Actualizá nota del proyecto, roadmap y aprendizajes/decisiones pertinentes.
 5. Actualizá docs/AI-CONTEXT.md si cambió arquitectura, estado, comando o decisión.
-6. Creá una nota de sesión al terminar una sesión significativa.
+6. Creá una nota de sesión al terminar cada chat de trabajo sobre el repositorio.
 7. Verificá rutas, enlaces y comandos afectados.
 8. Informá qué cambió, qué se probó y qué no.
 

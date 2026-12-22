@@ -35,11 +35,17 @@ Los estados son conservadores. “Implementado” no significa “validado en ha
 ## P2 · Desktop Profiles / Rice
 - [x] Perfil base i3 para Debian 13.
 - [x] Galería inicial de referencias reales.
-- [ ] Mejorar default tras prueba en hardware.
+- [x] Inventario de componentes actuales contrastado con install.sh y config/i3/config.
+- [x] Convención visual de toggles, espaciado, capturas, GIFs y alternativas.
+- [ ] Captura propia del escritorio y de cada componente en Debian 13.
+- [ ] Implementar autostart/configuración coherente para Picom, Dunst y Feh cuando corresponda.
+- [ ] Elegir y versionar wallpapers simples para el perfil base.
+- [ ] Preparar configuración propia del tema Black Mesa.
+- [ ] Diseñar perfil Polybar completo y probarlo antes de ofrecerlo.
+- [ ] Evaluar i3blocks, j4-dmenu-desktop, Ulauncher, Alacritty, foot y otras alternativas.
 - [ ] Presets Balanced, Ultra-light y Familiar / Windows-like.
 - [ ] Selector custom por componente.
 - [ ] Previews reales, dependencias, impacto, compatibilidad y conflictos.
-- [ ] Polybar como alternativa real solo tras configuración y pruebas.
 
 ## P2 · Instalación del sistema operativo
 - [x] Preparar USB reutilizable con Ventoy y Debian oficial.
@@ -78,9 +84,9 @@ Los estados son conservadores. “Implementado” no significa “validado en ha
 - [x] Memoria separada en historial cronológico y notas permanentes.
 - [x] Índices de sesiones y notas temáticas.
 - [x] Primer registro de sesión con fecha, hora local, evidencia y pendientes.
+- [x] Sintaxis visual fija para toggles y documentación visual.
 - [ ] Validar render del README en GitHub móvil y desktop.
 - [ ] Automatizar validación de enlaces y estructura de notas.
 - [ ] Validar el flujo de notas con más de una IA/herramienta.
 - [ ] Validar landing index.html en navegador y confirmar Pages activo.
-- [ ] Grabar GIF real del terminal cuando exista el menú.
-- [ ] Capturas propias de perfiles probados.
+- [ ] Grabar GIF propio del terminal cuando exista el menú.

@@ -21,7 +21,7 @@ El perfil actual es i3wm, i3bar+i3status, Rofi, Kitty, Picom y Firefox ESR. No r
 El futuro Launcher tendrá un único punto de entrada lógico. Puede requerir comandos/adaptadores distintos según shell y plataforma, pero abrirá una experiencia de menú común. El menú permitirá USB, setup, actualización, personalización, IA y diagnóstico. Todavía no existe como menú universal ni tiene comando de descarga probado.
 
 ## D-007 · GitHub como memoria durable
-Cada agente debe leer AGENTS.md y docs/AI-CONTEXT.md, más decisiones, aprendizajes y notas del proyecto. Cada sesión significativa actualiza esos documentos junto con el código.
+Cada agente debe leer AGENTS.md y docs/AI-CONTEXT.md, más decisiones, aprendizajes y notas del proyecto. Cada chat de trabajo sobre el repositorio agrega su registro cronológico.
 
 ## D-008 · Actualizaciones declarativas
 Los dotfiles futuros se gestionan con manifiesto de propiedad, diff, backup, instalación atómica y rollback. Solo se retiran archivos explícitamente administrados por el proyecto. Pendiente.
@@ -48,5 +48,13 @@ La página pública index.html separa ruta principal, proyectos y documentación
 **Estado:** index.html mantiene la landing interactiva anterior; este cambio solo rediseña README. La revisión de navegador y Pages sigue pendiente.
 
 ## D-014 · Historial de sesiones y notas permanentes separadas
-Cada sesión significativa agrega un archivo cronológico en docs/sessions/ con fecha/hora local y evidencia. El conocimiento reutilizable se mantiene por tema en docs/notes/ o docs/projects/. No sobrescribir sesiones anteriores ni duplicar notas permanentes.
+Cada chat de trabajo sobre el repositorio agrega un archivo cronológico en docs/sessions/ con fecha/hora local y evidencia, aunque no haya cambios de código. El conocimiento reutilizable se mantiene por tema en docs/notes/ o docs/projects/. No sobrescribir sesiones anteriores ni duplicar notas permanentes.
+**Fecha:** 2026-12-22.
+
+## D-015 · Sintaxis visual fija para README y notas
+Los toggles hermanos se separan con <br> fuera de cada <details>. Los summaries usan título en negrita y subtítulo en <sub>. Los comandos y prompts van en bloques de código para habilitar copiar. Cada componente de rice muestra selección actual, evidencia visual etiquetada y un toggle separado de Alternativas. Ver docs/notes/README-STYLE.md.
+**Fecha:** 2026-12-22.
+
+## D-016 · Inventario de rice basado en evidencia del repositorio
+La selección actual se deriva de install.sh y config/i3/config. Un paquete instalado no equivale a un servicio activo o a un tema configurado. Alternativas y referencias externas deben etiquetarse como investigación y nunca presentarse como opciones instalables. Las capturas propias quedan pendientes hasta ejecutar el perfil en hardware.
 **Fecha:** 2026-12-22.
