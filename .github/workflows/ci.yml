@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Bash syntax
-        run: bash -n install.sh scripts/doctor.sh
+        run: bash -n install.sh scripts/doctor.sh usb-builder/linux/prepare-usb.sh
       - name: JSON validation
         run: python3 -m json.tool ai/model-catalog.json >/dev/null
       - name: Required files
@@ -19,6 +19,8 @@ jobs:
           test -s README.md
           test -s config/i3/config
           test -s docs/INSTALL.md
+          test -s usb-builder/windows/Prepare-USB.ps1
+          test -s usb-builder/README.md
 
       - name: PowerShell syntax
         shell: pwsh
