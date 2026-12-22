@@ -1,0 +1,73 @@
+# Linux Portable - i3wm
+# Modificá este archivo en GitHub y volvé a ejecutar install.sh para actualizarlo.
+set $mod Mod4
+font pango:DejaVu Sans 10
+
+# Terminal y lanzador
+bindsym $mod+Return exec kitty
+bindsym $mod+d exec rofi -show drun
+bindsym $mod+Shift+q kill
+bindsym $mod+Shift+r restart
+bindsym $mod+Shift+e exec "i3-nagbar -t warning -m '¿Cerrar sesión?' -B 'Sí' 'i3-msg exit'"
+
+# Navegación
+bindsym $mod+h focus left
+bindsym $mod+j focus down
+bindsym $mod+k focus up
+bindsym $mod+l focus right
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+bindsym $mod+Shift+h move left
+bindsym $mod+Shift+j move down
+bindsym $mod+Shift+k move up
+bindsym $mod+Shift+l move right
+
+# Diseño
+bindsym $mod+v split v
+bindsym $mod+b split h
+bindsym $mod+f fullscreen toggle
+bindsym $mod+space floating toggle
+bindsym $mod+Shift+space focus mode_toggle
+bindsym $mod+1 workspace number 1
+bindsym $mod+2 workspace number 2
+bindsym $mod+3 workspace number 3
+bindsym $mod+4 workspace number 4
+bindsym $mod+5 workspace number 5
+bindsym $mod+Shift+1 move container to workspace number 1
+bindsym $mod+Shift+2 move container to workspace number 2
+bindsym $mod+Shift+3 move container to workspace number 3
+bindsym $mod+Shift+4 move container to workspace number 4
+bindsym $mod+Shift+5 move container to workspace number 5
+
+# Sonido y brillo
+bindsym XF86AudioRaiseVolume exec pactl set-sink-volume @DEFAULT_SINK@ +5%
+bindsym XF86AudioLowerVolume exec pactl set-sink-volume @DEFAULT_SINK@ -5%
+bindsym XF86AudioMute exec pactl set-sink-mute @DEFAULT_SINK@ toggle
+bindsym XF86MonBrightnessUp exec brightnessctl set +5%
+bindsym XF86MonBrightnessDown exec brightnessctl set 5%-
+
+# Panel
+bar {
+    status_command i3status
+    position top
+    colors {
+        background #171717
+        statusline #eeeeee
+        separator #666666
+        focused_workspace  #eeeeee #303030 #ffffff
+        active_workspace   #777777 #222222 #eeeeee
+        inactive_workspace #888888 #171717 #aaaaaa
+        urgent_workspace   #ffffff #8f2929 #ffffff
+    }
+}
+
+# Aplicaciones habituales
+bindsym $mod+e exec thunar
+bindsym $mod+w exec firefox-esr
+bindsym $mod+Shift+s exec flameshot gui
+
+# Ventanas flotantes útiles
+for_window [class="Pavucontrol"] floating enable
+for_window [class="Blueman-manager"] floating enable
