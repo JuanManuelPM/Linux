@@ -51,6 +51,8 @@ La vista docs/images/terminal-preview.svg es un concepto visual de la app, no un
 - No elevar permisos al abrir.
 - El binario de la app vive en una carpeta temporal única.
 - El launcher limpia su carpeta al salir; el proceso de auto-update limpia su propia carpeta.
+- Owner PID marker + limpieza conservadora de carpetas abandonadas en el siguiente arranque.
+- Los scripts de USB y Setup usan el mismo temp root de la app.
 - No borrar caches persistentes ni carpetas generales.
 - La caché ISO Debian permanece para evitar descargas repetidas.
 - USB Preparer puede instalar Gpg4win si falta; Linux USB puede instalar dependencias; Linux Setup instala paquetes. Esos cambios pertenecen a la acción elegida, no al TUI.
