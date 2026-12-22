@@ -12,26 +12,26 @@ import (
 type tickMsg struct{}
 
 type model struct {
-	host      hostInfo
-	items     []platform.MenuItem
-	cursor    int
-	width     int
-	height    int
-	action    platform.Action
-	version   string
-	angle     float64
-	animate   bool
+	host    hostInfo
+	items   []platform.MenuItem
+	cursor  int
+	width   int
+	height  int
+	action  platform.Action
+	version string
+	angle   float64
+	animate bool
 }
 
 func newModel(host hostInfo, appVersion string) model {
 	items := platform.MenuItems(host.OS, host.Distro, host.Version)
 	return model{
-		host: host,
-		items: items,
+		host:    host,
+		items:   items,
 		version: appVersion,
 		animate: os.Getenv("NO_COLOR") == "" && os.Getenv("TERM") != "dumb",
-		width: 88,
-		height: 26,
+		width:   88,
+		height:  26,
 	}
 }
 
