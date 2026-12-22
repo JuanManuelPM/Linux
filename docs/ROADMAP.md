@@ -27,13 +27,15 @@ Los estados son conservadores. “Implementado” no significa “validado en ha
 - [ ] Publicar primer release y probar el comando público.
 - [ ] Ajustar visualmente con capturas reales en Windows Terminal, GNOME Terminal y macOS Terminal.
 - [ ] Diagnóstico de host/hardware solo lectura.
-- [ ] Explorador USB con modelo, serial, capacidad, usado/libre, particiones, etiquetas y montajes.
+- [x] Especificar inventario USB de solo lectura y vista de nombres de primer nivel.
+- [ ] Implementar explorador USB con modelo, serial, capacidad, usado/libre, particiones, etiquetas y montajes.
 - [ ] Vista opcional de nombres de archivos/carpetas de primer nivel para identificar pendrives; no leer contenidos.
 - [ ] Cancelación y recuperación de cada operación delegada.
 - [ ] Mostrar última versión y hora de actualización sin inventar datos.
 
 ## P1 · Actualizador de dotfiles
-- [ ] Manifiesto de archivos administrados.
+- [x] Especificar manifiesto, diff, backups, atomicidad y rollback.
+- [ ] Implementar manifiesto de archivos administrados.
 - [ ] Separar instalación inicial de actualización.
 - [ ] Mostrar diff/plan antes de modificar.
 - [ ] Backup, instalación atómica y rollback.
@@ -56,7 +58,8 @@ Los estados son conservadores. “Implementado” no significa “validado en ha
 
 ## P2 · Instalación del sistema operativo
 - [x] Preparar USB reutilizable con Ventoy y Debian oficial.
-- [ ] Diseñar instalación guiada.
+- [x] Especificar flujo anfitrión/destino, dual boot y borrado avanzado.
+- [ ] Diseñar e implementar instalación guiada.
 - [ ] Distinguir instalar en esta PC vs preparar para otra PC.
 - [ ] Modo automático con comprobaciones fuertes y vista previa.
 - [ ] Dual boot solo con espacio no asignado real, Windows/EFI identificados y BitLocker/hibernación comprobados.
@@ -64,6 +67,9 @@ Los estados son conservadores. “Implementado” no significa “validado en ha
 - [ ] No escribir discos internos hasta superar revisión de seguridad.
 
 ## P2 · Catálogo de aplicaciones y packs
+- [x] Crear nota APP-CATALOG.md con candidatos y clasificación inicial.
+- [x] Crear nota MUSIC-PRODUCTION.md con categorías y candidatos iniciales.
+- [x] Crear nota WALLPAPERS.md con criterios de curaduría.
 - [ ] Fichas con imagen real, licencia, repositorio oficial, compatibilidad, tamaño y método de instalación.
 - [ ] Firefox, Discord, Obsidian y herramientas de sistema.
 - [ ] Pack de producción musical: DAW, plugins, instrumentos, efectos y dependencias libres.
