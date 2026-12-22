@@ -65,7 +65,7 @@ $number = Read-Host "Número físico del pendrive"
 if ($number -notmatch '^\d+$') { Abort "Número inválido." }
 $disk = $disks | Where-Object Number -eq ([int]$number) | Select-Object -First 1
 if (-not $disk -or [string]::IsNullOrWhiteSpace([string]$disk.SerialNumber)) { Abort "Dispositivo no válido o sin serial." }
-if ($disk.Size -lt 8GB) { Abort "Se requiere un pendrive de al menos 8 GB." }
+if ($disk.Size -lt 16GB) { Abort "Se recomienda y requiere un pendrive de al menos 16 GB para la ISO DVD-1." }
 $ventoyPresent = @(Get-Partition -DiskNumber $disk.Number -ErrorAction SilentlyContinue | Get-Volume -ErrorAction SilentlyContinue | Where-Object FileSystemLabel -eq "Ventoy").Count -gt 0
 $mode = if ($ventoyPresent) { "/U" } else { "/I" }
 if ($mode -eq "/I") { Write-Host "ATENCIÓN: la primera instalación borra todo el pendrive." -ForegroundColor Red }
