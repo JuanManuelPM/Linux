@@ -16,5 +16,6 @@ for ($attempt = 1; $attempt -le 3; $attempt++) {
 }
 if (-not $downloaded) { throw "Descarga incompleta." }
 Write-Host "Linux Portable: iniciando preparador USB..." -ForegroundColor Cyan
-$process = Start-Process -FilePath "powershell.exe" -ArgumentList @("-NoProfile", "-ExecutionPolicy", "Bypass", "-File", $target) -Wait -PassThru
+$arguments = '-NoProfile -ExecutionPolicy Bypass -File "' + $target + '"'
+$process = Start-Process -FilePath "powershell.exe" -ArgumentList $arguments -Wait -PassThru
 if ($process.ExitCode -ne 0) { throw "El preparador terminó con código $($process.ExitCode)." }
