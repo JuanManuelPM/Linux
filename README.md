@@ -42,3 +42,29 @@ i3wm puede ejecutarse en muchas distribuciones que usen X11, pero los paquetes, 
 ## Estado
 
 La configuración post-instalación tiene un instalador inicial publicado. USB Preparer tiene arquitectura, política de seguridad y documentación publicadas; la automatización destructiva debe pasar pruebas reales en Windows y Linux antes de etiquetarse como lista para uso general. No se afirma que exista soporte automatizado macOS ni que IA local/RAG esté implementada.
+
+## Dos proyectos separados
+
+### 1. USB Builder
+Preparador de pendrives reutilizables: [usb-builder/README.md](usb-builder/README.md). Usa Ventoy para conservar la ISO de Debian como archivo y no descargarla cada vez. Windows y Linux tienen scripts iniciales; macOS aún no está soportado.
+
+### 2. Linux Setup
+El instalador de la raíz (`install.sh`) se ejecuta después de instalar Debian. Configura i3 y herramientas del escritorio. No prepara USB ni particiona discos internos.
+
+## Comando de instalación en Debian
+```bash
+curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/install.sh -o linux-portable-install.sh && less linux-portable-install.sh && bash linux-portable-install.sh
+```
+
+## Comando USB Builder
+En Windows, descargá el repositorio como ZIP desde GitHub, extraelo y abrí PowerShell como administrador en la carpeta extraída:
+```powershell
+Set-ExecutionPolicy -Scope Process Bypass
+.\\usb-builder\\windows\\Prepare-USB.ps1
+```
+En Linux:
+```bash
+sudo ./usb-builder/linux/prepare-usb.sh
+```
+
+El USB Builder instala Ventoy y almacena Debian 13.8.0. La verificación SHA-512 detecta corrupción; la validación OpenPGP de SHA512SUMS aún está pendiente. Revisá siempre el script antes de ejecutarlo.
