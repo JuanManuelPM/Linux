@@ -18,7 +18,7 @@ Mantener flujos separados para Windows y Linux. macOS se documenta como no sopor
 El perfil actual es i3wm, i3bar+i3status, Rofi, Kitty, Picom y Firefox ESR. No reemplazar componentes solo porque aparezcan en una referencia visual.
 
 ## D-006 · La terminal será la interfaz de operaciones
-El futuro comando por sistema anfitrión descargará una interfaz temporal desde GitHub. El menú unificado permitirá USB, setup, actualización, personalización, IA y diagnóstico. Todavía no existe como menú universal.
+El comando por sistema anfitrión descarga una app temporal compartida. El menú unificado delega en los scripts canónicos. La primera versión solo muestra acciones ya implementadas. Personalización, IA y diagnóstico avanzado siguen pendientes.
 
 ## D-007 · GitHub como memoria durable
 Cada agente debe leer AGENTS.md y docs/AI-CONTEXT.md, más decisiones, aprendizajes y notas del proyecto. Cada sesión significativa actualiza esos documentos junto con el código.
@@ -37,3 +37,18 @@ README para principiantes: comandos por sistema anfitrión y pasos esenciales ar
 
 ## D-012 · Referencias visuales honestas
 Usar capturas reales con crédito y enlace al autor. Conceptos visuales deben identificarse como tales. No simular botones tradicionales en i3.
+
+## D-013 · Un TUI Go compartido
+La aplicación usa Go 1.25, Bubble Tea v2 y Lip Gloss v2. No mantener interfaces independientes por shell. Los scripts PowerShell/Bash solo descargan, verifican, ejecutan y limpian.
+
+## D-014 · La app no se instala
+Cada launcher usa una carpeta temporal única y la elimina al salir. El actualizador abre la nueva versión desde otra carpeta temporal. No crear servicios, accesos directos ni archivos de app persistentes.
+
+## D-015 · Cache ISO es dato, no residuo de la app
+La caché Debian se conserva para evitar descargas repetidas. Las carpetas de trabajo de USB se eliminan al finalizar. No borrar la caché durante cierre/actualización.
+
+## D-016 · Publicación por release y checksum
+Los binarios multiplataforma se publican mediante tags v*. Los lanzadores y el actualizador verifican SHA-256 antes de ejecutar. El checksum no protege contra un repositorio/cuenta comprometidos; no describirlo como firma criptográfica del autor.
+
+## D-017 · Menú honesto y acotado
+Solo aparecen acciones compatibles: USB Windows/Linux, guía Debian, Linux Setup solo Debian 13, actualización, notas y cerrar. Dual boot, borrado de discos, instalador automático, USB macOS, explorador detallado, perfiles y Local AI no se muestran como disponibles hasta implementar y probarlos.
