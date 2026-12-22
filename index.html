@@ -1,28 +1,39 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Linux Portable | Debian 13 + i3</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linux Portable</title>
 <style>
 :root{color-scheme:dark;font-family:system-ui,sans-serif;background:#111;color:#eee}
-body{max-width:850px;margin:8vh auto;padding:0 24px;line-height:1.6}
-h1{font-size:clamp(2.5rem,8vw,5rem);line-height:1;margin:0 0 1rem}
-p{color:#bbb}.panel{background:#1d1d1d;border:1px solid #333;border-radius:14px;padding:22px;margin:22px 0}
-code{overflow-wrap:anywhere;color:#b8e0c2}a{color:#b8d8ff}
-small{color:#999}
-</style>
-</head>
+body{max-width:900px;margin:7vh auto;padding:0 22px;line-height:1.6}
+h1{font-size:clamp(3rem,9vw,6rem);line-height:.95;margin:12px 0}
+h2{margin:0 0 8px}p{color:#bbb}.eyebrow{letter-spacing:.16em;color:#aaa;font-size:.75rem}
+.panel{background:#1c1c1c;border:1px solid #383838;border-radius:16px;padding:22px;margin:22px 0}
+code{display:block;overflow-wrap:anywhere;background:#101010;padding:14px;border-radius:8px;color:#b8e0c2}
+a{color:#b8d8ff}.note{font-size:.9rem;color:#999}
+</style></head>
 <body>
-<small>DEBIAN 13 · TRIXIE · i3wm</small>
+<div class="eyebrow">DEBIAN STABLE · VENTOY · i3WM</div>
 <h1>Linux<br>Portable.</h1>
-<p>Una instalación normal de Debian. Un comando para agregar un escritorio liviano y una configuración reproducible.</p>
+<p>Dos proyectos separados: preparar un USB reutilizable y configurar Debian después de instalarlo.</p>
 <section class="panel">
-<h2>Instalar después de Debian</h2>
-<p>Primero revisá el script en GitHub. Después abrí una terminal y ejecutá:</p>
-<code>curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/install.sh -o linux-portable-install.sh &amp;&amp; less linux-portable-install.sh &amp;&amp; bash linux-portable-install.sh</code>
+<h2>01 / Preparar el pendrive desde Windows</h2>
+<p>PowerShell como Administrador. Requiere Gpg4win. El script verifica Debian y Ventoy, muestra los discos USB y exige confirmación por serial.</p>
+<code>irm https://raw.githubusercontent.com/JuanManuelPM/Linux/main/usb-preparer/windows/prepare.ps1 -OutFile prepare.ps1; notepad .\prepare.ps1; .\prepare.ps1</code>
+<p class="note">La primera instalación de Ventoy borra el USB seleccionado. Revisá el script y hacé copia de seguridad.</p>
+<p><a href="https://github.com/JuanManuelPM/Linux/tree/main/usb-preparer">Documentación del USB Preparer</a></p>
 </section>
-<p><a href="https://github.com/JuanManuelPM/Linux">Repositorio y documentación en GitHub</a></p>
-<p><small>Estado inicial: escritorio y utilidades. IA local/RAG todavía en planificación. No es una ISO personalizada ni un instalador offline.</small></p>
-</body>
-</html>
+<section class="panel">
+<h2>02 / Preparar el pendrive desde Linux</h2>
+<p>Terminal Bash. Requiere curl, GnuPG, jq, lsblk y sudo.</p>
+<code>curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/usb-preparer/linux/prepare.sh -o prepare.sh &amp;&amp; less prepare.sh &amp;&amp; bash prepare.sh</code>
+<p class="note">La primera instalación de Ventoy borra el USB seleccionado.</p>
+</section>
+<section class="panel">
+<h2>03 / Configurar Debian después de instalar</h2>
+<p>Instalá Debian Stable normalmente, creá un usuario con sudo y ejecutá:</p>
+<code>curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/install.sh -o linux-portable-install.sh &amp;&amp; less linux-portable-install.sh &amp;&amp; bash linux-portable-install.sh</code>
+<p><a href="https://github.com/JuanManuelPM/Linux">Repositorio y documentación completa</a></p>
+</section>
+<p class="note">Debian Stable se actualiza con el tiempo. La ISO se verifica mediante firma OpenPGP de SHA512SUMS y SHA-512. Windows/Linux tienen scripts de preparación; macOS aún no tiene flasheo automatizado. Los scripts deben probarse en hardware antes de considerarlos certificados.</p>
+</body></html>
