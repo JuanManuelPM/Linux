@@ -80,3 +80,6 @@ No mostrar estas funciones como disponibles en el menú hasta que exista impleme
 - Fastfetch queda como referencia opcional para una futura pantalla de diagnóstico; no es dependencia de la app.
 
 - Descarga de ISO: Windows muestra el progreso nativo de PowerShell durante el archivo grande; Linux conserva la barra de curl. El Pac-Man se usa en el actualizador de la propia app, donde se controlan bytes y checksum.
+
+## Tamaño de letra y ventana
+La TUI no cambia el perfil ni el tamaño de fuente del emulador. PowerShell, Windows Terminal, GNOME Terminal, Kitty y macOS Terminal controlan eso por separado. La app mejora jerarquía, contraste, espaciado y color sin modificar preferencias persistentes del usuario ni redimensionar ventanas de forma no portable.
