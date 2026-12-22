@@ -194,7 +194,12 @@ func runRemoteScript(host hostInfo, relativePath string) error {
 	} else {
 		cmd = exec.Command("bash", scriptPath)
 	}
+	appTempRoot := filepath.Dir(executable)
 	cmd.Env = envWith("LINUX_PORTABLE_SOURCE_REF", ref)
+	cmd.Env = envWithFrom(cmd.Env, "LINUX_PORTABLE_TEMP_ROOT", appTempRoot)
+	if host.OS != "windows" {
+		cmd.Env = envWithFrom(cmd.Env, "TMPDIR", appTempRoot)
+	}
 	cmd.Stdin, cmd.Stdout, cmd.Stderr = os.Stdin, os.Stdout, os.Stderr
 	return cmd.Run()
 }
@@ -239,7 +244,10 @@ func commandMessage(message string) *exec.Cmd {
 }
 
 func envWith(key, value string) []string {
-	env := os.Environ()
+	return envWithFrom(os.Environ(), key, value)
+}
+
+func envWithFrom(env []string, key, value string) []string {
 	result := make([]string, 0, len(env)+1)
 	for _, entry := range env {
 		name, _, ok := strings.Cut(entry, "=")
