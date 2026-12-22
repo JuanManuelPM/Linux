@@ -10,123 +10,114 @@ import (
 )
 
 var (
-	colorCyan   = lipgloss.Color("#75D7E8")
-	colorViolet = lipgloss.Color("#B9A4F4")
-	colorGreen  = lipgloss.Color("#9AD9B0")
-	colorMuted  = lipgloss.Color("#8794A5")
-	colorBright = lipgloss.Color("#E7EDF5")
-	colorPanel  = lipgloss.Color("#111923")
-	colorLine   = lipgloss.Color("#283646")
+	colorAccent = lipgloss.Color("#C7E8A0")
+	colorAccentSoft = lipgloss.Color("#8FAF72")
+	colorWarm = lipgloss.Color("#D9B98C")
+	colorMuted = lipgloss.Color("#788477")
+	colorBright = lipgloss.Color("#E8EDE4")
+	colorPanel = lipgloss.Color("#151B17")
+	colorLine = lipgloss.Color("#29332C")
+	colorDim = lipgloss.Color("#AAB4A6")
 )
 
+// renderMain draws one immersive application surface. There is deliberately no
+// fake terminal window, logo, window chrome, or decorative ASCII art.
 func renderMain(m model) string {
 	width, height := m.width, m.height
-	if width < 44 {
-		width = 44
-	}
-	if height < 18 {
-		height = 18
-	}
-	compact := width < 66
-	panelWidth := min(width-8, 90)
-	if panelWidth < 30 {
-		panelWidth = 30
-	}
-	innerWidth := panelWidth
+	if width < 40 { width = 40 }
+	if height < 12 { height = 12 }
 
-	title := lipgloss.NewStyle().Foreground(colorCyan).Bold(true).Render("LINUX")
-	title += lipgloss.NewStyle().Foreground(colorBright).Bold(true).Render(" / PORTABLE")
-	subtitleText := "UN SOLO LUGAR PARA PREPARAR · CONFIGURAR · ACTUALIZAR"
-	if compact {
-		subtitleText = "MENÚ TEMPORAL · MULTIPLATAFORMA"
-	}
-	subtitle := lipgloss.NewStyle().Foreground(colorMuted).Render(subtitleText)
-	meta := lipgloss.NewStyle().Foreground(colorViolet).Render(hostLabel(m.host) + "  ·  " + m.host.Arch + "  ·  " + "v" + strings.TrimPrefix(m.version, "v"))
+	compact := width < 82 || height < 22
+	veryCompact := width < 56
+	items := m.items
+	if m.cursor >= len(items) { m.cursor = 0 }
 
-	heroLeft := lipgloss.JoinVertical(lipgloss.Left, title, subtitle, "", meta)
-	hero := heroLeft
-	if width >= 84 && height >= 26 && m.animate {
-		donut := lipgloss.NewStyle().Foreground(colorCyan).Render(renderDonut(m.angle, 16, 7))
-		hero = lipgloss.JoinHorizontal(lipgloss.Top, heroLeft, lipgloss.NewStyle().PaddingLeft(3).Render(donut))
-	}
+	kicker := lipgloss.NewStyle().Foreground(colorMuted).Render("LINUX PORTABLE     /     CONTROL CENTER")
+	title := lipgloss.NewStyle().Foreground(colorBright).Bold(true).Render("¿Qué hacemos hoy?")
+	subtitle := lipgloss.NewStyle().Foreground(colorDim).Render("Herramientas del sistema, en un solo lugar.")
+	header := lipgloss.JoinVertical(lipgloss.Left, kicker, "", title, subtitle)
 
-	divider := lipgloss.NewStyle().Foreground(colorLine).Render(strings.Repeat("─", innerWidth))
-	section := lipgloss.NewStyle().Foreground(colorMuted).Bold(true).Render("  ¿QUÉ QUERÉS HACER?")
-	rows := make([]string, 0, len(m.items))
-	for i, item := range m.items {
-		pointer := "  "
-		titleStyle := lipgloss.NewStyle().Foreground(colorBright)
-		descStyle := lipgloss.NewStyle().Foreground(colorMuted)
-		rowStyle := lipgloss.NewStyle().Width(innerWidth-2).Padding(0, 1)
+	selected := platform.MenuItem{}
+	if len(items) > 0 { selected = items[m.cursor] }
+
+	var navigation []string
+	for i, item := range items {
+		marker := "  "
+		labelStyle := lipgloss.NewStyle().Foreground(colorDim)
 		if i == m.cursor {
-			pointer = "› "
-			titleStyle = titleStyle.Foreground(colorCyan).Bold(true)
-			descStyle = descStyle.Foreground(colorBright)
-			rowStyle = rowStyle.Background(colorPanel)
+			marker = "› "
+			labelStyle = lipgloss.NewStyle().Foreground(colorAccent).Bold(true)
 		}
-		line := lipgloss.JoinHorizontal(lipgloss.Left,
-			lipgloss.NewStyle().Foreground(colorViolet).Bold(true).Render(pointer),
-			titleStyle.Render(item.Title),
-		)
-		if !compact {
-			line += descStyle.Render("  ·  " + item.Description)
+		label := labelStyle.Render(marker + item.Title)
+		if !compact && i == m.cursor {
+			label += lipgloss.NewStyle().Foreground(colorMuted).Render("   " + item.Description)
 		}
-		rows = append(rows, rowStyle.Render(line))
+		navigation = append(navigation, lipgloss.NewStyle().Width(max(18, min(34, width/3))).Padding(0, 1).Render(label))
 	}
+	nav := lipgloss.JoinVertical(lipgloss.Left, navigation...)
 
-	footText := "↑ ↓  MOVER     ENTER  ABRIR     A  ANIMACIÓN     Q  CERRAR"
+	detailTitle := lipgloss.NewStyle().Foreground(colorAccent).Bold(true).Render(selected.Title)
+	detailDescription := lipgloss.NewStyle().Foreground(colorDim).Width(max(20, width-46)).Render(selected.Description)
+	actionHint := lipgloss.NewStyle().Foreground(colorMuted).Render("ENTER  ABRIR")
+	ordinal := lipgloss.NewStyle().Foreground(colorWarm).Render(fmt.Sprintf("%02d  /  %02d", m.cursor+1, max(1, len(items))))
+	detail := lipgloss.JoinVertical(lipgloss.Left, ordinal, "", detailTitle, "", detailDescription, "", actionHint)
+
+	var content string
 	if compact {
-		footText = "↑ ↓ MOVER   ENTER ABRIR   Q CERRAR"
+		content = lipgloss.JoinVertical(lipgloss.Left,
+			header,
+			"",
+			lipgloss.NewStyle().Foreground(colorLine).Render(strings.Repeat("─", max(12, width-4))),
+			"",
+			nav,
+			"",
+			lipgloss.NewStyle().Foreground(colorLine).Render(strings.Repeat("─", max(12, width-4))),
+			"",
+			detailTitle,
+			detailDescription,
+			"",
+			lipgloss.NewStyle().Foreground(colorMuted).Render("↑ ↓ / J K  MOVER     ENTER  ABRIR     Q  SALIR"),
+		)
+	} else {
+		leftWidth := min(38, width/3)
+		rightWidth := width-leftWidth-5
+		nav = lipgloss.NewStyle().Width(leftWidth).Render(nav)
+		detail = lipgloss.NewStyle().Width(rightWidth).PaddingLeft(3).BorderLeft(true).BorderForeground(colorLine).Render(detail)
+		main := lipgloss.JoinHorizontal(lipgloss.Top, nav, detail)
+		content = lipgloss.JoinVertical(lipgloss.Left,
+			header,
+			"",
+			lipgloss.NewStyle().Foreground(colorLine).Render(strings.Repeat("─", width-4)),
+			"",
+			main,
+			"",
+			lipgloss.NewStyle().Foreground(colorLine).Render(strings.Repeat("─", width-4)),
+			"",
+			lipgloss.NewStyle().Foreground(colorMuted).Render("↑ ↓ / J K  MOVER       ENTER  ABRIR       Q  CERRAR"),
+			lipgloss.NewStyle().Foreground(colorMuted).Render(hostLabel(m.host)+"  ·  "+m.host.Arch+"  ·  v"+strings.TrimPrefix(m.version, "v")),
+		)
 	}
-	foot := lipgloss.NewStyle().Foreground(colorMuted).Render(footText)
-	brand := lipgloss.NewStyle().Foreground(colorGreen).Render("github.com/JuanManuelPM/Linux")
-	body := lipgloss.JoinVertical(lipgloss.Left,
-		hero,
-		"",
-		divider,
-		"",
-		section,
-		"",
-		strings.Join(rows, "\n"),
-		"",
-		divider,
-		"",
-		foot,
-		brand,
-	)
-	panel := lipgloss.NewStyle().
-		Border(lipgloss.RoundedBorder()).
-		BorderForeground(colorLine).
-		Padding(1, 2).
-		Width(panelWidth).
-		Render(body)
-
-	if m.width > 0 && m.height > 0 {
-		return lipgloss.Place(m.width, m.height, lipgloss.Center, lipgloss.Center, panel)
+	if veryCompact {
+		content = lipgloss.JoinVertical(lipgloss.Left, header, "", nav, "", detailTitle, detailDescription,
+			lipgloss.NewStyle().Foreground(colorMuted).Render("↑ ↓ MOVER   ENTER ABRIR   Q SALIR"))
 	}
-	return fmt.Sprintf("\n%s\n", panel)
+	return lipgloss.Place(width, height, lipgloss.Left, lipgloss.Top, content)
 }
 
 func menuAction(items []platform.MenuItem, index int) platform.Action {
-	if index < 0 || index >= len(items) {
-		return platform.ActionExit
-	}
+	if index < 0 || index >= len(items) { return platform.ActionExit }
 	return items[index].Action
 }
 
 func hostLabel(host hostInfo) string {
 	label := "Linux"
 	switch host.OS {
-	case "windows":
-		label = "Windows"
-	case "darwin":
-		label = "macOS"
+	case "windows": label = "Windows"
+	case "darwin": label = "macOS"
 	}
 	if host.Distro != "" {
 		label += " / " + strings.ToUpper(host.Distro)
-		if host.Version != "" {
-			label += " " + host.Version
-		}
+		if host.Version != "" { label += " " + host.Version }
 	}
 	return strings.ToUpper(label)
 }
