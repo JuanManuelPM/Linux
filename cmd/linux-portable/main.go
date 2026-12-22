@@ -194,7 +194,7 @@ func runRemoteScript(host hostInfo, relativePath string) error {
 	} else {
 		cmd = exec.Command("bash", scriptPath)
 	}
-	cmd.Env = append(os.Environ(), "LINUX_PORTABLE_SOURCE_REF="+ref)
+	cmd.Env = envWith("LINUX_PORTABLE_SOURCE_REF", ref)
 	cmd.Stdin, cmd.Stdout, cmd.Stderr = os.Stdin, os.Stdout, os.Stderr
 	return cmd.Run()
 }
@@ -236,4 +236,17 @@ func commandError(err error) *exec.Cmd {
 
 func commandMessage(message string) *exec.Cmd {
 	return &exec.Cmd{Path: "", Args: []string{"", message}}
+}
+
+func envWith(key, value string) []string {
+	env := os.Environ()
+	result := make([]string, 0, len(env)+1)
+	for _, entry := range env {
+		name, _, ok := strings.Cut(entry, "=")
+		if ok && strings.EqualFold(name, key) {
+			continue
+		}
+		result = append(result, entry)
+	}
+	return append(result, key+"="+value)
 }
