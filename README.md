@@ -64,7 +64,7 @@ Instala el perfil inicial i3 y herramientas de escritorio. No formatea discos ni
 <details>
 <summary><strong>Extras · proyectos, notas, personalización y próximos pasos</strong></summary>
 
-- [Página interactiva y referencias visuales](index.html)
+- [Código de la página interactiva (requiere activar Pages)](index.html) · [Cómo publicarla](docs/PUBLISHING.md)
 - [Prompt corto para iniciar otro chat con una IA](AI-PROMPT.md)
 - [Contexto completo y memoria canónica](docs/AI-CONTEXT.md)
 - [Decisiones del proyecto](docs/DECISIONS.md)
