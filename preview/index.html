@@ -3,134 +3,114 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090e14">
-<meta name="description" content="Vista interactiva de Linux Portable. Probá la interfaz de terminal en distintos sistemas y tamaños de pantalla.">
-<title>Linux Portable · Terminal Preview</title>
+<meta name="theme-color" content="#101310">
+<meta name="description" content="Linux Portable · interfaz de terminal a pantalla completa">
+<title>Linux Portable</title>
 <style>
-:root{color-scheme:dark;--bg:#090e14;--panel:#111923;--line:#283646;--text:#e7edf5;--muted:#8794a5;--cyan:#75d7e8;--violet:#b9a4f4;--green:#9ad9b0;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
-*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;background:radial-gradient(ellipse at 20% 0%,#75d7e812,transparent 34rem),var(--bg);color:var(--text);font:14px/1.5 system-ui,sans-serif}
-button{font:inherit;cursor:pointer}button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
-.shell{width:min(1120px,100% - 32px);margin:0 auto;padding:30px 0 56px}
-.top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:20px}.eyebrow{font:700 10px var(--mono);letter-spacing:.18em;color:var(--green);text-transform:uppercase}.top h1{font-size:clamp(28px,5vw,46px);line-height:1;margin:9px 0 7px;letter-spacing:-.06em}.top p{margin:0;color:var(--muted);max-width:620px}.back{color:var(--cyan);text-decoration:none;font:12px var(--mono);white-space:nowrap}
-.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:22px 0 12px}.group-label{font:10px var(--mono);letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-right:4px}.tab{border:1px solid var(--line);background:#101923;color:#aab7c7;border-radius:8px;padding:8px 11px;font:11px var(--mono)}.tab[aria-pressed=true]{background:#75d7e81a;border-color:#75d7e87a;color:var(--cyan)}
-.hint{font-size:12px;color:var(--muted);margin:0 0 15px}.device-wrap{background:#0c131c;border:1px solid var(--line);border-radius:16px;padding:clamp(10px,2.5vw,24px);overflow:hidden}
-.device-meta{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px;color:var(--muted);font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase}
-.screen{margin:0 auto;width:100%;max-width:980px;transition:width .2s ease;container-type:inline-size}
-.screen.phone-landscape{max-width:738px}.screen.phone-portrait{max-width:390px}
-.screen.phone-landscape .terminal-window{aspect-ratio:738/332;display:flex;flex-direction:column}.screen.phone-landscape .terminal{flex:1;min-height:0}
-.screen.phone-portrait .terminal-window{aspect-ratio:332/738;display:flex;flex-direction:column}.screen.phone-portrait .terminal{flex:1;min-height:0}
-.terminal-window{background:#080d13;border:1px solid #344354;border-radius:10px;overflow:hidden;box-shadow:0 22px 65px #0008}
-.titlebar{height:32px;background:#141e29;border-bottom:1px solid #283646;display:flex;align-items:center;justify-content:space-between;padding:0 11px;color:#9aa9ba;font:10px var(--mono)}
-.dots{display:flex;gap:5px}.dots i{width:7px;height:7px;border-radius:50%;background:#607080;display:block}.window-title{letter-spacing:.05em}
-.terminal{padding:clamp(10px,2.2cqw,24px);font:clamp(7.4px,1.12cqw,12px)/1.48 var(--mono);min-height:320px;overflow:hidden}
-.screen.phone-landscape .terminal{font-size:clamp(6.8px,1.22cqw,9px);min-height:0;flex:1;padding:12px}
-.screen.phone-portrait .terminal{font-size:clamp(7px,2.05cqw,9px);min-height:0;flex:1;padding:12px}
-.hero{display:flex;justify-content:space-between;gap:18px;align-items:flex-start}.brand{white-space:pre;line-height:1.12}.cyan{color:var(--cyan);font-weight:800}.bright{color:var(--text);font-weight:800}.muted{color:var(--muted)}.violet{color:var(--violet)}.green{color:var(--green)}
-.donut{white-space:pre;color:var(--cyan);line-height:1.05;opacity:.88;margin-right:5%}
-.rule{color:#283646;white-space:nowrap;overflow:hidden}.section{color:#a8b4c3;font-weight:700;margin:10px 0 8px}
-.menu{display:grid;gap:3px}.item{display:flex;gap:9px;align-items:baseline;min-height:21px;padding:2px 7px;border-radius:3px;color:#e7edf5}.item .pointer{color:var(--violet);width:8px;flex:none}.item .name{white-space:nowrap}.item .desc{color:#8794a5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.item.selected{background:#111923;color:var(--cyan);font-weight:700}.item.selected .desc{color:#e7edf5;font-weight:400}
-.footer{margin-top:12px;padding-top:10px;border-top:1px solid #283646;color:#8794a5;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.footer .brand-url{color:var(--green)}
-.screen.compact .donut{display:none}.screen.compact .item .desc{display:none}.screen.compact .terminal{min-height:235px}
-.screen.phone-portrait .hero{display:block}.screen.phone-portrait .donut{display:none}.screen.phone-portrait .terminal{min-height:0;flex:1}.screen.phone-portrait .item{min-height:29px}
-.keyrow{display:flex;justify-content:center;gap:8px;margin-top:15px;flex-wrap:wrap}.key{border:1px solid #354557;background:#131e2a;color:#dce7f2;border-radius:6px;min-width:40px;padding:7px 12px;font:11px var(--mono)}.key.wide{min-width:68px}
-.note{border-left:2px solid var(--violet);padding:10px 13px;background:#b9a4f40b;color:#aeb9c8;font-size:12px;margin-top:16px}
-.info{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}.info article{background:#101923;border:1px solid var(--line);border-radius:10px;padding:13px}.info strong{display:block;color:var(--cyan);font:11px var(--mono);margin-bottom:5px}.info span{font-size:12px;color:var(--muted)}
-@media(max-width:650px){.shell{width:calc(100% - 20px);padding-top:22px}.top{align-items:flex-start;flex-direction:column}.back{display:none}.controls{gap:6px}.tab{padding:7px 9px}.device-wrap{padding:9px;border-radius:11px}.info{grid-template-columns:1fr}.terminal{min-height:270px}}
+:root{color-scheme:dark;--bg:#101310;--surface:#171c17;--surface2:#1d241d;--line:#2b342b;--text:#e8ede4;--muted:#879184;--soft:#b5c0b0;--accent:#c7e8a0;--accent2:#91b875;--warm:#d9b98c;--mono:ui-monospace,"Cascadia Code","SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text)}
+body{font:14px/1.5 var(--mono);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+#app{width:100vw;height:100vh;height:100dvh;min-height:100%;display:flex;flex-direction:column;padding:clamp(22px,5vw,76px) clamp(20px,7vw,112px) clamp(16px,3vw,40px);position:relative;isolation:isolate}
+#app:before{content:"";position:absolute;z-index:-1;right:-14vw;top:-24vw;width:52vw;height:52vw;border:1px solid #293329;border-radius:50%;opacity:.32;pointer-events:none}
+#app:after{content:"";position:absolute;z-index:-1;right:-5vw;top:-15vw;width:34vw;height:34vw;border:1px solid #293329;border-radius:50%;opacity:.24;pointer-events:none}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;color:var(--muted);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.brand{color:var(--accent);letter-spacing:.16em}.version{font-size:10px}
+.header{margin:clamp(34px,7vh,82px) 0 clamp(26px,5vh,58px)}
+.eyebrow{color:var(--accent2);font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+h1{font-size:clamp(29px,5vw,58px);font-weight:500;letter-spacing:-.075em;line-height:1.04;margin:14px 0 12px}
+.lede{color:var(--muted);font-size:clamp(12px,1.2vw,14px);max-width:540px}
+.workspace{display:grid;grid-template-columns:minmax(250px, .85fr) minmax(300px,1.15fr);gap:clamp(28px,7vw,104px);flex:1;min-height:0}
+.nav-label,.detail-label{color:var(--muted);font-size:10px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:16px}
+.menu{display:flex;flex-direction:column;gap:5px}
+.item{border:0;background:transparent;text-align:left;display:grid;grid-template-columns:26px 1fr;align-items:center;gap:9px;padding:12px 13px;min-height:49px;color:var(--soft);border-radius:3px;cursor:pointer;transition:background .16s,color .16s}
+.item:hover{background:#ffffff08}
+.item[aria-selected=true]{background:var(--surface2);color:var(--accent)}
+.number{color:#626e60;font-size:11px}.item[aria-selected=true] .number{color:var(--accent2)}
+.item-title{font-size:13px;letter-spacing:-.025em}
+.detail{border-left:1px solid var(--line);padding:5px 0 0 clamp(24px,4vw,56px);display:flex;flex-direction:column;align-items:flex-start}
+.index{font-size:11px;color:var(--warm);letter-spacing:.13em}
+.detail h2{font-size:clamp(23px,3vw,38px);font-weight:500;letter-spacing:-.06em;line-height:1.12;margin:26px 0 14px}
+.description{font-size:13px;color:var(--muted);max-width:410px;line-height:1.8}
+.launch{margin-top:clamp(28px,5vh,58px);display:inline-flex;gap:13px;align-items:center;color:var(--accent);border:1px solid #53634c;background:#c7e8a00a;padding:11px 16px;font-size:11px;letter-spacing:.08em}
+.launch .arrow{font-size:17px;line-height:10px}
+.tip{margin-top:auto;padding-top:28px;color:#647060;font-size:10px;letter-spacing:.06em}
+.footer{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding-top:14px;color:#74806f;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.footer .keys{color:var(--soft)}
+.pulse{display:inline-block;width:6px;height:6px;background:var(--accent2);border-radius:50%;margin-right:8px;vertical-align:middle;box-shadow:0 0 12px #91b87566}
+@media(max-width:700px){
+ #app{padding:22px 20px 14px}
+ #app:before{width:90vw;height:90vw;right:-54vw;top:-35vw}#app:after{display:none}
+ .header{margin:35px 0 26px}
+ .workspace{grid-template-columns:1fr;gap:22px;align-content:start}
+ .nav-label{margin-bottom:10px}
+ .menu{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+ .item{padding:10px 8px;grid-template-columns:21px 1fr;min-height:48px}
+ .item-title{font-size:11px}
+ .detail{border-left:0;border-top:1px solid var(--line);padding:18px 0 0;min-height:150px}
+ .detail h2{margin:12px 0 8px;font-size:25px}
+ .description{font-size:12px;line-height:1.55}
+ .launch{margin-top:15px;padding:9px 12px}
+ .tip{display:none}
+ .footer{font-size:9px;flex-wrap:wrap}
+}
+@media(max-width:390px){#app{padding:18px 14px 12px}.header{margin:28px 0 20px}.menu{grid-template-columns:1fr}.item{min-height:39px;padding:7px 9px}.detail{min-height:130px}.footer .keys{width:100%}}
+@media(max-height:560px) and (min-width:701px){#app{padding-top:18px;padding-bottom:12px}.header{margin:18px 0 16px}h1{font-size:32px}.workspace{gap:30px}.item{min-height:37px;padding:7px 10px}.detail h2{margin:14px 0 8px}.launch{margin-top:18px}.tip{padding-top:10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<main class="shell">
-<header class="top">
-<div><div class="eyebrow">Linux Portable / visual lab</div><h1>Terminal preview.</h1><p>La interfaz real de la app Go, recreada en una pantalla de terminal para probar jerarquía, espaciado y comportamiento responsive antes de tocar el código de producción.</p></div>
-<a class="back" href="../">← LINUX PORTABLE</a>
-</header>
-<div class="controls" aria-label="Sistema anfitrión">
-<span class="group-label">Host</span>
-<button class="tab" data-os="windows" aria-pressed="true">Windows</button>
-<button class="tab" data-os="linux" aria-pressed="false">Linux</button>
-<button class="tab" data-os="macos" aria-pressed="false">macOS</button>
-<button class="tab" data-os="android" aria-pressed="false">Android</button>
-</div>
-<div class="controls" aria-label="Tamaño de pantalla">
-<span class="group-label">Pantalla</span>
-<button class="tab" data-size="desktop" aria-pressed="true">Desktop</button>
-<button class="tab" data-size="landscape" aria-pressed="false">Celular horizontal</button>
-<button class="tab" data-size="portrait" aria-pressed="false">Celular vertical</button>
-</div>
-<p class="hint" id="hint">Windows 11 · 88 × 26 celdas · vista amplia</p>
-<section class="device-wrap" aria-label="Vista de la terminal">
-<div class="device-meta"><span id="device-label">WINDOWS TERMINAL</span><span id="dimensions">88 COL × 26 ROW</span></div>
-<div class="screen" id="screen">
-<div class="terminal-window">
-<div class="titlebar"><span class="dots"><i></i><i></i><i></i></span><span class="window-title" id="window-title">POWERSHELL · LINUX PORTABLE</span><span>─ □ ×</span></div>
-<div class="terminal">
-<div class="hero">
-<div class="brand"><span class="cyan">██╗     ██╗</span>
-<span class="cyan">██║     ██║</span>
-<span class="cyan">██║     ██║</span>
-<span class="cyan">██║     ██║</span>
-<span class="cyan">███████╗██║</span>
-<span class="cyan">╚══════╝╚═╝</span></div>
-<div style="flex:1"><div><span class="cyan">LINUX</span><span class="bright"> / PORTABLE</span></div><div class="muted" id="subtitle">UN SOLO LUGAR PARA PREPARAR · CONFIGURAR · ACTUALIZAR</div><div class="violet" id="host-meta">WINDOWS · AMD64 · v0.1.0</div></div>
-<pre class="donut" aria-hidden="true">  .-""""-.
- /  .--.  \
-|  /    \  |
-| |      | |
-|  \    /  |
- \  '--'  /
-  '-.__.-'</pre>
-</div>
-<div class="rule">────────────────────────────────────────────────────────────────────────────────────────</div>
-<div class="section">  ¿QUÉ QUERÉS HACER?</div>
-<div class="menu" id="menu" role="listbox" aria-label="Menú de Linux Portable"></div>
-<div class="footer"><span id="keys">↑ ↓ MOVER　 ENTER ABRIR　 A ANIMACIÓN　 Q CERRAR</span><span class="brand-url">github.com/JuanManuelPM/Linux</span></div>
-</div>
-</div>
-</div>
-<div class="keyrow" aria-label="Controles de teclado">
-<button class="key" data-key="up">↑</button><button class="key" data-key="down">↓</button><button class="key wide" data-key="enter">ENTER</button><button class="key" data-key="a">A</button><button class="key" data-key="q">Q</button>
-</div>
-<p class="note" id="status" aria-live="polite">Simulación visual. Podés moverte con ↑/↓, J/K, Enter, A y Q, o tocar las opciones.</p>
-</section>
-<div class="info">
-<article><strong>01 / MISMO DISEÑO</strong><span>Colores, bordes, menú y jerarquía basados en Bubble Tea + Lip Gloss del proyecto.</span></article>
-<article><strong>02 / TAMAÑO REALISTA</strong><span>La vista cambia densidad y disposición según el ancho disponible, no solo hace zoom.</span></article>
-<article><strong>03 / SIN COMANDOS</strong><span>Los botones solo simulan navegación. No ejecutan scripts ni acceden a discos.</span></article>
-</div>
+<main id="app" aria-label="Linux Portable">
+ <div class="top"><span class="brand">LP <span style="color:var(--muted)">/</span> SYSTEM</span><span class="version">TEMPORARY SESSION · v0.1</span></div>
+ <header class="header">
+  <div class="eyebrow"><span class="pulse"></span>Control center</div>
+  <h1>¿Qué hacemos<br>hoy?</h1>
+  <div class="lede">Herramientas del sistema, sin instalaciones permanentes ni vueltas innecesarias.</div>
+ </header>
+ <section class="workspace">
+  <nav aria-label="Acciones">
+   <div class="nav-label">Workspace <span style="color:#596456">/ 01—05</span></div>
+   <div class="menu" id="menu">
+    <button class="item" data-index="0" aria-selected="true"><span class="number">01</span><span class="item-title">Preparar USB</span></button>
+    <button class="item" data-index="1" aria-selected="false"><span class="number">02</span><span class="item-title">Instalar Debian</span></button>
+    <button class="item" data-index="2" aria-selected="false"><span class="number">03</span><span class="item-title">Configurar sistema</span></button>
+    <button class="item" data-index="3" aria-selected="false"><span class="number">04</span><span class="item-title">Actualizar app</span></button>
+    <button class="item" data-index="4" aria-selected="false"><span class="number">05</span><span class="item-title">Notas & proyectos</span></button>
+   </div>
+  </nav>
+  <article class="detail" aria-live="polite">
+   <div class="detail-label">Selected action <span style="color:#596456">/</span> <span id="selected-number">01</span></div>
+   <div class="index" id="detail-index">01 — DEVICE PREPARATION</div>
+   <h2 id="detail-title">Preparar un pendrive</h2>
+   <p class="description" id="detail-description">Detectar unidades extraíbles, revisar su capacidad y preparar un instalador Debian verificado. No se escribe nada hasta que confirmes el dispositivo.</p>
+   <div class="launch"><span>ENTER</span><span class="arrow">↗</span><span>CONTINUAR</span></div>
+   <div class="tip">Usá ↑ ↓ para navegar. Enter para abrir. Q para salir.</div>
+  </article>
+ </section>
+ <footer class="footer"><span> <span class="pulse"></span>Ready · <span id="host">Interactive preview</span></span><span class="keys">↑ ↓ Navigate&nbsp;&nbsp; ↵ Select&nbsp;&nbsp; Q Quit</span></footer>
 </main>
 <script>
-const hostData={
- windows:{label:"WINDOWS",title:"POWERSHELL · LINUX PORTABLE",meta:"WINDOWS 11 · AMD64 · v0.1.0",subtitle:"UN SOLO LUGAR PARA PREPARAR · CONFIGURAR · ACTUALIZAR",items:[["Preparar un pendrive","Ventoy + Debian verificada"],["Guía de instalación","Arrancar desde USB e instalar Debian"],["Buscar actualizaciones","Comprobar y abrir la última versión"],["Notas y proyectos","Abrir documentación y Extras"],["Cerrar","Salir y borrar los archivos temporales"]]},
- linux:{label:"LINUX",title:"GNOME TERMINAL · LINUX PORTABLE",meta:"DEBIAN 13 · AMD64 · v0.1.0",subtitle:"UN SOLO LUGAR PARA PREPARAR · CONFIGURAR · ACTUALIZAR",items:[["Preparar un pendrive","Ventoy + Debian verificada"],["Guía de instalación","Arrancar desde USB e instalar Debian"],["Configurar este Debian","Instalar el perfil i3 en Debian 13"],["Buscar actualizaciones","Comprobar y abrir la última versión"],["Notas y proyectos","Abrir documentación y Extras"],["Cerrar","Salir y borrar los archivos temporales"]]},
- macos:{label:"MACOS",title:"TERMINAL · LINUX PORTABLE",meta:"MACOS · ARM64 · v0.1.0",subtitle:"UN SOLO LUGAR PARA PREPARAR · CONFIGURAR · ACTUALIZAR",items:[["Guía de instalación","Arrancar desde USB e instalar Debian"],["Buscar actualizaciones","Comprobar y abrir la última versión"],["Notas y proyectos","Abrir documentación y Extras"],["Cerrar","Salir y borrar los archivos temporales"]]},
- android:{label:"ANDROID / TERMUX",title:"TERMUX · DISEÑO EN EXPLORACIÓN",meta:"ANDROID 13 · ARM64 · SOLO PREVIEW",subtitle:"VISTA DE DISEÑO · NO ES UN BUILD ANDROID",items:[["Explorar interfaz","Probar navegación y densidad de pantalla"],["Notas y proyectos","Abrir documentación y Extras"],["Buscar actualizaciones","Función de diseño, no conectada"],["Cerrar","Salir de la simulación"]]}
-};
-let os="windows",size="desktop",cursor=0;
+const entries=[
+ {code:"01 — DEVICE PREPARATION",title:"Preparar un pendrive",description:"Detectar unidades extraíbles, revisar su capacidad y preparar un instalador Debian verificado. No se escribe nada hasta que confirmes el dispositivo."},
+ {code:"02 — INSTALLATION GUIDE",title:"Instalar Debian",description:"Consultar la guía de instalación, preparar el arranque desde USB y revisar las decisiones importantes antes de tocar los discos internos."},
+ {code:"03 — DESKTOP SETUP",title:"Configurar sistema",description:"Instalar el perfil inicial de Debian 13 e i3. Los cambios de escritorio se aplican por separado y deben poder revertirse."},
+ {code:"04 — SELF UPDATE",title:"Actualizar aplicación",description:"Consultar la versión publicada, verificar el artefacto y reemplazar la sesión temporal sin dejar archivos residentes."},
+ {code:"05 — PROJECT NOTES",title:"Notas & proyectos",description:"Abrir el contexto canónico, las reglas de diseño y los proyectos en desarrollo. Nada se pierde entre conversaciones."}
+];
+let selected=0;
 const $=id=>document.getElementById(id);
 function render(){
- const host=hostData[os],screen=$("screen"),compact=size!=="desktop";
- $("device-label").textContent=host.label+" · "+(size==="desktop"?"DESKTOP":size==="landscape"?"LANDSCAPE":"PORTRAIT");
- $("window-title").textContent=host.title;$("host-meta").textContent=host.meta;$("subtitle").textContent=compact?"MENÚ TEMPORAL · MULTIPLATAFORMA":host.subtitle;
- $("dimensions").textContent=size==="desktop"?"88 COL × 26 ROW":size==="landscape"?"52 COL × 20 ROW":"38 COL × 34 ROW";
- $("hint").textContent=(os==="android"?"Android 13 · Termux · preview de diseño":host.meta.replace(" · v0.1.0",""))+" · "+(size==="desktop"?"vista amplia":size==="landscape"?"738 × 332 · celular horizontal":"332 × 738 · celular vertical");
- screen.className="screen"+(size==="landscape"?" phone-landscape compact":size==="portrait"?" phone-portrait compact":"");
- $("menu").innerHTML="";
- host.items.forEach((item,i)=>{
-  const row=document.createElement("button");row.type="button";row.className="item"+(i===cursor?" selected":"");row.setAttribute("role","option");row.setAttribute("aria-selected",i===cursor);
-  row.innerHTML='<span class="pointer">'+(i===cursor?"›":" ")+'</span><span class="name"></span><span class="desc"></span>';
-  row.querySelector(".name").textContent=item[0];row.querySelector(".desc").textContent=" · "+item[1];
-  row.addEventListener("click",()=>{cursor=i;render();activate()});$("menu").appendChild(row);
- });
- $("status").textContent=os==="android"?"Android es una vista de diseño. Todavía no existe un binario Android/Termux publicado.":"Navegación simulada. No ejecuta ninguna acción real ni toca tu equipo.";
+ document.querySelectorAll(".item").forEach((el,i)=>el.setAttribute("aria-selected",String(i===selected)));
+ const e=entries[selected];$("selected-number").textContent=String(selected+1).padStart(2,"0");
+ $("detail-index").textContent=e.code;$("detail-title").textContent=e.title;$("detail-description").textContent=e.description;
 }
-function move(n){const len=hostData[os].items.length;cursor=(cursor+n+len)%len;render()}
-function activate(){const item=hostData[os].items[cursor];$("status").textContent="Vista previa: "+item[0]+". En la aplicación real esta acción se delega al módulo correspondiente."}
-function key(k){if(k==="up"||k==="k")move(-1);else if(k==="down"||k==="j")move(1);else if(k==="enter")activate();else if(k==="a"){$("status").textContent="Animación ASCII: en la app real se activa/desactiva con A."}else if(k==="q"){$("status").textContent="En la aplicación real, Q cierra la TUI y limpia su carpeta temporal. La preview sigue abierta."}}
-document.querySelectorAll("[data-os]").forEach(b=>b.addEventListener("click",()=>{os=b.dataset.os;cursor=0;document.querySelectorAll("[data-os]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));render()}));
-document.querySelectorAll("[data-size]").forEach(b=>b.addEventListener("click",()=>{size=b.dataset.size;cursor=0;document.querySelectorAll("[data-size]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));render()}));
-document.querySelectorAll("[data-key]").forEach(b=>b.addEventListener("click",()=>key(b.dataset.key)));
-window.addEventListener("keydown",e=>{if(["ArrowUp","ArrowDown","Enter"].includes(e.key)){e.preventDefault();key(e.key==="ArrowUp"?"up":e.key==="ArrowDown"?"down":"enter")}else if(e.key.length===1)key(e.key.toLowerCase())});
+function move(n){selected=(selected+n+entries.length)%entries.length;render()}
+function activate(){const e=entries[selected];$("detail-description").textContent=e.description+" Esta es una preview visual: no ejecuta operaciones ni accede a tus unidades."}
+document.querySelectorAll(".item").forEach(el=>el.addEventListener("click",()=>{selected=Number(el.dataset.index);render();activate()}));
+window.addEventListener("keydown",e=>{if(e.key==="ArrowDown"||e.key.toLowerCase()==="j"){e.preventDefault();move(1)}else if(e.key==="ArrowUp"||e.key.toLowerCase()==="k"){e.preventDefault();move(-1)}else if(e.key==="Enter"){e.preventDefault();activate()}else if(e.key.toLowerCase()==="q"){$("detail-description").textContent="La sesión real se cierra con Q. Esta preview permanece abierta."}});
+$("host").textContent=/Android|iPhone|iPad/i.test(navigator.userAgent)?"Mobile preview":"Browser preview";
 render();
 </script>
-</body></html>
+</body>
+</html>
