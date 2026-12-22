@@ -19,3 +19,9 @@ jobs:
           test -s README.md
           test -s config/i3/config
           test -s docs/INSTALL.md
+
+      - name: PowerShell syntax
+        shell: pwsh
+        run: |
+          $script = Get-Content usb-preparer/windows/prepare.ps1 -Raw
+          [scriptblock]::Create($script) | Out-Null
