@@ -130,6 +130,35 @@ require("$RepoRaw" in win_usb_prepare and "$WorkRoot" in win_usb_prepare and "LI
 require("mktemp -d" in linux_usb and "LINUX_PORTABLE_TEMP_ROOT" in linux_usb and "trap cleanup EXIT" in linux_usb, "Linux USB work files must be temporary and inside the app temp root")
 require("LINUX_PORTABLE_SOURCE_REF" in install and "REPO_RAW=" in install, "Linux Setup must fetch config from the release-pinned commit")
 
+preview_file = ROOT / "preview/index.html"
+preview_parser = Links(preview_file)
+preview_parser.feed(preview_file.read_text(encoding="utf-8"))
+preview_html = preview_file.read_text(encoding="utf-8")
+preview_scripts = re.findall(r"<script[^>]*>(.*?)</script>", preview_html, flags=re.S | re.I)
+if preview_scripts:
+    with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8", delete=False) as tmp:
+        tmp.write("\\n".join(preview_scripts))
+        preview_js_path = tmp.name
+    try:
+        result = subprocess.run(["node", "--check", preview_js_path], capture_output=True, text=True)
+        if result.returncode:
+            errors.append("preview/index.html JavaScript syntax: " + result.stderr.strip())
+    finally:
+        Path(preview_js_path).unlink(missing_ok=True)
+else:
+    errors.append("preview/index.html has no inline script to validate")
+
+for required in (
+    'data-os="windows"',
+    'data-os="linux"',
+    'data-os="macos"',
+    'data-os="android"',
+    'data-size="desktop"',
+    'data-size="landscape"',
+    'data-size="portrait"',
+):
+    require(required in preview_html, f"Terminal preview is missing {required}")
+
 if (ROOT / "usb-builder").exists():
     errors.append("obsolete duplicate usb-builder directory still exists")
 
