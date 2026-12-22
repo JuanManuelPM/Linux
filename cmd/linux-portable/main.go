@@ -75,6 +75,7 @@ func run() int {
 				continue
 			}
 			if updated {
+				fmt.Println("\n" + message)
 				return 0
 			}
 			runAndReturn("ACTUALIZACIONES", commandMessage(message))
