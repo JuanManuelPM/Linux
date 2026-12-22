@@ -78,3 +78,5 @@ No mostrar estas funciones como disponibles en el menú hasta que exista impleme
 - No mostrar porcentaje inventado si el servidor no informa tamaño; en ese caso animar el cursor sin porcentaje.
 - El donut del encabezado es una animación ASCII 3D propia, de baja frecuencia, desactivable con A y oculta en terminales angostas.
 - Fastfetch queda como referencia opcional para una futura pantalla de diagnóstico; no es dependencia de la app.
+
+- Descarga de ISO: Windows muestra el progreso nativo de PowerShell durante el archivo grande; Linux conserva la barra de curl. El Pac-Man se usa en el actualizador de la propia app, donde se controlan bytes y checksum.
