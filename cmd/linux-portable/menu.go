@@ -1,6 +1,10 @@
 package main
 
 import (
+	"time"
+
+	"os"
+
 	tea "charm.land/bubbletea/v2"
 
 	"github.com/JuanManuelPM/Linux/internal/platform"
@@ -26,7 +30,7 @@ func newModel(host hostInfo, appVersion string) model {
 		host: host,
 		items: items,
 		version: appVersion,
-		animate: true,
+		animate: os.Getenv("NO_COLOR") == "" && os.Getenv("TERM") != "dumb",
 		width: 88,
 		height: 26,
 	}
@@ -89,5 +93,5 @@ func (m model) selectedAction() platform.Action {
 }
 
 func nextFrame() tea.Cmd {
-	return tea.Tick(120000000, func(_ time.Time) tea.Msg { return tickMsg{} })
+	return tea.Tick(120*time.Millisecond, func(_ time.Time) tea.Msg { return tickMsg{} })
 }
