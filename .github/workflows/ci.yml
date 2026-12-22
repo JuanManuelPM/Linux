@@ -25,9 +25,12 @@ jobs:
           test -s docs/INSTALL.md
           test -s usb-preparer/README.md
           test -s usb-preparer/windows/prepare.ps1
+          test -s usb-preparer/windows/start.ps1
           test -s usb-preparer/linux/prepare.sh
       - name: PowerShell syntax
         shell: pwsh
         run: |
           $script = Get-Content usb-preparer/windows/prepare.ps1 -Raw
           [scriptblock]::Create($script) | Out-Null
+          $launcher = Get-Content usb-preparer/windows/start.ps1 -Raw
+          [scriptblock]::Create($launcher) | Out-Null
