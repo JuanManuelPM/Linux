@@ -10,7 +10,7 @@ import (
 func TestParseChecksumForAsset(t *testing.T) {
 	sum := sha256.Sum256([]byte("binary"))
 	want := hex.EncodeToString(sum[:])
-	got, err := parseChecksum([]byte(want + "  linux-portable-linux-amd64\n"), "linux-portable-linux-amd64")
+	got, err := parseChecksum([]byte(want+"  linux-portable-linux-amd64\n"), "linux-portable-linux-amd64")
 	if err != nil {
 		t.Fatal(err)
 	}
