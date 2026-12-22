@@ -50,11 +50,15 @@ fi
 mkdir -p "$CONFIG_DIR"
 
 TMP_CONFIG="$(mktemp)"
-trap 'rm -f "$TMP_CONFIG"; status=$?; if [[ $status -ne 0 ]]; then printf "[ERROR] Instalación interrumpida (código %s).\n" "$status" >&2; fi; exit "$status"' EXIT
-curl -fsSL "$REPO_RAW/config/i3/config" -o "$TMP_CONFIG"
-install -m 0644 "$TMP_CONFIG" "$CONFIG_DIR/config"
+if ! curl -fsSL "$REPO_RAW/config/i3/config" -o "$TMP_CONFIG"; then
+  rm -f "$TMP_CONFIG"
+  fail "No pude descargar la configuración de i3. No se reemplazó tu configuración."
+fi
+if ! install -m 0644 "$TMP_CONFIG" "$CONFIG_DIR/config"; then
+  rm -f "$TMP_CONFIG"
+  fail "No pude instalar la configuración de i3."
+fi
 rm -f "$TMP_CONFIG"
-trap - ERR EXIT
 
 log "Instalación terminada."
 printf '\nCerrá la sesión y elegí i3 en el selector de escritorio.\n'
