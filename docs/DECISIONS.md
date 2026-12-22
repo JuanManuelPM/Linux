@@ -52,3 +52,9 @@ Los binarios multiplataforma se publican mediante tags v*. Los lanzadores y el a
 
 ## D-017 · Menú honesto y acotado
 Solo aparecen acciones compatibles: USB Windows/Linux, guía Debian, Linux Setup solo Debian 13, actualización, notas y cerrar. Dual boot, borrado de discos, instalador automático, USB macOS, explorador detallado, perfiles y Local AI no se muestran como disponibles hasta implementar y probarlos.
+
+## D-018 · Los scripts delegados quedan fijados al commit del release
+Cada binario contiene sourceRef=GITHUB_SHA. Los scripts auxiliares se descargan de ese SHA, no de main, para evitar que una app antigua ejecute scripts nuevos incompatibles. Ejecución desde un archivo temporal junto al binario y limpieza al terminar.
+
+## D-019 · Process substitution conserva el TTY
+El comando Linux/macOS público es bash <(curl -fsSL URL), no curl | bash. El segundo deja stdin del proceso hijo conectado al pipe de descarga y rompe los menús interactivos. Los scripts delegados se descargan a un archivo temporal y se ejecutan con stdin de terminal heredado.
