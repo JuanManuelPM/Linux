@@ -3,7 +3,8 @@ set -Eeuo pipefail
 ROOT="${XDG_CACHE_HOME:-$HOME/.cache}/linux-portable/usb"
 CACHE="$ROOT/iso"
 mkdir -p "$CACHE"
-WORK="$(mktemp -d "${TMPDIR:-/tmp}/linux-portable-usb.XXXXXX")"
+WORK_BASE="${LINUX_PORTABLE_TEMP_ROOT:-${TMPDIR:-/tmp}}"
+WORK="$(mktemp -d "$WORK_BASE/linux-portable-usb.XXXXXX")"
 cleanup() { rm -rf -- "$WORK"; }
 trap cleanup EXIT INT TERM
 log(){ printf '\n[USB Preparer] %s\n' "$*"; }
