@@ -34,20 +34,20 @@
   </g>
   <line x1="56" y1="204" x2="944" y2="204" stroke="#2b3b4c"/>
   <text x="66" y="238" fill="#8794a5" font-family="JetBrains Mono,Consolas,monospace" font-size="12" font-weight="700" letter-spacing="1.5">¿QUÉ QUERÉS HACER?</text>
-  <rect x="56" y="258" width="610" height="58" rx="8" fill="#172432" stroke="#31516a"/>
-  <text x="76" y="283" fill="#b9a4f4" font-family="JetBrains Mono,Consolas,monospace" font-size="18">›</text>
-  <text x="106" y="282" fill="#75d7e8" font-family="JetBrains Mono,Consolas,monospace" font-size="16" font-weight="700">Preparar un pendrive</text>
-  <text x="106" y="302" fill="#d7e0ea" font-family="JetBrains Mono,Consolas,monospace" font-size="11">Ventoy + Debian verificada</text>
-  <text x="88" y="351" fill="#e7edf5" font-family="JetBrains Mono,Consolas,monospace" font-size="15">Instalar Debian</text>
-  <text x="106" y="370" fill="#8794a5" font-family="JetBrains Mono,Consolas,monospace" font-size="11">Guía para arrancar desde el USB</text>
-  <text x="88" y="414" fill="#e7edf5" font-family="JetBrains Mono,Consolas,monospace" font-size="15">Configurar este Debian</text>
-  <text x="106" y="433" fill="#8794a5" font-family="JetBrains Mono,Consolas,monospace" font-size="11">Instalar el perfil i3 en Debian 13</text>
+  <rect x="56" y="258" width="610" height="34" rx="8" fill="#172432" stroke="#31516a"/>
+  <text x="76" y="280" fill="#b9a4f4" font-family="JetBrains Mono,Consolas,monospace" font-size="18">›</text>
+  <text x="106" y="280" fill="#75d7e8" font-family="JetBrains Mono,Consolas,monospace" font-size="15" font-weight="700">Preparar un pendrive</text>
+  <text x="88" y="322" fill="#e7edf5" font-family="JetBrains Mono,Consolas,monospace" font-size="15">Guía de instalación</text>
+  <text x="88" y="354" fill="#e7edf5" font-family="JetBrains Mono,Consolas,monospace" font-size="15">Configurar este Debian</text>
+  <text x="88" y="386" fill="#e7edf5" font-family="JetBrains Mono,Consolas,monospace" font-size="15">Buscar actualizaciones</text>
+  <text x="88" y="418" fill="#e7edf5" font-family="JetBrains Mono,Consolas,monospace" font-size="15">Notas y proyectos</text>
+  <text x="88" y="450" fill="#8794a5" font-family="JetBrains Mono,Consolas,monospace" font-size="15">Cerrar</text>
   <text x="700" y="285" fill="#9ad9b0" font-family="JetBrains Mono,Consolas,monospace" font-size="12">ACTUALIZACIONES</text>
-  <text x="700" y="310" fill="#8794a5" font-family="JetBrains Mono,Consolas,monospace" font-size="11">Verifica una versión</text>
-  <text x="700" y="328" fill="#8794a5" font-family="JetBrains Mono,Consolas,monospace" font-size="11">nueva desde GitHub.</text>
-  <text x="700" y="374" fill="#9ad9b0" font-family="JetBrains Mono,Consolas,monospace" font-size="12">SIN INSTALACIÓN</text>
-  <text x="700" y="399" fill="#8794a5" font-family="JetBrains Mono,Consolas,monospace" font-size="11">Se ejecuta desde una</text>
-  <text x="700" y="417" fill="#8794a5" font-family="JetBrains Mono,Consolas,monospace" font-size="11">carpeta temporal.</text>
+  <text x="700" y="310" fill="#8794a5" font-family="JetBrains Mono,Consolas,monospace" font-size="11">Comprobar versión</text>
+  <text x="700" y="328" fill="#8794a5" font-family="JetBrains Mono,Consolas,monospace" font-size="11">y abrir la más reciente.</text>
+  <text x="700" y="374" fill="#9ad9b0" font-family="JetBrains Mono,Consolas,monospace" font-size="12">DESCARGA</text>
+  <text x="700" y="398" fill="#75d7e8" font-family="JetBrains Mono,Consolas,monospace" font-size="15">C.......................</text>
+  <text x="700" y="432" fill="#8794a5" font-family="JetBrains Mono,Consolas,monospace" font-size="11">Temporales auto-limpiables</text>
   <line x1="56" y1="462" x2="944" y2="462" stroke="#2b3b4c"/>
   <text x="64" y="489" fill="#8794a5" font-family="JetBrains Mono,Consolas,monospace" font-size="11">↑ ↓ MOVER     ENTER ABRIR     A ANIMACIÓN     Q CERRAR</text>
   <text x="936" y="489" text-anchor="end" fill="#9ad9b0" font-family="JetBrains Mono,Consolas,monospace" font-size="11">GITHUB.COM/JUANMANUELPM/LINUX</text>
