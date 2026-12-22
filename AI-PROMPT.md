@@ -19,7 +19,7 @@ Inspeccioná el código real y el historial reciente. Revalidá la rama y el com
 MEMORIA EN DOS CAPAS
 
 A. HISTORIAL DE SESIONES
-- Al terminar cada sesión significativa, creá un archivo nuevo en docs/sessions/.
+- Al terminar cada chat de trabajo sobre este repositorio, creá un archivo nuevo en docs/sessions/, incluso si no hubo cambios de código. Los chats casuales que no trabajen sobre el repositorio no necesitan registro.
 - Nombre: YYYY-MM-DD-HHMM-area.md usando hora local America/Argentina/Buenos_Aires.
 - Registrá inicio/cierre si se conocen; si no, no inventes el dato.
 - Incluí objetivo, resumen, estado, archivos, decisiones, evidencia exacta, pruebas no ejecutadas, pendientes, riesgos y SHA del commit.
