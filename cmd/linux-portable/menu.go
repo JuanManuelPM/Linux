@@ -1,9 +1,8 @@
 package main
 
 import (
-	"time"
-
 	"os"
+	"time"
 
 	tea "charm.land/bubbletea/v2"
 
