@@ -57,7 +57,7 @@ Solo aparecen acciones compatibles: USB Windows/Linux, guía Debian, Linux Setup
 Cada binario contiene sourceRef=GITHUB_SHA. Los scripts auxiliares se descargan de ese SHA, no de main, para evitar que una app antigua ejecute scripts nuevos incompatibles. Ejecución desde un archivo temporal junto al binario y limpieza al terminar.
 
 ## D-019 · Process substitution conserva el TTY
-El comando Linux/macOS público es bash <(curl -fsSL URL), no curl | bash. El segundo deja stdin del proceso hijo conectado al pipe de descarga y rompe los menús interactivos. Los scripts delegados se descargan a un archivo temporal y se ejecutan con stdin de terminal heredado.
+El comando Linux/macOS público usa bash -c con command substitution y exec bash -c. Así el script se pasa como argumento y stdin sigue conectado a la terminal. No usar curl | bash porque el pipe de descarga rompe los menús interactivos.
 
 ## D-020 · Progreso visual solo con bytes reales
 La actualización de la app usa una barra Pac-Man basada en bytes leídos y Content-Length. Si el servidor no informa tamaño, no inventar porcentaje. La animación del donut es decorativa y puede desactivarse.
