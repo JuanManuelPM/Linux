@@ -16,21 +16,24 @@ type MenuItem struct {
 	Title       string
 	Description string
 	Enabled     bool
-	Reason      string
 }
 
-// MenuItems exposes only operations implemented for the detected host.
+// MenuItems lists only operations implemented for the detected host.
 func MenuItems(goos, distroID, versionID string) []MenuItem {
-	usbSupported := goos == "windows" || goos == "linux"
-	debian13 := goos == "linux" && distroID == "debian" && versionID == "13"
-	return []MenuItem{
-		{Action: ActionUSB, Title: "Preparar un pendrive", Description: "Ventoy + Debian verificada", Enabled: usbSupported, Reason: "Disponible desde Windows o Linux"},
-		{Action: ActionGuide, Title: "Instalar Debian", Description: "Guía para arrancar desde el USB", Enabled: true},
-		{Action: ActionSetup, Title: "Configurar este Debian", Description: "Instalar el perfil i3 en Debian 13", Enabled: debian13, Reason: "Requiere Debian 13"},
-		{Action: ActionUpdate, Title: "Buscar actualizaciones", Description: "Comprobar y abrir la última versión", Enabled: true},
-		{Action: ActionNotes, Title: "Notas y proyectos", Description: "Abrir documentación y Extras", Enabled: true},
-		{Action: ActionExit, Title: "Cerrar", Description: "Salir y borrar los archivos temporales", Enabled: true},
+	items := make([]MenuItem, 0, 6)
+	if goos == "windows" || goos == "linux" {
+		items = append(items, MenuItem{Action: ActionUSB, Title: "Preparar un pendrive", Description: "Ventoy + Debian verificada"})
 	}
+	items = append(items, MenuItem{Action: ActionGuide, Title: "Instalar Debian", Description: "Guía para arrancar desde el USB"})
+	if goos == "linux" && distroID == "debian" && versionID == "13" {
+		items = append(items, MenuItem{Action: ActionSetup, Title: "Configurar este Debian", Description: "Instalar el perfil i3 en Debian 13"})
+	}
+	items = append(items,
+		MenuItem{Action: ActionUpdate, Title: "Buscar actualizaciones", Description: "Comprobar y abrir la última versión"},
+		MenuItem{Action: ActionNotes, Title: "Notas y proyectos", Description: "Abrir documentación y Extras"},
+		MenuItem{Action: ActionExit, Title: "Cerrar", Description: "Salir y borrar los archivos temporales"},
+	)
+	return items
 }
 
 // AssetName maps a Go target to the exact GitHub Release asset name.
