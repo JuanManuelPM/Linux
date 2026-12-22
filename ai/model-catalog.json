@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "status": "planning",
+  "runtime": "llama.cpp",
+  "format": "GGUF",
+  "selection_inputs": ["ram_gb", "vram_gb", "cpu_arch", "gpu_backend", "free_disk_gb"],
+  "policy": {
+    "download_by_default": false,
+    "require_license_review": true,
+    "require_disk_space_check": true,
+    "require_checksum_verification": true
+  },
+  "models": []
+}
