@@ -49,3 +49,9 @@ Un checksum descargado junto al binario detecta corrupción accidental, pero si 
 
 ## L-016 · Código en rama no es aplicación publicada
 El launcher de main requiere que scripts estén mergeados y que exista un GitHub Release con todos los assets. No presentar comandos como operativos antes de verificar main + release + checksum + ejecución.
+
+## L-017 · No alimentar una TUI por stdin de un pipe
+Si se ejecuta curl URL | bash, Bash hereda el pipe como stdin y el binario hijo no ve una terminal interactiva. Usar bash <(curl ...) en el comando público. Para scripts internos, descargarlos a un archivo temporal y ejecutar bash archivo, heredando stdin/stdout/stderr.
+
+## L-018 · Fijar scripts al commit de la app
+Un binario release que descarga scripts desde main puede ejecutar código más nuevo que su propia versión. Inyectar sourceRef=GITHUB_SHA en el binario y descargar todos los scripts/configuración de ese commit. El fallback main solo aplica a ejecución manual.
