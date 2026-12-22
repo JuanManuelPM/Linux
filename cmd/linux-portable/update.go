@@ -27,8 +27,9 @@ type releaseAsset struct {
 	BrowserDownloadURL string `json:"browser_download_url"`
 }
 type githubRelease struct {
-	TagName string         `json:"tag_name"`
-	Assets  []releaseAsset `json:"assets"`
+	TagName    string         `json:"tag_name"`
+	PublishedAt string        `json:"published_at"`
+	Assets     []releaseAsset `json:"assets"`
 }
 
 func checkAndUpdate(host hostInfo) (bool, string, error) {
@@ -45,7 +46,7 @@ func checkAndUpdate(host hostInfo) (bool, string, error) {
 		return false, "", errors.New("GitHub devolvió un release sin versión")
 	}
 	if latestVersion == currentVersion {
-		return false, "Ya estás usando la versión más reciente: v" + latestVersion, nil
+		return false, "Ya estás en v" + latestVersion + " · última publicación: " + releaseDate(latest.PublishedAt), nil
 	}
 
 	asset, ok := platform.AssetName(host.OS, host.Arch)
@@ -75,7 +76,7 @@ func checkAndUpdate(host hostInfo) (bool, string, error) {
 		_ = os.RemoveAll(dir)
 		return false, "", fmt.Errorf("no se pudo abrir la versión nueva: %w", err)
 	}
-	return true, "Abriendo Linux Portable v" + latestVersion, nil
+	return true, "Abriendo Linux Portable v" + latestVersion + " · publicada " + releaseDate(latest.PublishedAt), nil
 }
 
 func fetchLatestRelease(ctx context.Context) (githubRelease, error) {
@@ -203,4 +204,12 @@ func verifyChecksum(data []byte, expected string) error {
 		return errors.New("el SHA-256 del binario no coincide; se canceló la actualización")
 	}
 	return nil
+}
+
+func releaseDate(value string) string {
+	published, err := time.Parse(time.RFC3339, value)
+	if err != nil {
+		return "fecha no disponible"
+	}
+	return published.Local().Format("02/01/2006 15:04")
 }
