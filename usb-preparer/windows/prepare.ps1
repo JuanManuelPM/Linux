@@ -1,18 +1,25 @@
 $principal = New-Object Security.Principal.WindowsPrincipal([Security.Principal.WindowsIdentity]::GetCurrent())
 if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
     $argsLine = '-NoProfile -ExecutionPolicy Bypass -File "' + $PSCommandPath + '"'
-    Start-Process -FilePath "powershell.exe" -Verb RunAs -ArgumentList $argsLine
-    exit
+    $elevated = Start-Process -FilePath "powershell.exe" -Verb RunAs -ArgumentList $argsLine -Wait -PassThru
+    exit $elevated.ExitCode
 }
 $ErrorActionPreference = "Stop"
 $ProgressPreference = "SilentlyContinue"
+$UiPath = Join-Path $env:TEMP "LinuxPortable-terminal.ps1"
+$UiUrl = "https://raw.githubusercontent.com/JuanManuelPM/Linux/main/ui/powershell/terminal.ps1"
+Invoke-WebRequest -UseBasicParsing -Uri $UiUrl -OutFile $UiPath -TimeoutSec 30
+if ((Get-Item -LiteralPath $UiPath).Length -lt 1000) { throw "El módulo visual descargado está incompleto." }
+. $UiPath
+Write-LPBanner
+Show-LPSystem
 $Cache = Join-Path $env:LOCALAPPDATA "LinuxPortable\ISO"
 $Work = Join-Path $env:TEMP "LinuxPortable-Ventoy"
 New-Item -ItemType Directory -Force -Path $Cache,$Work | Out-Null
 function Abort([string]$m) { throw $m }
 function Hash([string]$p,[string]$a) { (Get-FileHash -LiteralPath $p -Algorithm $a).Hash.ToLowerInvariant() }
 
-Write-Host "LINUX PORTABLE USB PREPARER" -ForegroundColor Cyan
+Write-LPSection 'PREPARACIÓN Y VERIFICACIÓN'
 
 # Bootstrap GnuPG automatically. Prefer WinGet; use the official Gpg4win installer
 # as a fallback. The official installer supports silent mode (/S).
@@ -86,18 +93,12 @@ if (-not $ventoyLine) { Abort "Ventoy no publicó checksum para el ZIP." }
 $ventoyHash = (($ventoyLine -split '\s+')[0]).ToLowerInvariant()
 if ((Hash $zip "SHA256") -ne $ventoyHash) { Abort "SHA-256 de Ventoy incorrecto." }
 
+Show-LPDisks
 $disks = @(Get-Disk | Where-Object { $_.BusType -eq "USB" -and -not $_.IsBoot -and -not $_.IsSystem })
 if (-not $disks) { Abort "No se detectaron pendrives USB elegibles." }
-Write-Host "`nPENDRIVES DETECTADOS" -ForegroundColor Cyan
+Write-LPSection 'SELECCIÓN DEL PENDRIVE'
 $disks | ForEach-Object {
-    Write-Host ("DISCO {0}: {1} | {2} GB | Serial: {3}" -f $_.Number,$_.FriendlyName,[math]::Round($_.Size/1GB,1),$_.SerialNumber)
-    Get-Partition -DiskNumber $_.Number -ErrorAction SilentlyContinue | ForEach-Object {
-        $v = $_ | Get-Volume -ErrorAction SilentlyContinue
-        if ($v) {
-            Write-Host ("  Volumen {0}: {1} ({2})" -f $v.DriveLetter,$v.FileSystemLabel,$v.FileSystem)
-            if ($v.DriveLetter) { Get-ChildItem "$($v.DriveLetter):\" -Force -ErrorAction SilentlyContinue | Select-Object -First 15 Name,Length | Format-Table -HideTableHeaders }
-        }
-    }
+    Write-Host ("  USB DISK {0}: {1} | {2} GB | SERIAL: {3}" -f $_.Number,$_.FriendlyName,[math]::Round($_.Size/1GB,1),$_.SerialNumber) -ForegroundColor White
 }
 $number = Read-Host "Número físico del pendrive"
 if ($number -notmatch '^\d+$') { Abort "Número inválido." }
