@@ -32,3 +32,17 @@ Antes de trabajar, leé: docs/AI-CONTEXT.md, docs/DECISIONS.md, docs/LEARNINGS.m
 7. Informá qué cambió, qué se probó y qué no.
 
 La memoria del proyecto vive en GitHub. Si encontrás contradicciones, registralas, resolvelas con evidencia y actualizá todos los documentos afectados en el mismo cambio.
+
+## Contrato del Terminal Launcher
+
+- La interfaz es una aplicación Go compartida (Bubble Tea v2 + Lip Gloss v2); no crear otra UI paralela en PowerShell/Bash.
+- El único comando público por anfitrión descarga launcher/windows.ps1 o launcher/unix.sh desde main.
+- Los lanzadores descargan un binario de GitHub Releases, verifican checksums.txt y lo ejecutan desde una carpeta temporal única.
+- Al cerrar se limpia solo esa carpeta temporal. No instalar la app, crear servicios, accesos directos ni archivos persistentes.
+- La caché ISO Debian es persistente por diseño. También pueden persistir dependencias externas que USB Preparer instale (por ejemplo Gpg4win) y paquetes instalados por Linux Setup. Documentar efectos.
+- Los nombres de assets de release deben coincidir exactamente con internal/platform.AssetName y release.yml.
+- El botón Update verifica SHA-256 y abre un nuevo proceso temporal. No reemplazar un ejecutable en uso.
+- El menú solo muestra acciones realmente disponibles en el host. No exponer dual boot, borrado de disco, instalador automático, explorador de archivos, perfiles o IA hasta que existan implementación y pruebas.
+- USB Preparer sigue siendo la única implementación USB; no copiar su lógica dentro del TUI.
+- No borrar ni cambiar la caché ISO al cerrar la app.
+- No publicar un release ni hacer merge a main sin autorización explícita.
