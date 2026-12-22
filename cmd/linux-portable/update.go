@@ -13,6 +13,7 @@ import (
 	"net/url"
 	"os"
 	"os/exec"
+	"strconv"
 	"path/filepath"
 	"strings"
 	"time"
@@ -71,13 +72,23 @@ func checkAndUpdate(host hostInfo) (bool, string, error) {
 	}
 
 	cmd := exec.Command(binaryPath)
-	cmd.Env = append(os.Environ(), cleanupEnv+"="+dir)
+	cmd.Env = envWith(cleanupEnv, dir)
 	cmd.Stdin, cmd.Stdout, cmd.Stderr = os.Stdin, os.Stdout, os.Stderr
+	ownerPath := filepath.Join(dir, ".owner.pid")
+	if err := os.WriteFile(ownerPath, []byte(strconv.Itoa(os.Getpid())), 0600); err != nil {
+		_ = os.RemoveAll(dir)
+		return false, "", fmt.Errorf("no se pudo registrar el directorio temporal: %w", err)
+	}
 	if err := cmd.Start(); err != nil {
 		_ = os.RemoveAll(dir)
 		return false, "", fmt.Errorf("no se pudo abrir la versión nueva: %w", err)
 	}
-	return true, "Abriendo Linux Portable v" + latestVersion + " · publicada " + releaseDate(latest.PublishedAt), nil
+	_ = os.WriteFile(ownerPath, []byte(strconv.Itoa(cmd.Process.Pid)), 0600)
+	if err := cmd.Wait(); err != nil {
+		_ = os.RemoveAll(dir)
+		return false, "", fmt.Errorf("la versión nueva terminó con un error: %w", err)
+	}
+	return true, "Actualización completada: v" + latestVersion + " · publicada " + releaseDate(latest.PublishedAt), nil
 }
 
 func fetchLatestRelease(ctx context.Context) (githubRelease, error) {
