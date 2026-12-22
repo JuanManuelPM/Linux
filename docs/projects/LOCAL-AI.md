@@ -15,7 +15,27 @@ IA opcional que funcione offline, use recursos locales, organice conocimiento, r
 7. Memoria local editable/exportable.
 8. Modo offline/online explícito.
 
-## Flujo de referencia\n\nEl diagrama describe el objetivo, no una implementación existente:\n\n```mermaid\nflowchart TD\n    A[Solicitud del usuario] --> B[Router determinista]\n    B --> C[Modelo local seleccionado]\n    C --> D[Plan o llamada a herramienta propuesta]\n    D --> E{Policy gate}\n    E -->|Permitido| F[Executor aislado]\n    E -->|Sensible| G[Aprobación humana]\n    G -->|Aprobado| F\n    G -->|Rechazado| H[Cancelar acción]\n    F --> I[Registro auditable]\n    H --> I\n    C <--> J[RAG local / fuentes]\n    I --> K[Respuesta y citas]\n```\n\n## Seguridad
+## Flujo de referencia
+
+El diagrama describe el objetivo, no una implementación existente:
+
+```mermaid
+flowchart TD
+    A[Solicitud del usuario] --> B[Router determinista]
+    B --> C[Modelo local seleccionado]
+    C --> D[Plan o llamada a herramienta propuesta]
+    D --> E{Policy gate}
+    E -->|Permitido| F[Executor aislado]
+    E -->|Sensible| G[Aprobación humana]
+    G -->|Aprobado| F
+    G -->|Rechazado| H[Cancelar acción]
+    F --> I[Registro auditable]
+    H --> I
+    C <--> J[RAG local / fuentes]
+    I --> K[Respuesta y citas]
+```
+
+## Seguridad
 - No ejecutar salida del modelo directamente en shell.
 - Separar planner, policy gate y executor.
 - Herramientas allowlist con argumentos tipados.
