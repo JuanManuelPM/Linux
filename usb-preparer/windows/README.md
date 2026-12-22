@@ -7,7 +7,7 @@ Requisitos: Windows 10/11, PowerShell como Administrador y Gpg4win (GnuPG).
 3. Ejecutalo desde esa misma ventana:
 
 ```powershell
-irm https://raw.githubusercontent.com/JuanManuelPM/Linux/main/usb-preparer/windows/prepare.ps1 -OutFile prepare.ps1
+Invoke-WebRequest -Uri https://raw.githubusercontent.com/JuanManuelPM/Linux/main/usb-preparer/windows/prepare.ps1 -OutFile prepare.ps1
 notepad .\prepare.ps1
 .\prepare.ps1
 ```
