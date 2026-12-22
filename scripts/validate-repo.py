@@ -106,6 +106,7 @@ for note in project_notes:
     relative = note.relative_to(ROOT).as_posix()
     require(relative in context, f"Project note is not indexed in AI-CONTEXT.md: {relative}")
     require(relative in readme, f"Project note is not linked from the README Extras: {relative}")
+    require(relative in html, f"Project note is not linked from the interactive Extras: {relative}")
 
 require("sourceRef = \"main\"" in main_go and "LINUX_PORTABLE_SOURCE_REF" in main_go, "TUI must pin and pass its source commit")
 require("raw.githubusercontent.com" in main_go and "CreateTemp(filepath.Dir(executable)" in main_go, "Delegated scripts must run from the app temp directory")
