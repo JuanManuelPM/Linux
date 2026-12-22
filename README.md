@@ -19,9 +19,21 @@ La imagen predeterminada es **Debian Stable DVD-1**, no netinst, porque el objet
 - Descarga Ventoy desde el release oficial y comprueba el SHA-256 publicado.
 - Guarda el ISO verificado en el USB y en una caché local.
 - La primera instalación de Ventoy borra el pendrive. Las actualizaciones de Ventoy conservan los archivos de la partición principal.
-- Scripts publicados: Windows PowerShell y Linux Bash. macOS todavía no tiene flasheo automatizado.
+- Scripts publicados: Windows PowerShell y Linux Bash. macOS queda explícitamente fuera de soporte por ahora; no se improvisa un flasheo distinto.
 
-Comandos, requisitos y advertencias: [USB Preparer](usb-preparer/README.md).
+**Windows:** abrí PowerShell y pegá una sola línea:
+
+```powershell
+$p="$env:TEMP\LinuxPortable-USB.ps1"; Invoke-WebRequest -UseBasicParsing -Uri https://raw.githubusercontent.com/JuanManuelPM/Linux/main/usb-preparer/windows/prepare.ps1 -OutFile $p; powershell.exe -NoProfile -ExecutionPolicy Bypass -File $p
+```
+
+No requiere instalar Gpg4win manualmente: el script lo instala si falta. **Linux:**
+
+```bash
+bash <(curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/usb-preparer/linux/prepare.sh)
+```
+
+Comandos, compatibilidad y advertencias: [USB Preparer](usb-preparer/README.md).
 
 ## 2. Linux Setup: después de instalar Debian
 
