@@ -82,7 +82,7 @@ func renderMain(m model) string {
 		leftWidth := min(38, width/3)
 		rightWidth := width-leftWidth-5
 		nav = lipgloss.NewStyle().Width(leftWidth).Render(nav)
-		detail = lipgloss.NewStyle().Width(rightWidth).PaddingLeft(3).BorderLeft(true).BorderForeground(colorLine).Render(detail)
+		detail = lipgloss.NewStyle().Width(rightWidth).PaddingLeft(3).Render("│  " + strings.ReplaceAll(detail, "\n", "\n│  "))
 		main := lipgloss.JoinHorizontal(lipgloss.Top, nav, detail)
 		content = lipgloss.JoinVertical(lipgloss.Left,
 			header,
