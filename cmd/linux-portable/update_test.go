@@ -91,3 +91,19 @@ func TestPacmanBarKeepsWidthAndMovesAcrossPellets(t *testing.T) {
 		t.Fatalf("bar should clamp at the final cell: %q", got)
 	}
 }
+
+func TestEnvWithReplacesInheritedSourceRef(t *testing.T) {
+	env := envWith("LINUX_PORTABLE_SOURCE_REF", "0123456789012345678901234567890123456789")
+	count := 0
+	for _, entry := range env {
+		if strings.HasPrefix(entry, "LINUX_PORTABLE_SOURCE_REF=") {
+			count++
+			if entry != "LINUX_PORTABLE_SOURCE_REF=0123456789012345678901234567890123456789" {
+				t.Fatalf("unexpected source ref environment: %q", entry)
+			}
+		}
+	}
+	if count != 1 {
+		t.Fatalf("expected exactly one source ref variable, got %d", count)
+	}
+}
