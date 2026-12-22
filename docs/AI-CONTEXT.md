@@ -195,7 +195,7 @@ Debian es el primer objetivo y la única distro soportada por Linux Setup hoy. F
 ## Archivos clave
 
 - README.md: inicio simple.
-- index.html: página interactiva.
+- index.html: página interactiva (fuente HTML; requiere Pages habilitado).
 - AI-PROMPT.md: prompt corto para chats nuevos.
 - AGENTS.md: protocolo común.
 - .github/copilot-instructions.md: instrucciones Copilot.
