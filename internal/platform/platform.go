@@ -24,7 +24,7 @@ func MenuItems(goos, distroID, versionID string) []MenuItem {
 	if goos == "windows" || goos == "linux" {
 		items = append(items, MenuItem{Action: ActionUSB, Title: "Preparar un pendrive", Description: "Ventoy + Debian verificada", Enabled: true})
 	}
-	items = append(items, MenuItem{Action: ActionGuide, Title: "Instalar Debian", Description: "Guía para arrancar desde el USB", Enabled: true})
+	items = append(items, MenuItem{Action: ActionGuide, Title: "Guía de instalación", Description: "Cómo arrancar desde el USB e instalar Debian", Enabled: true})
 	if goos == "linux" && distroID == "debian" && versionID == "13" {
 		items = append(items, MenuItem{Action: ActionSetup, Title: "Configurar este Debian", Description: "Instalar el perfil i3 en Debian 13", Enabled: true})
 	}
