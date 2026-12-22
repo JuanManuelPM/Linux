@@ -46,7 +46,7 @@ El README solo debe mostrar:
 - Linux: `bash <(curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/launcher/unix.sh)`
 - macOS: el mismo launcher Unix.
 
-La consola temporal se descarga desde GitHub Releases, verifica SHA-256, ejecuta el binario y limpia el directorio temporal al cerrar. No requiere Go, Python ni instalar una aplicación. El botón de actualización consulta el último release, verifica el binario nuevo y relanza la aplicación desde otro directorio temporal.
+La consola temporal se descarga desde GitHub Releases, verifica SHA-256, ejecuta el binario y limpia el directorio temporal al cerrar. No requiere Go, Python ni instalar una aplicación. El botón de actualización consulta el último release, muestra su fecha, descarga el binario nuevo con progreso Pac-Man basado en bytes reales, verifica SHA-256 y relanza la aplicación desde otro directorio temporal.
 
 **Estado de publicación:** estos comandos son el contrato público previsto. En la rama feat/temporary-terminal-launcher están los scripts y el TUI; no considerar el comando operativo hasta que el PR esté integrado en main y exista al menos un release v0.1.0 con los cinco assets y checksums.txt. No inventar URL de descarga alternativa.
 
