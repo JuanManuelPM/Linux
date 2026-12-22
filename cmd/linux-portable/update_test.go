@@ -64,3 +64,20 @@ func TestReleaseDateShowsPublishedDay(t *testing.T) {
 		t.Fatal("missing release date must be reported explicitly")
 	}
 }
+
+func TestRunRemoteScriptRejectsTraversalBeforeNetwork(t *testing.T) {
+	err := runRemoteScript(hostInfo{OS: "linux"}, "../etc/passwd")
+	if err == nil {
+		t.Fatal("relative paths with traversal must be rejected")
+	}
+}
+
+func TestRunRemoteScriptRejectsInvalidPinnedRef(t *testing.T) {
+	previous := sourceRef
+	sourceRef = "not-a-commit"
+	defer func() { sourceRef = previous }()
+	err := runRemoteScript(hostInfo{OS: "linux"}, "install.sh")
+	if err == nil {
+		t.Fatal("invalid source ref must be rejected before network access")
+	}
+}
