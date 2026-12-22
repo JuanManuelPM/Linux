@@ -31,7 +31,7 @@ Estas comprobaciones son estáticas. No equivalen a pruebas de instalación ni d
 - [x] Guardas de distribución, versión, root y confirmación en Linux Setup.
 - [x] Backup de configuración i3 antes de reemplazar.
 - [x] Sintaxis Bash y PowerShell comprobada en CI.
-- [x] Enlaces locales y JS de la página comprobados en CI (desde que se incorpore el validador).
+- [x] Enlaces locales y JS de la página comprobados en CI.
 - [ ] Prueba USB física Windows.
 - [ ] Prueba USB física Linux.
 - [ ] Prueba Linux Setup en VM.
