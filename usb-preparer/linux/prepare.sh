@@ -6,7 +6,9 @@ mkdir -p "$CACHE"
 WORK_BASE="${LINUX_PORTABLE_TEMP_ROOT:-${TMPDIR:-/tmp}}"
 WORK="$(mktemp -d "$WORK_BASE/linux-portable-usb.XXXXXX")"
 cleanup() { rm -rf -- "$WORK"; }
-trap cleanup EXIT INT TERM
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
 log(){ printf '\n[USB Preparer] %s\n' "$*"; }
 die(){ printf '\n[ABORTADO] %s\n' "$*" >&2; exit 1; }
 need(){ command -v "$1" >/dev/null 2>&1 || die "Falta el comando requerido: $1"; }
