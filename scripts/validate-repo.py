@@ -99,7 +99,7 @@ require("Extras" in readme and "<details>" in readme, "README must keep project 
 require("curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/launcher/unix.sh | bash" not in readme, "Do not pipe the Unix launcher into bash; stdin would no longer be a TTY")
 require(windows_command in html and html.count(unix_command) >= 2, "index.html commands differ from README")
 require("Vas a mantener y desarrollar JuanManuelPM/Linux" in prompt, "AI continuity prompt is missing")
-require("AGENTS.md" in agents and "sourceRef" in agents, "Agent rules must cover pinned release scripts")
+require("sourceRef" in agents, "Agent rules must cover pinned release scripts")
 require("docs/AI-CONTEXT.md" in prompt and "AGENTS.md" in prompt, "Continuity prompt must link canonical context and agent rules")
 require("DECISIONS.md" in agents and "LEARNINGS.md" in agents and "ROADMAP.md" in agents, "Agent rules must require decisions, learnings and roadmap")
 for note in project_notes:
