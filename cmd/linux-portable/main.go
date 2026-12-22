@@ -109,12 +109,12 @@ func usbCommand(host hostInfo) *exec.Cmd {
 		script := "$ProgressPreference='SilentlyContinue'; Invoke-Expression (Invoke-WebRequest -UseBasicParsing -Uri '" + rawBase + "/usb-preparer/windows/start.ps1').Content"
 		return exec.Command("powershell.exe", "-NoLogo", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", script)
 	}
-	script := "set -o pipefail; curl -fsSL '" + rawBase + "/usb-preparer/linux/prepare.sh' | bash"
+	script := "tmp=$(mktemp) && trap 'rm -f \"$tmp\"' EXIT && curl -fsSL '" + rawBase + "/usb-preparer/linux/prepare.sh' -o \"$tmp\" && bash \"$tmp\""
 	return exec.Command("bash", "-lc", script)
 }
 
 func setupCommand(host hostInfo) *exec.Cmd {
-	script := "set -o pipefail; curl -fsSL '" + rawBase + "/install.sh' | bash"
+	script := "tmp=$(mktemp) && trap 'rm -f \"$tmp\"' EXIT && curl -fsSL '" + rawBase + "/install.sh' -o \"$tmp\" && bash \"$tmp\""
 	return exec.Command("bash", "-lc", script)
 }
 
