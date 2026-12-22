@@ -1,4 +1,9 @@
-#requires -RunAsAdministrator
+$principal = New-Object Security.Principal.WindowsPrincipal([Security.Principal.WindowsIdentity]::GetCurrent())
+if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
+    $argsLine = '-NoProfile -ExecutionPolicy Bypass -File "' + $PSCommandPath + '"'
+    Start-Process -FilePath "powershell.exe" -Verb RunAs -ArgumentList $argsLine
+    exit
+}
 $ErrorActionPreference = "Stop"
 $ProgressPreference = "SilentlyContinue"
 $Cache = Join-Path $env:LOCALAPPDATA "LinuxPortable\ISO"
@@ -18,8 +23,8 @@ if (-not $names) { Abort "No se encontró una ISO DVD-1 oficial en Debian Stable
 $isoName = $names | Sort-Object { [version]([regex]::Match($_,"[0-9.]+").Value) } -Descending | Select-Object -First 1
 $sums = Join-Path $Work "SHA512SUMS"
 $sig = Join-Path $Work "SHA512SUMS.sign"
-Invoke-WebRequest ($base+"SHA512SUMS") -OutFile $sums
-Invoke-WebRequest ($base+"SHA512SUMS.sign") -OutFile $sig
+Invoke-WebRequest -UseBasicParsing -Uri ($base+"SHA512SUMS") -OutFile $sums
+Invoke-WebRequest -UseBasicParsing -Uri ($base+"SHA512SUMS.sign") -OutFile $sig
 & gpg.exe --keyserver hkps://keyring.debian.org --recv-keys 0x6294BE9B
 if ($LASTEXITCODE -ne 0) { Abort "No se pudo obtener la clave pública Debian." }
 $fpr = (& gpg.exe --with-colons --fingerprint 0x6294BE9B) -join "`n"
@@ -30,7 +35,7 @@ $sumLine = Get-Content $sums | Where-Object { $_ -match ("\s"+[regex]::Escape($i
 if (-not $sumLine) { Abort "El ISO no aparece en el manifiesto firmado." }
 $expected = (($sumLine -split '\s+')[0]).ToLowerInvariant()
 $iso = Join-Path $Cache $isoName
-if (-not (Test-Path $iso)) { Write-Host "Descargando $isoName..."; Invoke-WebRequest ($base+$isoName) -OutFile $iso }
+if (-not (Test-Path $iso)) { Write-Host "Descargando $isoName..."; Invoke-WebRequest -UseBasicParsing -Uri ($base+$isoName) -OutFile $iso }
 if ((Hash $iso "SHA512") -ne $expected) { Remove-Item $iso -Force; Abort "SHA-512 incorrecto. ISO descartada." }
 Write-Host "ISO Debian verificada: $isoName" -ForegroundColor Green
 
@@ -41,8 +46,8 @@ $sumAsset = $release.assets | Where-Object { $_.name -eq 'sha256.txt' } | Select
 if (-not $zipAsset -or -not $sumAsset) { Abort "Release de Ventoy sin ZIP Windows o checksum." }
 $zip = Join-Path $Work $zipAsset.name
 $ventoySums = Join-Path $Work "ventoy-sha256.txt"
-Invoke-WebRequest $zipAsset.browser_download_url -OutFile $zip
-Invoke-WebRequest $sumAsset.browser_download_url -OutFile $ventoySums
+Invoke-WebRequest -UseBasicParsing -Uri $zipAsset.browser_download_url -OutFile $zip
+Invoke-WebRequest -UseBasicParsing -Uri $sumAsset.browser_download_url -OutFile $ventoySums
 $ventoyLine = Get-Content $ventoySums | Where-Object { $_ -match [regex]::Escape($zipAsset.name) } | Select-Object -First 1
 if (-not $ventoyLine) { Abort "Ventoy no publicó checksum para el ZIP." }
 $ventoyHash = (($ventoyLine -split '\s+')[0]).ToLowerInvariant()
