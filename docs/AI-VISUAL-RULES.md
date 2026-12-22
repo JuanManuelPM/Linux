@@ -23,7 +23,7 @@ Estas reglas se aplican a la web, TUI, documentación, capturas, GIFs, previews 
 
 ## 3. Color y contraste
 
-- Paleta base de terminal: fondo #090E14, panel #111923, borde #283646, texto #E7EDF5, muted #8794A5, cian #75D7E8, violeta #B9A4F4 y verde #9AD9B0.
+- Paleta Obsidian: fondo #101310, superficies #171C17 / #1D241D, texto #E8EDE4, muted #879184, acento #C7E8A0, secundario #91B875, detalle #D9B98C y líneas #2B342B.
 - El color comunica estado, no decora cada elemento.
 - Mantener contraste legible. Nunca usar el color como única señal de error, éxito o selección.
 - No agregar colores nuevos sin explicar qué función cumplen y actualizar los tokens.
@@ -93,3 +93,15 @@ Orden de preferencia:
 - ¿Las imágenes tienen fuente y alt text?
 - ¿La preview coincide con el código real o declara sus diferencias?
 - ¿Se actualizaron esta regla, la memoria y las pruebas si cambió el sistema visual?
+
+
+## 10. Regla obligatoria para la TUI de Linux Portable
+
+- La aplicación ocupa el viewport completo mediante alternate screen.
+- Nunca dibujar una ventana de terminal falsa, barra de título, controles de ventana, marco exterior ni selector de dispositivo alrededor de la app.
+- No agregar un logo ASCII inventado ni un donut decorativo por defecto.
+- La preview web debe ocupar 100vw × 100dvh y adaptarse automáticamente; no debe incluir controles para seleccionar host o tamaño de pantalla.
+- Escritorio: navegación + detalle contextual dentro de una sola superficie. Móvil: composición apilada, misma identidad visual.
+- Referencias obligatorias para estudiar: AppCUI-rs (galería de widgets), OpenTUI (layout flexbox y renderables), Bubble Tea/Lip Gloss (framework actual) y tui-showcase-bubbletea (ejemplos de componentes).
+- No migrar de framework sin comparar coste, compatibilidad y beneficio real. La prioridad es mejorar composición y tipografía antes de sumar dependencias.
+- Prohibidos como atajo visual: neón, gradientes llamativos, glassmorphism, bordes gruesos y tarjetas decorativas.
