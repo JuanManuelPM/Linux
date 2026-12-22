@@ -13,7 +13,40 @@ function Abort([string]$m) { throw $m }
 function Hash([string]$p,[string]$a) { (Get-FileHash -LiteralPath $p -Algorithm $a).Hash.ToLowerInvariant() }
 
 Write-Host "LINUX PORTABLE USB PREPARER" -ForegroundColor Cyan
-if (-not (Get-Command gpg.exe -ErrorAction SilentlyContinue)) { Abort "Instalá Gpg4win antes de continuar." }
+
+# Bootstrap GnuPG automatically. Prefer WinGet; use the official Gpg4win installer
+# as a fallback. The official installer supports silent mode (/S).
+if (-not (Get-Command gpg.exe -ErrorAction SilentlyContinue)) {
+    Write-Host "GnuPG no está instalado. Preparando dependencia automáticamente..." -ForegroundColor Yellow
+    $winget = Get-Command winget.exe -ErrorAction SilentlyContinue
+    if ($winget) {
+        & $winget.Source install --id GnuPG.Gpg4win --exact --silent --accept-package-agreements --accept-source-agreements
+        if ($LASTEXITCODE -ne 0) { Write-Host "WinGet no pudo instalar Gpg4win; probando instalador oficial..." -ForegroundColor Yellow }
+    }
+    if (-not (Get-Command gpg.exe -ErrorAction SilentlyContinue)) {
+        $downloadPage = (Invoke-WebRequest -UseBasicParsing -Uri "https://www.gpg4win.org/download.html").Content
+        $match = [regex]::Match($downloadPage, 'gpg4win-latest\.exe')
+        if (-not $match.Success) { Abort "No se pudo resolver el instalador oficial de Gpg4win." }
+        $installer = Join-Path $Work "gpg4win-latest.exe"
+        Invoke-WebRequest -UseBasicParsing -Uri "https://files.gpg4win.org/gpg4win-latest.exe" -OutFile $installer
+        $signature = Get-AuthenticodeSignature -FilePath $installer
+        if ($signature.Status -ne "Valid") { Abort "El instalador de Gpg4win no tiene una firma Authenticode válida. Se canceló." }
+        $publisher = [string]$signature.SignerCertificate.Subject
+        if ($publisher -notmatch "Gpg4win|Intevation|g10 Code") { Abort "El editor del instalador no coincide con Gpg4win: $publisher" }
+        $proc = Start-Process -FilePath $installer -ArgumentList "/S" -Wait -PassThru
+        if ($proc.ExitCode -ne 0) { Abort "La instalación silenciosa de Gpg4win falló: $($proc.ExitCode)" }
+    }
+    $candidates = @(
+        "$env:ProgramFiles\GnuPG\bin\gpg.exe",
+        "${env:ProgramFiles(x86)}\GnuPG\bin\gpg.exe",
+        "$env:ProgramFiles\Gpg4win\bin\gpg.exe"
+    )
+    foreach ($candidate in $candidates) {
+        if (Test-Path $candidate) { $env:PATH = "$(Split-Path $candidate);$env:PATH"; break }
+    }
+}
+if (-not (Get-Command gpg.exe -ErrorAction SilentlyContinue)) { Abort "No se pudo instalar o localizar GnuPG. No se modificó el pendrive." }
+& gpg.exe --version | Select-Object -First 1
 
 # Debian Stable directory: resolve the current amd64 DVD-1 filename.
 $base = "https://cdimage.debian.org/debian-cd/current/amd64/iso-dvd/"
