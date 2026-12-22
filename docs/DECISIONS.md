@@ -37,3 +37,7 @@ README para principiantes: comandos por sistema anfitrión y pasos esenciales ar
 
 ## D-012 · Referencias visuales honestas
 Usar capturas reales con crédito y enlace al autor. Conceptos visuales deben identificarse como tales. No simular botones tradicionales en i3.
+
+## D-013 · Landing con jerarquía y bloques copiables
+La página pública separa ruta principal, proyectos y documentación. Extras usa toggles espaciados con subsecciones anidadas; comandos y prompts se presentan como bloques monoespaciados con botones de copiar visibles. Evitar listas largas de enlaces sin agrupación. La versión móvil mantiene una columna para instrucciones críticas.
+**Estado:** implementado en index.html el 2026-12-22; validación de navegador y Pages pendiente.

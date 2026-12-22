@@ -47,7 +47,7 @@ La primera pantalla debe mostrar:
 5. Un solo bloque Extras con toggles anidados para proyectos, notas, referencias, decisiones y pendientes.
 6. Un prompt corto para que otra IA lea este contexto.
 
-El README es una guía breve para principiantes. index.html es la página interactiva. No poner opciones técnicas ni una lista de pendientes en la portada.
+README es una guía breve para principiantes. index.html es la página interactiva y debe mantener separación visual clara entre comandos, prompts y toggles de Extras. Los bloques copiables deben tener botón visible y fallback. No poner opciones técnicas ni una lista de pendientes en la portada.
 
 ## Comandos públicos actuales
 
@@ -97,14 +97,7 @@ Ver docs/projects/USB-PREPARER.md y usb-preparer/ para la implementación.
 
 ## Instalación del sistema operativo
 
-Preparar USB no es instalar Debian. Hoy el usuario arranca Ventoy e instala Debian normalmente. La instalación automatizada futura puede tener:
-- modo guiado estándar;
-- instalación en esta PC o preparación para otra PC;
-- automático solo con hardware/particionado inequívocos;
-- dual boot solo con espacio no asignado real y Windows/EFI/BitLocker/hibernación comprobados;
-- modo manual/avanzado con vista previa.
-
-No reducir ni borrar particiones por inferencia. Disk 0, /dev/sda, etiquetas de volumen o espacio libre dentro de NTFS no identifican por sí solos un destino seguro.
+Preparar USB no es instalar Debian. Hoy el usuario arranca Ventoy e instala Debian normalmente. La instalación automatizada futura puede tener modo guiado, automático con comprobaciones fuertes y modo manual. No reducir ni borrar particiones por inferencia. Disk 0, /dev/sda, etiquetas de volumen o espacio libre dentro de NTFS no identifican por sí solos un destino seguro.
 
 ## Linux Setup y desktop
 
@@ -122,93 +115,34 @@ i3 es tiling: organiza ventanas en contenedores y workspaces. No simular control
 
 ### Personalización futura
 
-Crear perfiles coherentes:
-- **Balanced/default:** base actual mejorada.
-- **Ultra-light:** menos servicios, dependencias y efectos.
-- **Familiar/Windows-like:** flujo reconocible para migrantes, sin fingir que i3 es Windows.
-- **Custom:** elegir WM, barra, launcher, terminal, compositor, shell, prompt, fuentes, iconos, cursor, tema, wallpaper y utilidades.
-
-Cada preset debe tener previews reales, componentes exactos, impacto/compatibilidad y qué instalará/retirará. Debe poder editarse antes de generar plan. No ofrecer combinaciones sin dotfiles, dependencias y pruebas.
+Perfiles: Balanced/default, Ultra-light, Familiar/Windows-like y Custom. Cada preset requiere previews reales, componentes exactos, impacto/compatibilidad y qué instalará/retirará. Debe poder editarse antes de generar plan. No ofrecer combinaciones sin dotfiles, dependencias y pruebas.
 
 ### Actualizador declarativo deseado
 
-1. Descargar manifiesto y archivos versionados desde GitHub.
-2. Detectar sistema, versión y usuario.
-3. Comparar estado actual con el deseado.
-4. Mostrar diff y lista de archivos a crear/cambiar/retirar.
-5. Respaldar archivos administrados existentes.
-6. Instalar atómicamente.
-7. Retirar solo archivos registrados como propiedad del proyecto y ausentes del manifiesto.
-8. Validar sintaxis/servicios.
-9. Rollback si falla.
-10. Registrar versión instalada y resultado.
-
-Nunca borrar ~/.config entero ni carpetas por coincidencia de nombre. No tocar configuraciones que no pertenezcan al manifiesto.
+Descargar manifiesto y archivos versionados; detectar sistema/versión/usuario; comparar estado; mostrar diff; respaldar archivos administrados; instalar atómicamente; retirar solo archivos registrados como propiedad del proyecto; validar; rollback; registrar resultado. Nunca borrar ~/.config entero ni carpetas por coincidencia de nombre.
 
 Ver docs/projects/DESKTOP.md.
 
 ## Terminal Launcher
 
-### Lo que existe
-ui/powershell/terminal.ps1 dibuja banner ASCII, estado del host/CPU/memoria, barras e inventario de discos/particiones/volúmenes en Windows. Se usa desde usb-preparer/windows/prepare.ps1. Linux tiene un script Bash separado. No existe todavía un menú universal. Los temas declaran flags Animation/Banner, pero el código actual no implementa la animación de donut.
-
-### Objetivo
-Una app de terminal temporal descargada desde GitHub con un comando propio por sistema anfitrión. Menú deseado:
-1. Preparar USB para esta PC o para otra PC.
-2. Instalar Debian en modo guiado (futuro).
-3. Configurar Debian existente.
-4. Actualizar dotfiles.
-5. Personalizar perfil de escritorio.
-6. Explorar/instalar IA local cuando exista.
-7. Diagnóstico de solo lectura.
-8. Abrir documentación web.
-
-Detectar anfitrión y mostrar solo acciones compatibles. Pedir privilegios justo antes de la acción que los requiere. No descargar modelos ni flashear discos al abrir el menú.
-
-Estética: terminal oscura, sobria, máximo tres acentos, banner opcional, progreso real, cancelación, fallback ASCII. Fastfetch como referencia: https://github.com/fastfetch-cli/fastfetch. Donut 3D ASCII opcional/desactivable: https://github.com/arkorty/donut.c. Ver docs/TERMINAL-DESIGN.md.
+La UI PowerShell actual muestra banner, host/CPU/memoria y discos. No existe menú universal. El menú futuro debe detectar host, mostrar solo acciones compatibles, pedir permisos justo antes de necesitarlos y no descargar modelos ni flashear discos al abrirlo. Ver docs/TERMINAL-DESIGN.md.
 
 ## IA local autónoma y segura
 
-Estado: planificación. No descargar modelos en la instalación base.
-
-Objetivos: inventario de hardware; selección de modelos por RAM/VRAM, licencia, tamaño y latencia; evaluar llama.cpp/GGUF; router determinista; RAG local (evaluar SQLite FTS5 primero); documentos Markdown/Obsidian; memoria local editable; modos offline/online explícitos; herramientas con permisos granulares.
-
-Seguridad: el modelo no es una política de seguridad. No ejecutar texto generado directamente en shell. Separar planner, policy gate y executor. Allowlist de herramientas y argumentos tipados, usuario sin privilegios, sandbox, red desactivada por defecto en modo offline, aprobación humana para acciones sensibles, defensa contra prompt injection, límites de recursos y logs sin secretos. Mostrar origen/licencia/checksum/espacio antes de descargar modelos.
-
-Ver docs/projects/LOCAL-AI.md.
+Estado: planificación. No descargar modelos en la instalación base. Objetivos: inventario hardware, selección de modelos por RAM/VRAM/licencia/tamaño/latencia, llama.cpp/GGUF, router determinista, RAG local, documentos Markdown/Obsidian y memoria editable. El modelo no es una política de seguridad: separar planner, policy gate y executor; allowlist tipada, usuario sin privilegios, sandbox, red desactivada por defecto en modo offline, aprobación humana, límites de recursos y logs sin secretos. Ver docs/projects/LOCAL-AI.md.
 
 ## Multi-distro
 
-Debian es el primer objetivo y la única distro soportada por Linux Setup hoy. Futuro: Ubuntu, Fedora y Arch con adaptadores separados para paquetes, versiones, cadena de confianza, servicios y pruebas. No reutilizar el mismo script APT para todas.
+Debian es la primera y única distro soportada por Linux Setup hoy. Ubuntu/Fedora/Arch requieren adaptadores separados y pruebas propias.
 
 ## README y GitHub
 
-- README: inicio corto, comandos por sistema anfitrión, tres pasos, límites y enlaces.
-- index.html: landing page interactiva con toggles anidados.
-- Extras: notas técnicas, proyectos, decisiones, roadmap y recursos.
-- Usar details/summary para contenido plegable.
-- GitHub admite imágenes/GIF, enlaces relativos y secciones plegables, pero no confiar en CSS/JavaScript arbitrario dentro del README.
-- No usar dos columnas para instrucciones críticas en móvil.
-- GIF solo cuando muestre una función real, con texto legible y peso razonable.
-- Referencias: https://github.com/agnezi/awesome-readme-examples y https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax
+README breve con comandos por sistema y pasos esenciales. index.html es la página interactiva. Extras usa details/summary con separación visual, enlaces agrupados y bloques copiables. GitHub README no admite CSS/JS arbitrario. No usar columnas para instrucciones críticas en móvil. GIF solo si muestra una función real.
 
 ## Archivos clave
 
-- README.md: inicio simple.
-- index.html: página interactiva (fuente HTML; requiere Pages habilitado).
-- AI-PROMPT.md: prompt corto para chats nuevos.
-- AGENTS.md: protocolo común.
-- .github/copilot-instructions.md: instrucciones Copilot.
-- docs/AI-CONTEXT.md: memoria canónica.
-- docs/DECISIONS.md: decisiones.
-- docs/LEARNINGS.md: errores y prevención.
-- docs/ROADMAP.md: pendientes.
-- docs/TERMINAL-DESIGN.md: diseño y referencias de terminal.
-- docs/projects/: notas específicas.
-- usb-preparer/: única implementación USB.
-- install.sh y config/i3/: Linux Setup actual.
-- ui/powershell/: UI terminal Windows actual.
+README.md, index.html, AI-PROMPT.md, AGENTS.md, .github/copilot-instructions.md, docs/AI-CONTEXT.md, docs/DECISIONS.md, docs/LEARNINGS.md, docs/ROADMAP.md, docs/projects/, usb-preparer/, install.sh, config/i3/ y ui/powershell/.
 
 ## Cierre obligatorio de cada sesión
 
-Actualizar estado y pendientes; registrar decisiones/aprendizajes; actualizar comandos/rutas si cambian; ejecutar pruebas; comprobar enlaces; dejar commit y limitaciones. El siguiente agente debe continuar desde estos archivos, no pedirle al usuario que reconstruya la historia.
+Actualizar estado y pendientes; registrar decisiones/aprendizajes; actualizar comandos/rutas si cambian; ejecutar pruebas; comprobar enlaces; dejar commit y limitaciones. Seguir el estándar de notas de AGENTS.md. El siguiente agente debe continuar desde estos archivos, no pedirle al usuario que reconstruya la historia.

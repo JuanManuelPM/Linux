@@ -1,34 +1,50 @@
 # Instrucciones para cualquier agente de IA
 
-Antes de trabajar, leé: docs/AI-CONTEXT.md, docs/DECISIONS.md, docs/LEARNINGS.md, docs/ROADMAP.md y la nota del proyecto afectado dentro de docs/projects/.
+Antes de trabajar, leé: docs/AI-CONTEXT.md, docs/DECISIONS.md, docs/LEARNINGS.md, docs/ROADMAP.md y la nota del proyecto afectado dentro de docs/projects/. Inspeccioná archivos reales e historial reciente.
 
 ## Protocolo obligatorio
 
-- Inspeccioná archivos reales e historial reciente. No confíes ciegamente en recuerdos, README ni respuestas anteriores.
-- Separá claramente: implementado, probado, pendiente, investigación y descartado.
-- No reviertas decisiones anteriores por comodidad. Si el pedido nuevo contradice una decisión, señalá el conflicto y defendé la opción más segura con evidencia.
+- Separá implementado, probado, pendiente, investigación y descartado.
+- No reviertas decisiones por comodidad. Si el pedido contradice una decisión, señalá el conflicto y defendé la opción más segura con evidencia.
 - No dupliques proyectos, instaladores, configuraciones ni documentación.
-- Mantené separados USB Preparer, instalación/configuración del escritorio e IA local.
-- Conservá los comandos públicos. Si cambia uno, actualizá README, página, documentación y pruebas en el mismo cambio.
+- Conservá comandos públicos; si cambia uno, actualizá README, página, contexto, documentación y pruebas en el mismo cambio.
 - Preferí cambios pequeños, idempotentes, reversibles y verificables.
-- Antes de reemplazar dotfiles: mostrar diff/plan, hacer backup y modificar solo archivos administrados explícitamente.
-- Nunca borres archivos desconocidos del usuario ni limpies carpetas generales por coincidencia de nombre.
-- Pedí confirmación antes de operaciones destructivas, cambios de particiones, formateos, borrados o acciones sensibles.
+- Antes de reemplazar dotfiles: mostrar diff/plan, backup y modificar solo archivos administrados explícitamente.
+- Nunca borres archivos desconocidos del usuario ni limpies carpetas generales por coincidencia.
+- Pedí confirmación para operaciones destructivas, particiones, formateos, borrados o acciones sensibles.
 - Usá privilegios mínimos. No solicites admin/root para mostrar menús o leer datos.
 - No guardes secretos, contraseñas, tokens ni claves privadas en Git.
 - No agregues telemetría, ejecución remota arbitraria ni acceso de IA al shell sin límites y consentimiento.
-- No prometas soporte de un sistema operativo o distribución sin implementación y pruebas.
-- No presentes renders como capturas reales. Atribuí las referencias externas.
+- No prometas soporte sin implementación y pruebas.
+- No presentes renders como capturas reales.
 - No ofrezcas opciones instalables sin código, configuración y pruebas.
+
+## Estándar obligatorio para tomar notas
+
+Toda IA debe documentar con el mismo formato Markdown, sin excepciones:
+
+1. **Fecha y área:** fecha ISO (YYYY-MM-DD) y proyecto afectado.
+2. **Estado:** usar solo IMPLEMENTADO, PROBADO, PENDIENTE, INVESTIGACIÓN o DESCARTADO.
+3. **Cambios:** rutas concretas y comportamiento modificado.
+4. **Evidencia:** comandos ejecutados y resultados exactos. Si no se ejecutó, escribir NO PROBADO.
+5. **Decisiones:** motivo, alternativas descartadas y consecuencias.
+6. **Pendientes:** siguiente acción concreta.
+7. **Riesgos/compatibilidad:** solo sistemas y condiciones comprobados.
+
+Estilo: títulos descriptivos, listas breves, una idea por viñeta. Separar hechos de hipótesis y propuestas. No inventar métricas, resultados ni compatibilidad. La memoria central resume y enlaza a notas específicas; evitar duplicaciones. Nunca guardar secretos. Código y memoria deben entrar en el mismo commit.
 
 ## Al modificar código
 
 1. Identificá alcance, dependencias y efectos secundarios.
 2. Revisá seguridad, compatibilidad, reejecución e interrupciones.
-3. Ejecutá las pruebas disponibles y agregá pruebas del comportamiento nuevo.
-4. Actualizá nota de proyecto, roadmap y aprendizajes.
+3. Ejecutá pruebas disponibles y agregá pruebas del comportamiento nuevo.
+4. Actualizá nota del proyecto, roadmap y aprendizajes/decisiones pertinentes.
 5. Actualizá docs/AI-CONTEXT.md si cambió arquitectura, estado, comando o decisión.
 6. Verificá rutas, enlaces y comandos afectados.
 7. Informá qué cambió, qué se probó y qué no.
 
-La memoria del proyecto vive en GitHub. Si encontrás contradicciones, registralas, resolvelas con evidencia y actualizá todos los documentos afectados en el mismo cambio.
+## Cierre obligatorio
+
+Dejá commit y limitaciones. El siguiente agente debe continuar desde los documentos canónicos, no pedir al usuario que reconstruya la historia.
+
+La memoria del proyecto vive en GitHub. El prompt de continuidad está en AI-PROMPT.md.

@@ -12,10 +12,10 @@ El flujo actual usa Debian Stable DVD-1 amd64 con Ventoy. Documentos viejos que 
 USB Preparer no instala Debian en discos internos ni implementa dual boot. El inventario visual no es autorización de escritura.
 
 ## L-004 · No confundir prototipo con terminal universal
-ui/powershell/terminal.ps1 tiene banner, estado de host y barras. El flujo Windows de USB lo invoca. No tiene menú universal ni acciones de actualización/IA. Los temas declaran Animation/Banner, pero la animación no está implementada.
+ui/powershell/terminal.ps1 tiene banner, estado de host y barras. El flujo Windows de USB lo invoca. No tiene menú universal ni acciones de actualización/IA. Los temas declaran Animation/Banner, pero el código actual no implementa la animación.
 
 ## L-005 · install.sh no es gestor declarativo de dotfiles
-Instala paquetes, respalda ~/.config/i3 si existe y reemplaza el archivo de configuración. No detecta archivos retirados, no muestra diff, no ofrece rollback transaccional ni conoce propiedad de archivos. No describirlo como actualizador completo.
+Instala paquetes, respalda ~/.config/i3 si existe y reemplaza el archivo de configuración. No detecta archivos retirados, no muestra diff, no ofrece rollback transaccional ni conoce propiedad de archivos.
 
 ## L-006 · i3 no es un escritorio tradicional
 i3 organiza ventanas en contenedores y workspaces. No dibujar controles de minimizar/maximizar/cerrar como si fueran nativos.
@@ -37,3 +37,7 @@ Las columnas fijas pueden verse mal en teléfonos y GitHub elimina estilos. Mant
 
 ## L-012 · No usar progreso decorativo
 Un porcentaje solo aparece si el proceso informa progreso medible. Si no hay estimación, mostrar etapa y spinner, no un porcentaje inventado.
+
+## L-013 · Los prompts también necesitan un estándar de notas
+Un prompt que solo pide "actualizar memoria" produce formatos inconsistentes entre IAs. Incluir reglas concretas de estructura, estados, evidencia, decisiones y pendientes tanto en el prompt universal como en AGENTS.md. La obediencia de una IA externa no se puede garantizar; la documentación y las pruebas del repositorio sí se pueden revisar.
+**Fecha:** 2026-12-22.
