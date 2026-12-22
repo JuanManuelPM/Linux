@@ -11,16 +11,15 @@
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 0%,#75d7e814,transparent 35rem),var(--bg);color:var(--text);font:15px/1.6 system-ui,sans-serif}
 main{width:min(760px,calc(100% - 36px));margin:0 auto;padding:clamp(42px,10vh,100px) 0}
 .eyebrow{color:var(--green);font:11px var(--mono);letter-spacing:.16em;text-transform:uppercase}
-h1{font-size:clamp(46px,10vw,82px);letter-spacing:-.07em;line-height:.92;margin:16px 0}
-h1 span{color:var(--cyan)}p{color:var(--muted);max-width:560px}
-.actions{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 36px}
+h1{font-size:clamp(46px,10vw,82px);letter-spacing:-.07em;line-height:.92;margin:16px 0}h1 span{color:var(--cyan)}
+p{color:var(--muted);max-width:560px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 36px}
 a.primary,a.secondary{display:inline-block;padding:12px 16px;border-radius:9px;text-decoration:none;font:12px var(--mono)}
-a.primary{background:var(--cyan);color:#081017;font-weight:800}a.secondary{border:1px solid var(--line);color:var(--text)}
-a:hover{filter:brightness(1.12)}
+a.primary{background:var(--cyan);color:#081017;font-weight:800}a.secondary{border:1px solid var(--line);color:var(--text)}a:hover{filter:brightness(1.12)}
 hr{border:0;border-top:1px solid var(--line);margin:28px 0}
 details{border:1px solid var(--line);border-radius:10px;background:var(--panel);margin:10px 0}
 summary{padding:14px 16px;cursor:pointer}details div{padding:0 16px 16px;color:var(--muted);font-size:13px}details a{color:var(--cyan)}
-small{color:var(--muted)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#080d13;border:1px solid var(--line);padding:12px;color:#dce7f2;font:11px/1.6 var(--mono)}
+small{color:var(--muted)}.links{display:flex;gap:8px 14px;flex-wrap:wrap}
 </style>
 </head>
 <body><main>
@@ -33,7 +32,34 @@ small{color:var(--muted)}
 </div>
 <p><small>La preview permite probar el diseño en desktop y celular. Es una simulación: no ejecuta comandos ni accede al almacenamiento.</small></p>
 <hr>
-<details><summary><strong>Estado del proyecto</strong></summary><div>El TUI Go está en una rama de revisión. No hay release estable ni comando público para ejecutar todavía. La preparación USB y la configuración Debian permanecen separadas.</div></details>
-<details><summary><strong>Continuidad para IA</strong></summary><div>Antes de contribuir, leer <a href="AGENTS.md">AGENTS.md</a>, <a href="docs/AI-CONTEXT.md">contexto</a>, <a href="docs/AI-VISUAL-RULES.md">reglas visuales</a>, decisiones, aprendizajes y roadmap.</div></details>
-<details><summary><strong>Documentación y proyectos</strong></summary><div><a href="docs/ROADMAP.md">Roadmap</a> · <a href="docs/TERMINAL-DESIGN.md">Terminal</a> · <a href="docs/projects/DESKTOP.md">Debian / Rice</a> · <a href="docs/projects/USB-PREPARER.md">USB</a> · <a href="docs/projects/LOCAL-AI.md">IA local</a></div></details>
-</main></body></html>
+<details><summary><strong>Extras · comandos y proyectos</strong></summary><div>
+<p><strong>Windows · PowerShell</strong></p><pre>[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; & { irm https://raw.githubusercontent.com/JuanManuelPM/Linux/main/launcher/windows.ps1 | iex }</pre>
+<p><strong>Linux · Terminal</strong></p><pre>bash -c 'script=$(curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/launcher/unix.sh 2>/dev/null || wget -qO- https://raw.githubusercontent.com/JuanManuelPM/Linux/main/launcher/unix.sh) && [ -n "$script" ] && exec bash -c "$script"'</pre>
+<p><strong>macOS · Terminal</strong></p><pre>bash -c 'script=$(curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/launcher/unix.sh 2>/dev/null || wget -qO- https://raw.githubusercontent.com/JuanManuelPM/Linux/main/launcher/unix.sh) && [ -n "$script" ] && exec bash -c "$script"'</pre>
+<p>Los comandos se activan cuando el PR esté integrado en main y exista un release estable.</p>
+<div class="links">
+<a href="AI-PROMPT.md">Prompt universal</a><a href="docs/AI-VISUAL-RULES.md">Reglas visuales</a><a href="docs/WEB-PREVIEW.md">Preview web</a><a href="docs/AI-CONTEXT.md">Contexto</a><a href="docs/DECISIONS.md">Decisiones</a><a href="docs/LEARNINGS.md">Aprendizajes</a><a href="docs/ROADMAP.md">Roadmap</a><a href="docs/TERMINAL-DESIGN.md">Diseño TUI</a>
+</div>
+<div class="links">
+<a href="docs/projects/USB-PREPARER.md">USB Preparer</a>
+<a href="docs/projects/USB-INVENTORY.md">Inventario USB</a>
+<a href="docs/projects/INSTALLATION-FLOW.md">Instalación</a>
+<a href="docs/projects/DESKTOP.md">Debian / Rice</a>
+<a href="docs/projects/DOTFILES-UPDATER.md">Dotfiles</a>
+<a href="docs/projects/APP-CATALOG.md">Apps</a>
+<a href="docs/projects/MUSIC-PRODUCTION.md">Música</a>
+<a href="docs/projects/WALLPAPERS.md">Wallpapers</a>
+<a href="docs/projects/LOCAL-AI.md">IA local</a>
+</div>
+</div></details>
+</main>
+<script>
+document.querySelectorAll("details > summary").forEach((summary) => {
+  summary.setAttribute("aria-expanded", String(summary.parentElement.open));
+  summary.addEventListener("click", () => {
+    const details = summary.parentElement;
+    queueMicrotask(() => summary.setAttribute("aria-expanded", String(details.open)));
+  });
+});
+</script>
+</body></html>
