@@ -8,7 +8,9 @@ if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administra
 $ErrorActionPreference = "Stop"
 $ProgressPreference = "SilentlyContinue"
 if ($PSVersionTable.PSVersion.Major -lt 6) { [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12 }
-$WorkRoot = Join-Path $env:TEMP ("LinuxPortable-USB-" + [guid]::NewGuid().ToString("N"))
+$tempBase = $env:LINUX_PORTABLE_TEMP_ROOT
+if ([string]::IsNullOrWhiteSpace($tempBase) -or -not (Test-Path -LiteralPath $tempBase)) { $tempBase = $env:TEMP }
+$WorkRoot = Join-Path $tempBase ("usb-work-" + [guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Path $WorkRoot -Force | Out-Null
 try {
 $UiPath = Join-Path $WorkRoot "terminal.ps1"
