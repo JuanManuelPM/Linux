@@ -49,3 +49,11 @@ Un README que destaca USB Preparer como acción principal contradice la arquitec
 ## L-015 · La cronología y el conocimiento permanente son memorias distintas
 Las notas de sesión responden qué pasó y cuándo. Cada chat de trabajo sobre el repositorio debe dejar una, aunque no haya cambios de código. Las notas permanentes responden cómo funciona actualmente cada área. Mezclarlas hace que los chats nuevos deban reconstruir decisiones y que las notas técnicas se vuelvan cronologías difíciles de mantener.
 **Fecha:** 2026-12-22.
+
+## L-016 · Los toggles necesitan separación explícita
+En GitHub Markdown, los bloques <details> contiguos pueden quedar visualmente pegados al desplegarse. Separar cada toggle hermano con una línea en blanco y <br> fuera del bloque. Mantener summaries de dos líneas: título fuerte y descripción secundaria.
+**Fecha:** 2026-12-22.
+
+## L-017 · No confundir paquetes, configuración y ejecución
+Leer install.sh solo permite afirmar qué paquetes se instalan. Para afirmar que un servicio se inicia o que una apariencia está activa, revisar también los archivos de configuración y autostart. En este perfil, Picom, Dunst y Feh se instalan, pero config/i3/config no contiene un autostart explícito para ellos ni una selección de wallpaper.
+**Fecha:** 2026-12-22.
