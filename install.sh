@@ -24,7 +24,8 @@ read -r -p "¿Continuar? [s/N] " answer
 [[ "$answer" =~ ^[sS]([iI])?$ ]] || { log "Cancelado sin cambios."; exit 0; }
 
 PACKAGES=(
-  i3-wm i3status rofi picom feh kitty
+  xorg lightdm lightdm-gtk-greeter
+  i3-wm i3status rofi picom feh kitty dunst
   thunar mousepad firefox-esr
   network-manager network-manager-gnome
   pipewire-audio wireplumber pavucontrol
