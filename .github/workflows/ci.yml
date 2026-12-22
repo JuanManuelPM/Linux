@@ -25,3 +25,6 @@ jobs:
         run: |
           $script = Get-Content usb-preparer/windows/prepare.ps1 -Raw
           [scriptblock]::Create($script) | Out-Null
+
+      - name: Linux USB script syntax
+        run: bash -n usb-preparer/linux/prepare.sh
