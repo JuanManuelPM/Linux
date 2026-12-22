@@ -24,6 +24,17 @@ La página pública incluye un selector visual por capas, vistas conceptuales de
 
 ![Maqueta conceptual de Linux Portable con i3, Kitty, Rofi y Firefox](docs/images/default-desktop-concept.svg)
 
+![Vistas conceptuales de Kitty, Rofi y Firefox ESR](docs/images/applications-concept.svg)
+
+<details>
+<summary><strong>Ver barra Polybar alternativa</strong></summary>
+
+![Concepto de Polybar](docs/images/polybar-concept.svg)
+
+Polybar es una alternativa visual en evaluación. El perfil instalado sigue usando i3bar + i3status.
+
+</details>
+
 <sub>Maqueta conceptual para visualizar la distribución de ventanas. No es una captura real ni promete que el escritorio instalado se vea idéntico.</sub>
 
 <details>
@@ -99,6 +110,8 @@ El script comprueba que sea Debian 13, muestra una confirmación antes de instal
 
 ## 03 · Personalizar por módulos
 
+La página HTML del repositorio también incluye un selector interactivo para probar combinaciones visuales. En el README, los bloques desplegables de abajo sirven como guía rápida. El selector sólo habilita el comando cuando elegís exactamente los componentes que el instalador ya soporta.
+
 La idea es que puedas elegir cada capa sin tener que reemplazar todo el escritorio. Por ahora, el comando anterior instala el perfil predeterminado completo. Esta tabla distingue lo que existe de lo que todavía está en diseño.
 
 <details>
@@ -122,6 +135,8 @@ La idea es que puedas elegir cada capa sin tener que reemplazar todo el escritor
 
 - **Actual:** i3bar + i3status.
 - **Alternativa futura:** Polybar, con más control visual y módulos.
+
+  ![Referencia conceptual de Polybar](docs/images/polybar-concept.svg)
 - **Decisión pendiente:** publicar un perfil Polybar completo, probarlo y recién entonces ofrecerlo como comando instalable.
 
 </details>
@@ -139,6 +154,8 @@ La idea es que puedas elegir cada capa sin tener que reemplazar todo el escritor
 
 - **Actual:** Kitty.
 - **Alternativas para evaluar:** Alacritty y foot. foot es principalmente una opción Wayland.
+
+  ![Vista conceptual de Kitty, Rofi y Firefox](docs/images/applications-concept.svg)
 
 </details>
 
