@@ -51,7 +51,16 @@ if ((Hash $zip "SHA256") -ne $ventoyHash) { Abort "SHA-256 de Ventoy incorrecto.
 $disks = @(Get-Disk | Where-Object { $_.BusType -eq "USB" -and -not $_.IsBoot -and -not $_.IsSystem })
 if (-not $disks) { Abort "No se detectaron pendrives USB elegibles." }
 Write-Host "`nPENDRIVES DETECTADOS" -ForegroundColor Cyan
-$disks | Format-Table Number,FriendlyName,SerialNumber,BusType,@{N="GB";E={[math]::Round($_.Size/1GB,1)}}
+$disks | ForEach-Object {
+    Write-Host ("DISCO {0}: {1} | {2} GB | Serial: {3}" -f $_.Number,$_.FriendlyName,[math]::Round($_.Size/1GB,1),$_.SerialNumber)
+    Get-Partition -DiskNumber $_.Number -ErrorAction SilentlyContinue | ForEach-Object {
+        $v = $_ | Get-Volume -ErrorAction SilentlyContinue
+        if ($v) {
+            Write-Host ("  Volumen {0}: {1} ({2})" -f $v.DriveLetter,$v.FileSystemLabel,$v.FileSystem)
+            if ($v.DriveLetter) { Get-ChildItem "$($v.DriveLetter):\" -Force -ErrorAction SilentlyContinue | Select-Object -First 15 Name,Length | Format-Table -HideTableHeaders }
+        }
+    }
+}
 $number = Read-Host "Número físico del pendrive"
 if ($number -notmatch '^\d+$') { Abort "Número inválido." }
 $disk = $disks | Where-Object Number -eq ([int]$number) | Select-Object -First 1
