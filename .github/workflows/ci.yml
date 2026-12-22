@@ -81,6 +81,9 @@ jobs:
         run: |
           test -s README.md
           test -s index.html
+          test -s preview/index.html
+          test -s docs/AI-VISUAL-RULES.md
+          test -s docs/WEB-PREVIEW.md
           test -s config/i3/config
           test -s docs/INSTALL.md
           test -s usb-preparer/README.md
