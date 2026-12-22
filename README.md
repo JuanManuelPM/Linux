@@ -33,7 +33,7 @@ bash <(curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/laun
 Abrí Terminal y pegá:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/launcher/unix.sh | bash
+bash <(curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/launcher/unix.sh)
 ```
 
 La aplicación funciona en macOS; preparar pendrives desde macOS todavía no está soportado.
@@ -83,7 +83,7 @@ Si mi pedido contradice una decisión documentada, explicá el conflicto, propon
 <summary><strong>Qué hace la aplicación hoy</strong></summary>
 
 - **Preparar un pendrive:** reutiliza USB Preparer en Windows y Linux. La primera instalación de Ventoy borra el USB seleccionado y exige confirmación por serial.
-- **Instalar Debian:** abre la guía. El particionado/dual boot automático todavía no existe.
+- **Guía de instalación:** explica cómo arrancar desde el USB e instalar Debian. El particionado/dual boot automático todavía no existe.
 - **Configurar este Debian:** aparece únicamente en Debian 13 y reutiliza Linux Setup.
 - **Buscar actualizaciones:** consulta GitHub Releases, verifica SHA-256 y abre la versión nueva.
 - **Notas y proyectos:** abre este repositorio.
@@ -102,6 +102,12 @@ La app no se instala en el sistema. La caché verificada de la ISO Debian sí se
 - [USB Preparer](docs/projects/USB-PREPARER.md)
 - [Debian, i3 y perfiles visuales](docs/projects/DESKTOP.md)
 - [IA local autónoma y segura](docs/projects/LOCAL-AI.md)
+- [Inventario visual de USB](docs/projects/USB-INVENTORY.md)
+- [Flujo de instalación y dual boot](docs/projects/INSTALLATION-FLOW.md)
+- [Actualizador seguro de dotfiles](docs/projects/DOTFILES-UPDATER.md)
+- [Catálogo de aplicaciones](docs/projects/APP-CATALOG.md)
+- [Pack de producción musical](docs/projects/MUSIC-PRODUCTION.md)
+- [Colección de wallpapers](docs/projects/WALLPAPERS.md)
 - [Pruebas y estado real](docs/TESTING.md)
 
 Pendientes principales: explorador de USB con nombres de archivos, instalador guiado con dual boot seguro, actualizador declarativo de dotfiles, perfiles Balanced/Ultra-light/Familiar, packs de producción musical, Obsidian y LLM locales con RAG. Ninguno se presenta como función disponible hasta implementarlo y probarlo.
