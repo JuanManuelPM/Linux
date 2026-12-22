@@ -19,8 +19,10 @@ esac
 
 ASSET="linux-portable-$PLATFORM-$ARCH"
 TMP_DIR="$(mktemp -d "${TMPDIR:-/tmp}/linux-portable.XXXXXX")"
-cleanup() { rm -rf -- "$TMP_DIR"; }
-trap cleanup EXIT INT TERM
+cleanup() { rm -rf "$TMP_DIR"; }
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
 
 printf '\n  LINUX PORTABLE\n'
 printf '  Preparando tu espacio temporal...\n\n'
