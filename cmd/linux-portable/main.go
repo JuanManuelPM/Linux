@@ -133,6 +133,8 @@ func runAndReturn(title string, cmd *exec.Cmd) {
 	fmt.Printf("\n  %s\n  %s\n\n", title, strings.Repeat("─", len(title)+2))
 	if cmd == nil {
 		fmt.Println("Esta acción todavía no está disponible.")
+	} else if cmd.Path == "" && len(cmd.Args) > 1 {
+		fmt.Println(cmd.Args[1])
 	} else {
 		cmd.Stdin, cmd.Stdout, cmd.Stderr = os.Stdin, os.Stdout, os.Stderr
 		if err := cmd.Run(); err != nil {
