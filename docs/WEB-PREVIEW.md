@@ -58,4 +58,4 @@ Antes de publicar cambios:
 
 ## Publicación
 
-La URL canónica será `https://juanmanuelpm.github.io/Linux/preview/` una vez que Pages esté habilitado y el workflow publique correctamente. Mientras Pages no esté habilitado, compartir un visor HTML externo que apunte a la rama de preview y dejar claro que es un visor de terceros.
+La URL canónica será `https://juanmanuelpm.github.io/Linux/preview/` una vez que Pages esté habilitado y el workflow publique correctamente. Mientras Pages no esté habilitado, compartir un visor raw.githack temporal que apunte a la rama preview (servicio externo, no afiliado a GitHub) y dejar claro que es un visor de terceros.
