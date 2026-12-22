@@ -42,7 +42,7 @@ No mezclar Prometeo ni otros proyectos personales en este repositorio.
 ## Entrada pública y comandos
 
 El README solo debe mostrar:
-- Windows PowerShell: `irm https://raw.githubusercontent.com/JuanManuelPM/Linux/main/launcher/windows.ps1 | iex`
+- Windows PowerShell: `[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; & { irm https://raw.githubusercontent.com/JuanManuelPM/Linux/main/launcher/windows.ps1 | iex }`
 - Linux: `bash <(curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/launcher/unix.sh)`
 - macOS: el mismo launcher Unix.
 
