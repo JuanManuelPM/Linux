@@ -12,6 +12,14 @@ Linux Portable tiene dos proyectos independientes:
 > [!IMPORTANT]
 > El perfil predeterminado es el único perfil de escritorio implementado actualmente. Las opciones Polybar, otros temas y combinaciones personalizadas se muestran como ideas de configuración, no como funciones instalables todavía.
 
+## Página visual e interactiva
+
+La página pública incluye un selector visual por capas, vistas conceptuales de i3/Polybar y un constructor que sólo habilita el comando cuando la combinación coincide con el perfil realmente implementado. Las opciones futuras se pueden explorar, pero no generan comandos falsos.
+
+- [Abrir la página interactiva](index.html)
+- [Ver la maqueta de escritorio](docs/images/default-desktop-concept.svg)
+- [Ver la maqueta conceptual de Polybar](docs/images/polybar-concept.svg)
+
 ## Vista previa del escritorio
 
 ![Maqueta conceptual de Linux Portable con i3, Kitty, Rofi y Firefox](docs/images/default-desktop-concept.svg)
