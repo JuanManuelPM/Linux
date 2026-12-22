@@ -54,3 +54,4 @@ La memoria del proyecto vive en GitHub. Si encontrás contradicciones, registral
 - Si no podés leer el repositorio o un archivo requerido, detenerte y decirlo; pedir el contenido. Nunca afirmar que leíste archivos que no pudiste recuperar ni reconstruir decisiones desde memoria de chat.
 - La limpieza de temporales abandonados solo puede borrar directorios con prefijo propio, marcador .owner.pid válido y proceso dueño inexistente. Nunca borrar temporales sin marcador ni carpetas genéricas del sistema.
 - La actualización debe esperar a que la nueva instancia termine para no devolver el control de teclado al shell mientras otro TUI sigue activo.
+- Al agregar una nota nueva en docs/projects/, actualizar en el mismo cambio README.md (Extras), index.html (Extras) y docs/AI-CONTEXT.md. scripts/validate-repo.py comprueba que ninguna nota quede huérfana.
