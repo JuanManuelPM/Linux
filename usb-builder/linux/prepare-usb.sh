@@ -38,7 +38,7 @@ mkdir -p "$WORK/mnt"; mount "$PART" "$WORK/mnt" || die "No pude montar la partic
 cleanup(){ sync; umount "$WORK/mnt" 2>/dev/null || true; }; trap cleanup EXIT
 mkdir -p "$WORK/mnt/ISO/Debian" "$WORK/mnt/DATA" "$WORK/mnt/SYSTEM" "$WORK/mnt/AI/models"
 SRC=""
-for p in "$PWD/$ISO" "$WORK/$ISO" "$WORK/mnt/ISO/Debian/$ISO"; do [[ -f "$p" ]] && SRC="$p" && break; done
+for p in "$PWD/$ISO" "$HOME/Downloads/$ISO" "$WORK/$ISO" "$WORK/mnt/ISO/Debian/$ISO"; do [[ -f "$p" ]] && SRC="$p" && break; done
 if [[ -z "$SRC" ]]; then SRC="$WORK/$ISO"; curl -fL "$ISO_URL" -o "$SRC"; fi
 curl -fL "$SUMS_URL" -o "$WORK/SHA512SUMS"
 EXPECTED="$(awk -v f="$ISO" '$2=="*"f || $2==f {print $1; exit}' "$WORK/SHA512SUMS")"
