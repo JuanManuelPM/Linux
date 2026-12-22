@@ -29,7 +29,7 @@ Estas funciones quedan en roadmap. No deben aparecer como acciones habilitadas s
 3. Go + Bubble Tea v2 + Lip Gloss v2 (elegido): un TUI nativo, testeable y multiplataforma; los lanzadores solo descargan, verifican, ejecutan y limpian. La app delega las operaciones a los scripts existentes.
 
 ## Diseño técnico
-- Go 1.24.2; Bubble Tea v2.0.2; Lip Gloss v2.0.2.
+- Go 1.25.0; Bubble Tea v2.0.2; Lip Gloss v2.0.2.
 - Builds sin CGO: Windows amd64, Linux amd64/arm64, macOS amd64/arm64.
 - GitHub Actions compila y publica binarios al crear tags v*.
 - Lanzadores descargan el último release y verifican SHA-256 antes de ejecutar.
