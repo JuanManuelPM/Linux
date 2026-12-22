@@ -250,3 +250,11 @@ Debian es la única distro soportada por Linux Setup hoy. Futuro: Ubuntu, Fedora
 ## Cierre obligatorio de cada sesión
 
 Leer memoria antes de empezar. Actualizar estado, decisiones, aprendizajes y pendientes junto con el código. Ejecutar pruebas y citar resultados exactos. Verificar enlaces, comandos y compatibilidad. Separar lo que está en rama, mergeado, publicado y probado. El siguiente agente no debe pedirle al usuario que reconstruya el contexto.
+
+### Pinning de scripts y TTY
+
+Los binarios release reciben dos variables por linker: version y sourceRef=GITHUB_SHA. USB Windows, USB Linux y install.sh se descargan desde raw.githubusercontent.com/<repo>/<sourceRef>/<path>. Así el script que se ejecuta corresponde al código exacto con el que se compiló el binario, incluso si main cambia después.
+
+Los scripts se guardan dentro del directorio temporal del ejecutable y se eliminan al volver al menú. El stdin/stdout/stderr se hereda para que Read-Host, read, sudo y las confirmaciones funcionen en la terminal original.
+
+El comando Unix usa bash <(curl -fsSL URL), no curl | bash: el pipe de stdin dejaría al TUI sin una terminal interactiva.
