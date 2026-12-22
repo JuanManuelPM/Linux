@@ -12,15 +12,17 @@ Los estados son conservadores. “Implementado” no significa “validado en ha
 - [ ] Ampliar CI: enlaces internos, rutas, shellcheck/PowerShell y seguridad estática.
 
 ## P1 · Terminal Launcher universal
-- [x] UI PowerShell inicial con banner, estado, barras e inventario.
+- [x] Prototipo PowerShell inicial con banner, estado, barras e inventario.
 - [ ] Menú de acciones y navegación por teclado.
-- [ ] Entradas Windows/Linux/macOS con acciones compatibles.
+- [ ] Un único punto de entrada lógico con adaptadores por shell/plataforma.
+- [ ] Entradas Windows/Linux/macOS y Android/Termux solo después de definir e implementar cada adaptador.
 - [ ] Interfaz coherente entre sistemas.
 - [ ] Acciones USB, setup, update, rice, IA y diagnóstico.
 - [ ] Permisos justo antes de la acción que los requiere.
 - [ ] Cancelación, logs, progreso real y recuperación de errores.
 - [ ] Fastfetch opcional y donut ASCII 3D opcional/desactivable.
 - [ ] Pruebas en terminales y shells objetivo.
+- [ ] Publicar el comando de descarga en README solo después de implementar y probar el Launcher.
 
 ## P1 · Actualizador de dotfiles
 - [ ] Manifiesto de archivos administrados.
@@ -42,7 +44,7 @@ Los estados son conservadores. “Implementado” no significa “validado en ha
 ## P2 · Instalación del sistema operativo
 - [x] Preparar USB reutilizable con Ventoy y Debian oficial.
 - [ ] Diseñar instalación guiada.
-- [ ] Distinguir instalar en esta PC vs preparar para otra PC.
+- [ ] Distinguir instalar en esta PC vs preparar otra PC.
 - [ ] Modo automático con comprobaciones fuertes y vista previa.
 - [ ] Dual boot solo con espacio no asignado real y Windows/EFI/BitLocker/hibernación comprobados.
 - [ ] Modo manual/avanzado con vista previa y confirmación.
@@ -70,15 +72,15 @@ Los estados son conservadores. “Implementado” no significa “validado en ha
 - [ ] Matriz de versiones, paquetes, servicios y pruebas.
 - [ ] No declarar soporte hasta completar cada adaptador.
 
-## P5 · Documentación y calidad visual
-- [x] Prompt corto de continuidad.
-- [x] Memoria canónica, decisiones, aprendizajes y roadmap.
-- [x] Instrucciones para agentes y Copilot.
-- [x] Rediseño inicial de landing: jerarquía, toggles separados y bloques copiables.
-- [x] Estándar común de notas para IAs.
-- [ ] Validar landing en navegador móvil y desktop reales.
-- [ ] Probar clipboard y fallback en navegadores objetivo.
-- [ ] Activar Pages y verificar deployment público.
+## P5 · Documentación y continuidad
+- [x] README minimalista con tres toggles principales: Comando, Prompt y Notas.
+- [x] Prompt universal con lectura obligatoria y cierre de sesión.
+- [x] Memoria separada en historial cronológico y notas permanentes.
+- [x] Índices de sesiones y notas temáticas.
+- [x] Primer registro de sesión con fecha, hora local, evidencia y pendientes.
+- [ ] Validar render del README en GitHub móvil y desktop.
+- [ ] Automatizar validación de enlaces y estructura de notas.
+- [ ] Validar el flujo de notas con más de una IA/herramienta.
+- [ ] Validar landing index.html en navegador y confirmar Pages activo.
 - [ ] Grabar GIF real del terminal cuando exista el menú.
 - [ ] Capturas propias de perfiles probados.
-- [ ] Verificar accesibilidad y tamaño de assets.

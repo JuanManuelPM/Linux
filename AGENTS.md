@@ -19,11 +19,18 @@ Antes de trabajar, leé: docs/AI-CONTEXT.md, docs/DECISIONS.md, docs/LEARNINGS.m
 - No presentes renders como capturas reales.
 - No ofrezcas opciones instalables sin código, configuración y pruebas.
 
+## Memoria de dos capas
+
+- **Historial:** cada sesión significativa agrega un archivo nuevo en docs/sessions/ con fecha y hora local; no sobrescribir sesiones anteriores.
+- **Notas permanentes:** conocimiento técnico y decisiones actuales por tema en docs/notes/ o en la nota canónica del proyecto.
+- El índice de sesiones es docs/sessions/README.md; el índice de notas es docs/notes/README.md.
+- Actualizá ambas capas cuando corresponda y evitá duplicar contenido. El historial enlaza notas permanentes; las notas permanentes no narran conversaciones.
+
 ## Estándar obligatorio para tomar notas
 
-Toda IA debe documentar con el mismo formato Markdown, sin excepciones:
+Toda nota debe incluir, cuando corresponda:
 
-1. **Fecha y área:** fecha ISO (YYYY-MM-DD) y proyecto afectado.
+1. **Fecha y área:** fecha ISO (YYYY-MM-DD), hora local si se conoce y proyecto afectado.
 2. **Estado:** usar solo IMPLEMENTADO, PROBADO, PENDIENTE, INVESTIGACIÓN o DESCARTADO.
 3. **Cambios:** rutas concretas y comportamiento modificado.
 4. **Evidencia:** comandos ejecutados y resultados exactos. Si no se ejecutó, escribir NO PROBADO.
@@ -31,17 +38,18 @@ Toda IA debe documentar con el mismo formato Markdown, sin excepciones:
 6. **Pendientes:** siguiente acción concreta.
 7. **Riesgos/compatibilidad:** solo sistemas y condiciones comprobados.
 
-Estilo: títulos descriptivos, listas breves, una idea por viñeta. Separar hechos de hipótesis y propuestas. No inventar métricas, resultados ni compatibilidad. La memoria central resume y enlaza a notas específicas; evitar duplicaciones. Nunca guardar secretos. Código y memoria deben entrar en el mismo commit.
+Estilo: títulos descriptivos, listas breves, una idea por viñeta. Separar hechos de hipótesis y propuestas. No inventar métricas, resultados ni compatibilidad. La memoria central resume y enlaza a notas específicas. Nunca guardar secretos. Código y memoria deben entrar en el mismo commit.
 
-## Al modificar código
+## Al modificar código o documentación
 
 1. Identificá alcance, dependencias y efectos secundarios.
 2. Revisá seguridad, compatibilidad, reejecución e interrupciones.
-3. Ejecutá pruebas disponibles y agregá pruebas del comportamiento nuevo.
+3. Ejecutá las pruebas disponibles y agregá pruebas del comportamiento nuevo.
 4. Actualizá nota del proyecto, roadmap y aprendizajes/decisiones pertinentes.
 5. Actualizá docs/AI-CONTEXT.md si cambió arquitectura, estado, comando o decisión.
-6. Verificá rutas, enlaces y comandos afectados.
-7. Informá qué cambió, qué se probó y qué no.
+6. Creá una nota de sesión al terminar una sesión significativa.
+7. Verificá rutas, enlaces y comandos afectados.
+8. Informá qué cambió, qué se probó y qué no.
 
 ## Cierre obligatorio
 

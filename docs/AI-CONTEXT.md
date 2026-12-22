@@ -4,16 +4,20 @@
 
 ## Propósito
 
-Crear un entorno Linux portable, repetible, seguro y personalizable, gestionado desde un repositorio público. La experiencia inicial debe ser tan simple que una persona sin conocimientos técnicos pueda elegir su sistema anfitrión, copiar un comando y responder las confirmaciones. La complejidad vive en la terminal y en las notas desplegables.
+Crear un entorno Linux portable, repetible, seguro y personalizable, gestionado desde un repositorio público. La experiencia pública debe ser mínima: un punto reservado para el comando del Launcher, un prompt universal y notas desplegables. La complejidad vive en la terminal y en la documentación temática.
+
+La memoria del proyecto se divide en dos capas:
+- **Historial de sesiones:** registro cronológico e inmutable de cada sesión significativa de IA en docs/sessions/.
+- **Notas permanentes:** conocimiento técnico y decisiones actuales organizadas por tema en docs/notes/ y docs/projects/.
 
 La IA que mantenga el proyecto debe leer esta memoria, detectar contradicciones y proteger decisiones anteriores. No debe asumir que una idea ya está implementada ni que una conversación nueva conserva contexto.
 
 ## Principios no negociables
 
-1. Minimalismo primero: la portada muestra solo lo necesario; lo demás va en Extras.
-2. Una entrada por sistema anfitrión: Windows, Linux y macOS requieren comandos propios por diferencias de shell/permisos. Después se busca un menú común.
+1. Minimalismo primero: la portada muestra solo Comando, Prompt y Notas.
+2. Un único punto de entrada lógico para el futuro Launcher; la sintaxis puede variar por shell/plataforma.
 3. Una sola fuente de verdad: no mantener scripts duplicados ni documentación contradictoria.
-4. Proyectos separados: USB, instalación/configuración del escritorio e IA local son productos distintos.
+4. Proyectos separados: USB, instalación/configuración del escritorio e IA local son módulos/proyectos distintos.
 5. Sin automatismos destructivos ocultos: mostrar modelo, capacidad, serial, particiones y montajes; nunca elegir un disco automáticamente.
 6. Revalidar identidad del destino justo antes de escribir y exigir confirmación inequívoca.
 7. Privilegios mínimos: elevar solo para la operación que lo requiera.
@@ -37,25 +41,20 @@ La IA que mantenga el proyecto debe leer esta memoria, detectar contradicciones 
 
 No mezclar el proyecto Prometeo ni otros proyectos personales con este repositorio.
 
-## Experiencia pública deseada
+## Experiencia pública · README
 
-La primera pantalla debe mostrar:
-1. Nombre y propósito en una línea.
-2. Preparar pendrive con comandos separados por Windows y Linux. macOS debe decir que el flasheo automatizado no está soportado.
-3. Instalar Debian normalmente desde el pendrive.
-4. Configurar un Debian existente con el comando de Linux Setup.
-5. Un solo bloque Extras con toggles anidados para proyectos, notas, referencias, decisiones y pendientes.
-6. Un prompt corto para que otra IA lea este contexto.
+README.md contiene solo tres bloques principales:
+1. **Comando para descargar la aplicación de terminal:** reservado al futuro Launcher. Mientras no exista un entrypoint universal implementado y probado, mostrar claramente que no está disponible. No reemplazarlo con comandos de USB o Setup.
+2. **Prompt para continuar:** prompt universal copiable que ordena leer la memoria y registrar la siguiente sesión.
+3. **Notas:** toggles anidados que separan historial cronológico de conocimiento permanente.
 
-README es una guía breve para principiantes. index.html es la página interactiva y debe mantener separación visual clara entre comandos, prompts y toggles de Extras. Los bloques copiables deben tener botón visible y fallback. No poner opciones técnicas ni una lista de pendientes en la portada.
+GitHub README admite Markdown y details/summary, pero no CSS/JavaScript arbitrario. Mantener una columna y jerarquía legible en móvil.
 
 ## Comandos públicos actuales
 
-No cambiar estos comandos sin actualizar README, index.html, documentación y pruebas.
+Los siguientes comandos siguen existiendo para sus módulos especializados. No son el comando del Launcher y no deben presentarse como tal.
 
 ### Windows · USB Preparer
-
-Abrir PowerShell y ejecutar:
 
     [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; irm https://raw.githubusercontent.com/JuanManuelPM/Linux/main/usb-preparer/windows/start.ps1 | iex
 
@@ -69,7 +68,7 @@ El script admite APT, DNF, Pacman y Zypper para dependencias. El flujo requiere 
 
 ### macOS
 
-No existe preparador de flasheo automatizado. No presentar el script Linux como compatible con macOS. Una herramienta gráfica externa puede usarse manualmente, pero no forma parte del flujo automatizado.
+No existe preparador de flasheo automatizado. No presentar el script Linux como compatible con macOS.
 
 ### Debian 13 · Linux Setup
 
@@ -79,70 +78,47 @@ Se ejecuta después de instalar Debian 13, desde el usuario normal con sudo. Com
 
 **Importante:** install.sh todavía no es un gestor declarativo completo de dotfiles. No tiene manifiesto de propiedad, diff, rollback transaccional ni limpieza segura de componentes retirados.
 
-## USB Preparer
-
-- Ventoy, no flasheo raw de la ISO, para guardar varias imágenes y reutilizar el USB.
-- Resolver Debian Stable DVD-1 amd64 desde el directorio oficial; no hardcodear versión puntual.
-- Verificar firma OpenPGP de SHA512SUMS antes de confiar en SHA-512 de ISO.
-- Verificar paquete Ventoy con checksum del release.
-- Reutilizar ISO verificada desde caché local/USB y comprobarla antes de usar.
-- Instalar Ventoy por primera vez es destructivo. Actualizar Ventoy existente debe preservar datos.
-- Mostrar modelo, capacidad, serial, bus, particiones, volúmenes y montajes.
-- No reducir NTFS, particionar discos internos ni instalar Debian en el disco de la PC.
-- DVD-1 permite una instalación base más útil sin red; paquetes/actualizaciones fuera del medio requieren Internet.
-
-Pendientes: pruebas físicas Windows/Linux; escenarios con varios discos, serial ausente, USB con datos, Ventoy existente, desconexión y hash incorrecto; revalidación Linux; macOS sin soporte de flasheo.
-
-Ver docs/projects/USB-PREPARER.md y usb-preparer/ para la implementación.
-
-## Instalación del sistema operativo
-
-Preparar USB no es instalar Debian. Hoy el usuario arranca Ventoy e instala Debian normalmente. La instalación automatizada futura puede tener modo guiado, automático con comprobaciones fuertes y modo manual. No reducir ni borrar particiones por inferencia. Disk 0, /dev/sda, etiquetas de volumen o espacio libre dentro de NTFS no identifican por sí solos un destino seguro.
-
-## Linux Setup y desktop
-
-### Perfil real actual
-
-- Debian 13.
-- i3wm sobre X11.
-- i3bar + i3status.
-- Rofi.
-- Kitty.
-- Picom.
-- Firefox ESR.
-
-i3 es tiling: organiza ventanas en contenedores y workspaces. No simular controles de minimizar/maximizar/cerrar de un escritorio tradicional.
-
-### Personalización futura
-
-Perfiles: Balanced/default, Ultra-light, Familiar/Windows-like y Custom. Cada preset requiere previews reales, componentes exactos, impacto/compatibilidad y qué instalará/retirará. Debe poder editarse antes de generar plan. No ofrecer combinaciones sin dotfiles, dependencias y pruebas.
-
-### Actualizador declarativo deseado
-
-Descargar manifiesto y archivos versionados; detectar sistema/versión/usuario; comparar estado; mostrar diff; respaldar archivos administrados; instalar atómicamente; retirar solo archivos registrados como propiedad del proyecto; validar; rollback; registrar resultado. Nunca borrar ~/.config entero ni carpetas por coincidencia de nombre.
-
-Ver docs/projects/DESKTOP.md.
-
 ## Terminal Launcher
 
-La UI PowerShell actual muestra banner, host/CPU/memoria y discos. No existe menú universal. El menú futuro debe detectar host, mostrar solo acciones compatibles, pedir permisos justo antes de necesitarlos y no descargar modelos ni flashear discos al abrirlo. Ver docs/TERMINAL-DESIGN.md.
+La UI PowerShell actual muestra banner, host/CPU/memoria y discos. No existe menú universal ni comando de descarga. El objetivo es un único punto de entrada lógico que detecte la plataforma y abra un menú de módulos compatibles. La implementación debe definir adaptadores por shell/plataforma sin duplicar la experiencia.
+
+No declarar soporte Android/Termux, Linux o macOS para el Launcher hasta tener implementación y pruebas en cada entorno. Ver docs/notes/TERMINAL.md y docs/TERMINAL-DESIGN.md.
+
+## Debian, desktop e i3
+
+- Debian 13 es la única distribución objetivo del Linux Setup actual.
+- Perfil base: i3wm sobre X11, i3bar+i3status, Rofi, Kitty, Picom y Firefox ESR.
+- Polybar no forma parte del perfil instalado actual.
+- Los presets Balanced, Ultra-light, Familiar/Windows-like y Custom siguen pendientes.
+- El actualizador declarativo requiere manifiesto de propiedad, diff, backup, instalación atómica y rollback.
+
+Ver docs/notes/DEBIAN.md, docs/notes/I3-RICE.md y docs/projects/DESKTOP.md.
+
+## USB Preparer
+
+Ventoy + Debian Stable DVD-1 amd64. Verifica firma OpenPGP de SHA512SUMS antes de confiar en SHA-512 de ISO y verifica checksum de Ventoy. Windows/Linux implementados; falta prueba física. macOS no soportado para flasheo automatizado.
+
+Ver docs/projects/USB-PREPARER.md, usb-preparer/ARCHITECTURE.md y usb-preparer/SAFETY-MODEL.md.
 
 ## IA local autónoma y segura
 
-Estado: planificación. No descargar modelos en la instalación base. Objetivos: inventario hardware, selección de modelos por RAM/VRAM/licencia/tamaño/latencia, llama.cpp/GGUF, router determinista, RAG local, documentos Markdown/Obsidian y memoria editable. El modelo no es una política de seguridad: separar planner, policy gate y executor; allowlist tipada, usuario sin privilegios, sandbox, red desactivada por defecto en modo offline, aprobación humana, límites de recursos y logs sin secretos. Ver docs/projects/LOCAL-AI.md.
+Estado: planificación. No descargar modelos en la instalación base. Evaluar llama.cpp/GGUF, router determinista, RAG, Markdown/Obsidian y memoria editable. Separar planner, policy gate y executor; allowlist tipada, sandbox, privilegios mínimos, red explícita y aprobación humana para acciones sensibles.
 
-## Multi-distro
+Ver docs/projects/LOCAL-AI.md.
 
-Debian es la primera y única distro soportada por Linux Setup hoy. Ubuntu/Fedora/Arch requieren adaptadores separados y pruebas propias.
+## Memoria y continuidad entre chats
 
-## README y GitHub
-
-README breve con comandos por sistema y pasos esenciales. index.html es la página interactiva. Extras usa details/summary con separación visual, enlaces agrupados y bloques copiables. GitHub README no admite CSS/JS arbitrario. No usar columnas para instrucciones críticas en móvil. GIF solo si muestra una función real.
+- Prompt único: AI-PROMPT.md.
+- Reglas para agentes: AGENTS.md.
+- Historial cronológico: docs/sessions/README.md y un archivo por sesión significativa.
+- Notas permanentes: docs/notes/README.md y archivos temáticos; las notas de proyectos siguen en docs/projects/.
+- Código, documentación y registro de sesión deben quedar en el mismo commit.
+- No inventar horas de inicio/cierre: registrar hora local cuando esté disponible y marcar los datos desconocidos como no registrados.
 
 ## Archivos clave
 
-README.md, index.html, AI-PROMPT.md, AGENTS.md, .github/copilot-instructions.md, docs/AI-CONTEXT.md, docs/DECISIONS.md, docs/LEARNINGS.md, docs/ROADMAP.md, docs/projects/, usb-preparer/, install.sh, config/i3/ y ui/powershell/.
+README.md, AI-PROMPT.md, AGENTS.md, docs/AI-CONTEXT.md, docs/DECISIONS.md, docs/LEARNINGS.md, docs/ROADMAP.md, docs/notes/, docs/sessions/, docs/projects/, usb-preparer/, install.sh y ui/powershell/.
 
 ## Cierre obligatorio de cada sesión
 
-Actualizar estado y pendientes; registrar decisiones/aprendizajes; actualizar comandos/rutas si cambian; ejecutar pruebas; comprobar enlaces; dejar commit y limitaciones. Seguir el estándar de notas de AGENTS.md. El siguiente agente debe continuar desde estos archivos, no pedirle al usuario que reconstruya la historia.
+Actualizar estado y pendientes; registrar decisiones/aprendizajes; actualizar notas permanentes afectadas; crear una nota de sesión; ejecutar pruebas; comprobar enlaces; dejar commit y limitaciones. El siguiente agente debe continuar desde estos archivos, no pedir al usuario que reconstruya la historia.

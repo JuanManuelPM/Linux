@@ -1,99 +1,160 @@
 # Linux Portable
 
-<sub>DEBIAN 13 · USB PREPARER · i3 DESKTOP · LOCAL AI (PLANNED)</sub>
-
-**Prepará un USB, instalá Debian y configurá tu escritorio.**
-
-[![CI](https://github.com/JuanManuelPM/Linux/actions/workflows/ci.yml/badge.svg)](https://github.com/JuanManuelPM/Linux/actions/workflows/ci.yml)
-
-## 1. Preparar el pendrive
-
-Elegí el sistema operativo de la computadora desde la que vas a preparar el USB.
-
-<details open>
-<summary><strong>Windows 10 / 11</strong></summary>
-
-Abrí PowerShell y pegá este único comando:
-
-```powershell
-[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; irm https://raw.githubusercontent.com/JuanManuelPM/Linux/main/usb-preparer/windows/start.ps1 | iex
-```
-
-El preparador solicita permisos de administrador cuando los necesita, verifica Debian y Ventoy, muestra los discos y pide confirmar el pendrive por número de serie.
-
-</details>
-
-<details>
-<summary><strong>Linux</strong></summary>
-
-Abrí una terminal y pegá:
-
-```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/usb-preparer/linux/prepare.sh)
-```
-
-Compatible con flujos de dependencias APT, DNF, Pacman y Zypper.
-
-</details>
-
-<details>
-<summary><strong>macOS</strong></summary>
-
-El flasheo automatizado desde macOS todavía no está implementado. No ejecutes el script de Linux en macOS.
-
-</details>
-
-> **Importante:** la primera instalación de Ventoy borra el pendrive seleccionado. Revisá modelo, capacidad y serial. El preparador actual no instala Debian ni modifica discos internos.
-
-## 2. Instalar Debian
-
-Arrancá la PC desde el USB y realizá la instalación normal de Debian. El proyecto todavía no automatiza el particionado ni la instalación en discos internos.
-
-## 3. Configurar Debian
-
-En Debian 13, abrí una terminal con tu usuario normal y permisos sudo:
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/install.sh -o linux-portable-install.sh && less linux-portable-install.sh && bash linux-portable-install.sh
-```
-
-Instala el perfil inicial i3 y herramientas de escritorio. No formatea discos ni instala modelos de IA.
+<sub>UN SOLO PUNTO DE ENTRADA · TERMINAL · NOTAS VIVAS</sub>
 
 ---
 
 <details>
-<summary><strong>Extras · proyectos, notas, personalización y próximos pasos</strong></summary>
+<summary><strong>01 · COMANDO PARA DESCARGAR LA APLICACIÓN DE TERMINAL</strong></summary>
 
-- [Código de la página interactiva (requiere activar Pages)](index.html) · [Cómo publicarla](docs/PUBLISHING.md)
-- [Prompt corto para iniciar otro chat con una IA](AI-PROMPT.md)
-- [Contexto completo y memoria canónica](docs/AI-CONTEXT.md)
-- [Decisiones del proyecto](docs/DECISIONS.md)
-- [Errores y aprendizajes que no se deben repetir](docs/LEARNINGS.md)
-- [Roadmap y pendientes](docs/ROADMAP.md)
-- [Diseño de la terminal](docs/TERMINAL-DESIGN.md)
-- [USB Preparer](docs/projects/USB-PREPARER.md)
-- [Linux Setup y perfiles de escritorio](docs/projects/DESKTOP.md)
-- [IA local autónoma y segura](docs/projects/LOCAL-AI.md)
-- [Arquitectura y seguridad del USB](usb-preparer/ARCHITECTURE.md) · [modelo de seguridad](usb-preparer/SAFETY-MODEL.md)
+<blockquote>
+<strong>EN DESARROLLO · TODAVÍA NO DISPONIBLE</strong>
 
-### Estado real
+El Launcher universal todavía no tiene un comando de descarga funcional. Este espacio queda reservado para el único punto de entrada de la aplicación.
 
-| Módulo | Estado |
-|---|---|
-| USB Windows | Implementado; falta prueba física |
-| USB Linux | Implementado; falta prueba física |
-| USB macOS | No implementado |
-| Debian 13 + i3 base | Implementado; falta prueba en hardware |
-| Terminal universal con menú | Pendiente |
-| Actualizador declarativo de dotfiles | Pendiente |
-| Presets visuales editables | Pendiente |
-| IA local / RAG | Planificación |
-| Ubuntu / Fedora / Arch | Futuro |
+No uses los comandos de USB Preparer ni Linux Setup como reemplazo: son herramientas separadas y no abren el Launcher. Tampoco se declara soporte de Android/Termux hasta que exista una implementación probada.
+</blockquote>
 
-**Regla para cualquier IA:** antes de modificar el repositorio, leer [AGENTS.md](AGENTS.md) y [docs/AI-CONTEXT.md](docs/AI-CONTEXT.md). La memoria vive en GitHub, no en el chat.
+Cuando el Launcher esté implementado, acá va a aparecer el comando de entrada y sus instrucciones mínimas.
+
+</details>
+
+<br>
+
+<details>
+<summary><strong>02 · PROMPT PARA CONTINUAR Y MEJORAR LAS NOTAS</strong></summary>
+
+Copiá este prompt completo al abrir un chat nuevo. La IA debe leer el estado actual del repositorio antes de tocar nada y dejar registro para la siguiente sesión.
+
+```text
+Vas a continuar el trabajo en JuanManuelPM/Linux.
+
+PRIMERO, LEÉ EL REPOSITORIO VIVO:
+- https://raw.githubusercontent.com/JuanManuelPM/Linux/main/AGENTS.md
+- https://raw.githubusercontent.com/JuanManuelPM/Linux/main/docs/AI-CONTEXT.md
+- https://raw.githubusercontent.com/JuanManuelPM/Linux/main/AI-PROMPT.md
+- https://raw.githubusercontent.com/JuanManuelPM/Linux/main/docs/DECISIONS.md
+- https://raw.githubusercontent.com/JuanManuelPM/Linux/main/docs/LEARNINGS.md
+- https://raw.githubusercontent.com/JuanManuelPM/Linux/main/docs/ROADMAP.md
+- https://raw.githubusercontent.com/JuanManuelPM/Linux/main/docs/sessions/README.md
+- La nota permanente y la nota de sesión más recientes del área afectada.
+
+Después inspeccioná el código real, el historial reciente y el estado de GitHub. No confíes en recuerdos, resúmenes de chat ni documentación vieja si contradicen el código.
+
+MEMORIA EN DOS CAPAS:
+1. HISTORIAL: al terminar cada sesión significativa, creá una nota nueva en docs/sessions/ con fecha y hora local (America/Argentina/Buenos_Aires). Registrá objetivo, resumen, archivos, decisiones, evidencia exacta, pruebas no ejecutadas, pendientes, riesgos y commit. No reescribas sesiones anteriores.
+2. NOTAS PERMANENTES: actualizá docs/notes/ o la nota canónica del proyecto cuando aparezca conocimiento reutilizable. Organizá por tema (por ejemplo Terminal, Debian, i3/Rice, USB e IA local). Estas notas describen cómo funciona algo y sus decisiones actuales, no la cronología de una conversación.
+
+REGLAS:
+- Seguí AGENTS.md. Usá solo los estados IMPLEMENTADO, PROBADO, PENDIENTE, INVESTIGACIÓN o DESCARTADO.
+- Separá hechos, decisiones, hipótesis y propuestas.
+- Inspeccioná antes de cambiar; no dupliques funciones ni documentación.
+- Priorizá cambios mínimos, seguros, reversibles y verificables.
+- No inventes comandos, soporte, resultados, horarios ni compatibilidad.
+- No ejecutes operaciones destructivas ni modifiques discos/dotfiles sin las confirmaciones y protecciones definidas.
+- Ejecutá las pruebas disponibles. Si no se ejecutaron, escribí NO PROBADO.
+- Actualizá en el mismo cambio la memoria central, la nota de proyecto, decisiones/aprendizajes/roadmap que correspondan y el registro de sesión.
+- Al cerrar, dejá un commit y un resumen corto con SHA, cambios, pruebas reales y pendientes.
+
+La memoria durable vive en GitHub. No me hagas reconstruir el contexto a mano.
+```
+
+[Prompt universal completo](AI-PROMPT.md) · [Reglas para agentes](AGENTS.md)
+
+</details>
+
+<br>
+
+<details>
+<summary><strong>03 · NOTAS</strong></summary>
+
+<sub>CONOCIMIENTO PERMANENTE Y REGISTRO CRONOLÓGICO · DOS CAPAS, SIN MEZCLARLAS</sub>
+
+<details>
+<summary><strong>01 · Historial de sesiones</strong><br><sub>Qué hizo cada IA, cuándo, por qué y qué dejó pendiente</sub></summary>
+
+Cada sesión significativa tiene su propio archivo. Los registros son cronológicos e inmutables: una sesión nueva agrega una nota, no reescribe las anteriores.
+
+- [Índice del historial](docs/sessions/README.md)
+- [Sesión: estructura inicial de memoria y README · 2026-12-22](docs/sessions/2026-12-22-1850-readme-and-memory.md)
+
+</details>
+
+<br>
+
+<details>
+<summary><strong>02 · Terminal y Launcher</strong><br><sub>Interfaz, tecnologías, arquitectura y comandos</sub></summary>
+
+- [Nota permanente: Terminal](docs/notes/TERMINAL.md)
+- [Diseño detallado de terminal](docs/TERMINAL-DESIGN.md)
+
+Estado actual: existe un prototipo de presentación en PowerShell. El menú universal y el comando único todavía están pendientes.
+
+</details>
+
+<br>
+
+<details>
+<summary><strong>03 · Debian y Linux Setup</strong><br><sub>Distribución base, instalación y paquetes</sub></summary>
+
+- [Nota permanente: Debian](docs/notes/DEBIAN.md)
+- [Proyecto Linux Setup y desktop](docs/projects/DESKTOP.md)
+
+Debian 13 es la única distribución objetivo del setup actual. El instalador configura un perfil i3 inicial; no es todavía un actualizador declarativo.
+
+</details>
+
+<br>
+
+<details>
+<summary><strong>04 · i3 y Rice</strong><br><sub>Window manager, barra, launcher y personalización</sub></summary>
+
+- [Nota permanente: i3 / Rice](docs/notes/I3-RICE.md)
+- [Perfiles y criterios de desktop](docs/projects/DESKTOP.md)
+
+El perfil base documentado usa i3 sobre X11. Los presets visuales y el selector editable siguen pendientes.
+
+</details>
+
+<br>
+
+<details>
+<summary><strong>05 · USB Preparer</strong><br><sub>Ventoy, ISO Debian y seguridad de discos</sub></summary>
+
+- [Nota del proyecto USB Preparer](docs/projects/USB-PREPARER.md)
+- [Guía técnica](usb-preparer/README.md)
+- [Modelo de seguridad](usb-preparer/SAFETY-MODEL.md)
+
+Es un módulo independiente, no el producto principal ni el Launcher.
+
+</details>
+
+<br>
+
+<details>
+<summary><strong>06 · IA local</strong><br><sub>Modelos, RAG, memoria y ejecución segura</sub></summary>
+
+- [Nota del proyecto IA local](docs/projects/LOCAL-AI.md)
+
+Estado: planificación. No existe todavía un agente local instalable.
+
+</details>
+
+<br>
+
+<details>
+<summary><strong>07 · Decisiones, aprendizajes y roadmap</strong><br><sub>Reglas compartidas y trabajo pendiente</sub></summary>
+
+- [Contexto canónico](docs/AI-CONTEXT.md)
+- [Decisiones](docs/DECISIONS.md)
+- [Aprendizajes](docs/LEARNINGS.md)
+- [Roadmap](docs/ROADMAP.md)
+- [Índice de notas permanentes](docs/notes/README.md)
+
+</details>
 
 </details>
 
 ---
 
-[Repositorio JuanManuelPM/Linux](https://github.com/JuanManuelPM/Linux)
+[Repositorio en GitHub](https://github.com/JuanManuelPM/Linux)

@@ -1,45 +1,72 @@
 # Prompt universal · JuanManuelPM/Linux
 
-Copiá el bloque completo al iniciar una sesión nueva de trabajo con cualquier IA.
+Este es el punto de entrada para cualquier IA que continúe el repositorio. Copiá el bloque completo al iniciar un chat nuevo.
 
 ```text
-Vas a mantener y desarrollar JuanManuelPM/Linux. Antes de sugerir o cambiar algo, leé obligatoriamente el contexto vivo: https://raw.githubusercontent.com/JuanManuelPM/Linux/main/docs/AI-CONTEXT.md y las reglas: https://raw.githubusercontent.com/JuanManuelPM/Linux/main/AGENTS.md. Después consultá decisiones, aprendizajes, roadmap y la nota del proyecto afectado. Inspeccioná el código real y el historial: no confíes en recuerdos, README ni respuestas anteriores. Respetá decisiones vigentes, distinguí lo implementado de lo pendiente, no dupliques ni simplifiques destruyendo funciones, priorizá minimalismo y seguridad, probá los cambios y actualizá la memoria del repositorio en el mismo commit. Si mi pedido contradice algo anterior, señalalo y defendé la solución más segura con evidencia. Nunca declares probado algo que no ejecutaste.
+Vas a continuar el trabajo en JuanManuelPM/Linux.
 
-PROTOCOLO DE DOCUMENTACIÓN OBLIGATORIO
-Antes de terminar una tarea, actualizá la nota del proyecto, el roadmap y los aprendizajes/decisiones que correspondan. La memoria canónica debe reflejar el estado real. Código y documentación deben entrar en el mismo commit.
+LECTURA OBLIGATORIA ANTES DE OPINAR O CAMBIAR:
+1. https://raw.githubusercontent.com/JuanManuelPM/Linux/main/AGENTS.md
+2. https://raw.githubusercontent.com/JuanManuelPM/Linux/main/docs/AI-CONTEXT.md
+3. https://raw.githubusercontent.com/JuanManuelPM/Linux/main/docs/DECISIONS.md
+4. https://raw.githubusercontent.com/JuanManuelPM/Linux/main/docs/LEARNINGS.md
+5. https://raw.githubusercontent.com/JuanManuelPM/Linux/main/docs/ROADMAP.md
+6. https://raw.githubusercontent.com/JuanManuelPM/Linux/main/docs/sessions/README.md
+7. AI-PROMPT.md, la nota permanente y la nota de sesión más recientes del área afectada.
 
-FORMATO ÚNICO PARA TOMAR NOTAS
-Usá Markdown simple, títulos descriptivos y listas cortas. No escribas párrafos de conversación ni resúmenes vagos. Cada nota debe incluir:
-- Fecha (YYYY-MM-DD) y proyecto/área.
-- Estado explícito: IMPLEMENTADO, PROBADO, PENDIENTE, INVESTIGACIÓN o DESCARTADO.
-- Qué cambió: archivos/rutas concretas.
-- Evidencia: comandos ejecutados y resultado exacto; si no se ejecutó, escribir NO PROBADO.
+Inspeccioná el código real y el historial reciente. Revalidá la rama y el commit actual. No confíes en recuerdos, respuestas de otros chats ni notas antiguas si contradicen el estado real.
+
+MEMORIA EN DOS CAPAS
+
+A. HISTORIAL DE SESIONES
+- Al terminar cada sesión significativa, creá un archivo nuevo en docs/sessions/.
+- Nombre: YYYY-MM-DD-HHMM-area.md usando hora local America/Argentina/Buenos_Aires.
+- Registrá inicio/cierre si se conocen; si no, no inventes el dato.
+- Incluí objetivo, resumen, estado, archivos, decisiones, evidencia exacta, pruebas no ejecutadas, pendientes, riesgos y SHA del commit.
+- Una nota representa una sesión de trabajo de una IA. No sobrescribas ni fusiones sesiones anteriores.
+- Actualizá el índice docs/sessions/README.md.
+
+B. NOTAS PERMANENTES
+- Guardá conocimiento reutilizable en docs/notes/ o en la nota canónica del proyecto.
+- Organizá por tema: Terminal, Debian, i3/Rice, USB, IA local y otros que realmente existan.
+- Documentá funcionamiento actual, tecnologías confirmadas, decisiones, límites y procedimientos.
+- No pongas cronología de chats en las notas permanentes.
+- No dupliques contenido: usá enlaces a documentos canónicos.
+- Cuando una decisión cambie, actualizá la nota temática y docs/AI-CONTEXT.md.
+
+PROTOCOLO DE TRABAJO
+- Seguí AGENTS.md sin excepciones.
+- Separá IMPLEMENTADO, PROBADO, PENDIENTE, INVESTIGACIÓN y DESCARTADO.
+- Conservá decisiones previas; si hay conflicto, explicalo y defendé la alternativa más segura con evidencia.
+- No dupliques instaladores, funciones ni documentación.
+- Priorizá minimalismo, privilegios mínimos, idempotencia, reversibilidad y seguridad.
+- No inventes comandos, librerías, soporte, resultados, fechas ni compatibilidad.
+- No presentes una idea, wireframe o referencia como función implementada.
+- No ejecutes escrituras destructivas ni modifiques discos/dotfiles sin las confirmaciones requeridas.
+- Ejecutá las pruebas disponibles y anotá el resultado exacto. Si no se ejecutó, escribí NO PROBADO.
+- Código, notas, contexto y registro de sesión deben quedar juntos en el mismo commit.
+- Al finalizar, informá SHA, cambios, pruebas reales, limitaciones y siguiente acción concreta.
+
+FORMATO DE CADA NOTA
+- Fecha y hora local (si se conoce) + área.
+- Estado: IMPLEMENTADO, PROBADO, PENDIENTE, INVESTIGACIÓN o DESCARTADO.
+- Cambios: rutas concretas.
+- Evidencia: comandos ejecutados y resultados exactos, o NO PROBADO.
 - Decisiones: motivo, alternativas descartadas y consecuencias.
-- Pendientes: siguiente acción concreta, sin presentar ideas como funciones existentes.
-- Riesgos/compatibilidad: sistemas y condiciones realmente cubiertos.
+- Pendientes: acciones concretas.
+- Riesgos/compatibilidad: solo condiciones verificadas.
 
-REGLAS DE ESCRITURA
-1. Una idea por viñeta; frases breves y verificables.
-2. Diferenciá hechos, decisiones, hipótesis y propuestas.
-3. No inventes porcentajes, resultados, compatibilidad, enlaces ni fechas.
-4. No dupliques información: la memoria central resume y enlaza a la nota específica.
-5. Al cambiar un estado, actualizá todas las referencias afectadas en el mismo commit.
-6. Conservá decisiones anteriores; si hay conflicto, documentá evidencia y resolución.
-7. No guardes secretos, tokens, contraseñas ni datos personales sensibles.
-
-Repositorio: https://github.com/JuanManuelPM/Linux
-La memoria durable vive en GitHub, no en el historial del chat.
+La memoria durable vive en GitHub. No me pidas reconstruir el contexto manualmente.
 ```
 
-## Qué debe producir una IA al terminar
+## Cierre de sesión
 
-- Código y documentación actualizados en el mismo commit.
-- Nota del proyecto con estado, archivos y evidencia.
-- Roadmap actualizado sin convertir ideas en funciones implementadas.
-- Aprendizajes y decisiones registrados cuando corresponda.
-- Lista breve de pruebas ejecutadas y no ejecutadas.
-- SHA y enlace del commit.
+Antes de terminar:
+- Creá el registro cronológico de la sesión.
+- Actualizá las notas permanentes afectadas.
+- Actualizá contexto, roadmap, decisiones y aprendizajes cuando corresponda.
+- Revisá enlaces y pruebas documentales.
+- Hacé un commit que incluya código y memoria.
+- Dejá el SHA y un resumen verificable.
 
-La IA debe usar el formato canónico de notas descrito en [docs/projects/WEB-EXPERIENCE.md](docs/projects/WEB-EXPERIENCE.md). Las instrucciones también están en [AGENTS.md](AGENTS.md) y [.github/copilot-instructions.md](.github/copilot-instructions.md).
-
-Repositorio: https://github.com/JuanManuelPM/Linux
+Documentos relacionados: [AGENTS.md](AGENTS.md) · [Contexto canónico](docs/AI-CONTEXT.md) · [Historial de sesiones](docs/sessions/README.md) · [Notas permanentes](docs/notes/README.md)
