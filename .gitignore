@@ -1,0 +1,9 @@
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+.env
+.env.*
+AI/models/
+DATA/
+linux-portable-install.sh
