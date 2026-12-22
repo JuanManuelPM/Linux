@@ -41,3 +41,11 @@ Un porcentaje solo aparece si el proceso informa progreso medible. Si no hay est
 ## L-013 · Los prompts también necesitan un estándar de notas
 Un prompt que solo pide "actualizar memoria" produce formatos inconsistentes entre IAs. Incluir reglas concretas de estructura, estados, evidencia, decisiones y pendientes tanto en el prompt universal como en AGENTS.md. La obediencia de una IA externa no se puede garantizar; la documentación y las pruebas del repositorio sí se pueden revisar.
 **Fecha:** 2026-12-22.
+
+## L-014 · No presentar un módulo como si fuera el producto completo
+Un README que destaca USB Preparer como acción principal contradice la arquitectura deseada del Launcher. El README debe mostrar un solo punto reservado para el futuro comando universal; los comandos específicos de USB y Setup quedan en su documentación temática.
+**Fecha:** 2026-12-22.
+
+## L-015 · La cronología y el conocimiento permanente son memorias distintas
+Las notas de sesión responden qué pasó y cuándo. Las notas permanentes responden cómo funciona actualmente cada área. Mezclarlas hace que los chats nuevos deban reconstruir decisiones y que las notas técnicas se vuelvan cronologías difíciles de mantener.
+**Fecha:** 2026-12-22.
