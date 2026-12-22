@@ -16,9 +16,8 @@ En la rama feat/temporary-terminal-launcher:
 - cmd/linux-portable/ contiene el TUI, menú, donut ASCII y actualización.
 - internal/platform/ limita acciones por host y mapea assets.
 - launcher/windows.ps1 y launcher/unix.sh crean directorio temporal único, descargan el binario y checksums.txt, verifican SHA-256, ejecutan y limpian.
-- .github/workflows/release.yml compila Windows amd64, Linux amd64/arm64 y macOS amd64/arm64 al crear tags v*.
+- .github/workflows/release.yml compila Windows amd64/arm64? No: Windows amd64, Linux amd64/arm64 y macOS amd64/arm64.
 - Cada binario incorpora sourceRef=GITHUB_SHA y delega scripts del mismo commit inmutable.
-- Los scripts se descargan a un temporal junto al ejecutable y se ejecutan con stdin/stdout/stderr heredados.
 - La app delega USB en usb-preparer/ y setup en install.sh.
 - El menú solo habilita USB Windows/Linux, guía Debian, Setup Debian 13, Update, Notes y Exit.
 - El auto-updater compara la versión, muestra fecha de publicación, descarga el binario de release con barra Pac-Man basada en bytes reales, verifica checksum y lanza un nuevo proceso desde otra carpeta temporal.
@@ -35,7 +34,19 @@ En la rama feat/temporary-terminal-launcher:
 - Terminal estrecha: esconder donut y priorizar menú; no depender de Nerd Fonts.
 - No inventar porcentajes; solo spinner/etapa si no existe progreso medible.
 
-La vista docs/images/terminal-preview.svg es un concepto visual de la app, no una captura real.
+## Preview web y paridad
+
+La preview navegable vive en `preview/index.html`. Su función es acelerar la iteración visual desde móvil y desktop, no reemplazar el TUI Go.
+
+- Reproduce los colores y la jerarquía de Lip Gloss.
+- El menú se basa en `internal/platform.MenuItems`; si cambia Go, actualizar la preview en el mismo PR.
+- Desktop muestra layout amplio; celular horizontal y vertical pasan a modo compacto.
+- La preview acepta teclado y touch para mover selección y abrir acciones simuladas.
+- Android es únicamente un diseño exploratorio; no existe build Android/Termux soportado.
+- La preview nunca ejecuta scripts, toca discos ni afirma que una acción se realizó.
+- Es un render HTML de una cuadrícula tipográfica, no una captura de una terminal real. La validación final requiere ejecutar el binario en los emuladores anfitriones reales.
+
+Ver [WEB-PREVIEW.md](WEB-PREVIEW.md) y [AI-VISUAL-RULES.md](AI-VISUAL-RULES.md).
 
 ## Referencias de calidad
 
@@ -43,8 +54,9 @@ La vista docs/images/terminal-preview.svg es un concepto visual de la app, no un
 - donut.c: referencia de toroide ASCII 3D. https://github.com/arkorty/donut.c
 - Bubble Tea: framework TUI y ejemplos. https://github.com/charmbracelet/bubbletea
 - Lip Gloss: layout, color y bordes. https://github.com/charmbracelet/lipgloss
-- Bubble Tea v2 tutorial/API: https://github.com/charmbracelet/bubbletea
-- README visual examples: https://github.com/agnezi/awesome-readme-examples
+- Awesome README examples: https://github.com/agnezi/awesome-readme-examples
+
+La preview web no debe presentarse como captura real. Las capturas reales deben incluir versión, host y procedencia.
 
 ## Seguridad y ciclo de vida
 
@@ -78,8 +90,8 @@ No mostrar estas funciones como disponibles en el menú hasta que exista impleme
 - No mostrar porcentaje inventado si el servidor no informa tamaño; en ese caso animar el cursor sin porcentaje.
 - El donut del encabezado es una animación ASCII 3D propia, de baja frecuencia, desactivable con A y oculta en terminales angostas.
 - Fastfetch queda como referencia opcional para una futura pantalla de diagnóstico; no es dependencia de la app.
-
-- Descarga de ISO: Windows muestra el progreso nativo de PowerShell durante el archivo grande; Linux conserva la barra de curl. El Pac-Man se usa en el actualizador de la propia app, donde se controlan bytes y checksum.
+- Descarga de ISO: Windows muestra el progreso nativo de PowerShell durante el archivo grande; Linux conserva la barra de curl.
 
 ## Tamaño de letra y ventana
+
 La TUI no cambia el perfil ni el tamaño de fuente del emulador. PowerShell, Windows Terminal, GNOME Terminal, Kitty y macOS Terminal controlan eso por separado. La app mejora jerarquía, contraste, espaciado y color sin modificar preferencias persistentes del usuario ni redimensionar ventanas de forma no portable.
