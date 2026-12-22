@@ -1,0 +1,49 @@
+package main
+
+import (
+	"context"
+	"crypto/sha256"
+	"encoding/hex"
+	"testing"
+)
+
+func TestParseChecksumForAsset(t *testing.T) {
+	sum := sha256.Sum256([]byte("binary"))
+	want := hex.EncodeToString(sum[:])
+	got, err := parseChecksum([]byte(want + "  linux-portable-linux-amd64\n"), "linux-portable-linux-amd64")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got != want {
+		t.Fatalf("got %q, want %q", got, want)
+	}
+}
+
+func TestParseChecksumRejectsMissingAndMalformed(t *testing.T) {
+	for _, input := range [][]byte{
+		[]byte(""),
+		[]byte("abcd  linux-portable-linux-amd64\n"),
+		[]byte("0123456789012345678901234567890123456789012345678901234567890123  another-file\n"),
+	} {
+		if _, err := parseChecksum(input, "linux-portable-linux-amd64"); err == nil {
+			t.Fatalf("expected checksum input %q to fail", input)
+		}
+	}
+}
+
+func TestVerifyChecksumRejectsModifiedBinary(t *testing.T) {
+	sum := sha256.Sum256([]byte("original"))
+	expected := hex.EncodeToString(sum[:])
+	if err := verifyChecksum([]byte("original"), expected); err != nil {
+		t.Fatalf("valid binary rejected: %v", err)
+	}
+	if err := verifyChecksum([]byte("modified"), expected); err == nil {
+		t.Fatal("modified binary passed checksum verification")
+	}
+}
+
+func TestFetchBytesRejectsHTTP(t *testing.T) {
+	if _, err := fetchBytes(context.Background(), "http://example.invalid/file", 100); err == nil {
+		t.Fatal("non-HTTPS URL must be rejected")
+	}
+}
