@@ -267,3 +267,18 @@ El comando Unix usa un bash -c con command substitution y luego exec bash -c; co
 ### Limpieza ante cierres forzados
 
 El launcher escribe .owner.pid en su directorio temporal. El actualizador hace lo mismo en el directorio de la nueva versión y espera a que termine, evitando que el shell recupere el prompt mientras el TUI nuevo sigue leyendo el teclado. En el siguiente arranque, el launcher elimina solo directorios con prefijo propio, marcador PID válido y proceso dueño inexistente. Nunca limpia carpetas sin marcador. Los temporales de USB/Linux Setup se colocan dentro del directorio de la app.
+
+## Índice obligatorio de notas por proyecto
+
+Antes de tocar una parte, abrir su documento específico:
+- USB y escritura de medios: docs/projects/USB-PREPARER.md
+- Inventario de dispositivos y vista de archivos: docs/projects/USB-INVENTORY.md
+- Instalación, equipo anfitrión/destino y dual boot: docs/projects/INSTALLATION-FLOW.md
+- Escritorio, rice y perfiles: docs/projects/DESKTOP.md
+- Actualizador declarativo y rollback de dotfiles: docs/projects/DOTFILES-UPDATER.md
+- Catálogo de aplicaciones y licencias: docs/projects/APP-CATALOG.md
+- Producción musical y plugins: docs/projects/MUSIC-PRODUCTION.md
+- Wallpapers: docs/projects/WALLPAPERS.md
+- IA local, harness, RAG y policy gate: docs/projects/LOCAL-AI.md
+
+El índice no sustituye el código real. Leer la nota, inspeccionar implementación y verificar qué está efectivamente disponible.
