@@ -52,4 +52,4 @@ Simplificar la portada de GitHub a tres toggles principales y establecer un sist
 
 ## Commit
 
-- Se completará al integrar esta sesión en `main`.
+- Este registro forma parte del commit squash que integra la sesión en `main`; el SHA se consulta en el historial Git de este archivo.
