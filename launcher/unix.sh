@@ -22,10 +22,10 @@ TEMP_BASE="${TMPDIR:-/tmp}"
 
 download() {
   local url="$1" destination="$2" timeout="${3:-120}"
-  if command -v curl >/dev/null 2>&1 && curl -fLsS --retry 2 --connect-timeout 10 --max-time "$timeout" "$url" -o "$destination"; then
+  if command -v curl >/dev/null 2>&1 && curl -fL --progress-bar --retry 2 --connect-timeout 10 --max-time "$timeout" "$url" -o "$destination"; then
     return 0
   fi
-  if command -v wget >/dev/null 2>&1 && wget -q --timeout="$timeout" --tries=2 -O "$destination" "$url"; then
+  if command -v wget >/dev/null 2>&1 && wget --show-progress --timeout="$timeout" --tries=2 -O "$destination" "$url"; then
     return 0
   fi
   printf 'No se pudo descargar desde GitHub. Revisá la conexión o la disponibilidad de curl/wget.\\n' >&2
