@@ -22,6 +22,8 @@ El workflow de release compila cinco binarios nativos sin CGO y publica checksum
 - Rechazo de binario modificado y URL HTTP.
 - Rechazo de host externo, path traversal y sourceRef inválido.
 - Fecha de publicación de release.
+- Barra Pac-Man: ancho fijo y posición acotada.
+- Rechazo de rutas relativas con traversal y sourceRef inválido.
 
 ## Pruebas funcionales pendientes
 
