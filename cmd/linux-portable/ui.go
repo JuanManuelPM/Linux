@@ -10,6 +10,7 @@ import (
 )
 
 var (
+	colorBG      = lipgloss.Color("#101310")
 	colorAccent = lipgloss.Color("#C7E8A0")
 	colorWarm   = lipgloss.Color("#D9B98C")
 	colorMuted  = lipgloss.Color("#788477")
@@ -59,7 +60,11 @@ func renderMain(m model) string {
 		if !compact {
 			rowWidth = min(34, width/3)
 		}
-		navigation = append(navigation, lipgloss.NewStyle().Width(rowWidth).Padding(0, 1).Render(label))
+		rowStyle := lipgloss.NewStyle().Width(rowWidth).Padding(0, 1)
+		if i == m.cursor {
+			rowStyle = rowStyle.Background(lipgloss.Color("#1D241D"))
+		}
+		navigation = append(navigation, rowStyle.Render(label))
 	}
 	nav := lipgloss.JoinVertical(lipgloss.Left, navigation...)
 
@@ -119,7 +124,7 @@ func renderMain(m model) string {
 			lipgloss.NewStyle().Foreground(colorMuted).Render("↑ ↓ MOVER   ENTER ABRIR   Q SALIR"),
 		)
 	}
-	return lipgloss.Place(width, height, lipgloss.Left, lipgloss.Top, content)
+	return lipgloss.NewStyle().Background(colorBG).Width(width).Height(height).Render(content)
 }
 
 func menuAction(items []platform.MenuItem, index int) platform.Action {
