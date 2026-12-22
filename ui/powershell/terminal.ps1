@@ -1,5 +1,8 @@
 # Linux Portable terminal UI. Presentation only: no disk writes or partition changes.
-$script:LPUI = @{ Accent='Cyan'; Good='Green'; Warn='Yellow'; Bad='Red'; Muted='DarkGray'; Width=58 }
+$themeName = if ($env:LINUX_PORTABLE_THEME) { $env:LINUX_PORTABLE_THEME } else { 'default' }
+$themePath = Join-Path (Join-Path $PSScriptRoot 'themes') ($themeName + '.psd1')
+if (-not (Test-Path -LiteralPath $themePath)) { $themePath = Join-Path (Join-Path $PSScriptRoot 'themes') 'default.psd1' }
+$script:LPUI = Import-PowerShellDataFile -Path $themePath
 function Write-LPBanner {
     Clear-Host
     $c=$script:LPUI.Accent
