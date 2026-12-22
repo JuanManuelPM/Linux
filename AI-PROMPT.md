@@ -27,6 +27,10 @@ REGLAS:
 - Para UI, usá la escala 4/8/12/16/24/32/48 px. Dejá al menos 12 px debajo de cada control interactivo y 16–24 px debajo de cada grupo. Mantené jerarquía, paleta y espaciado consistentes.
 - Probá 320–390 px portrait, 738 px landscape y desktop. Evitá scroll horizontal.
 - En terminal, diseñá sobre una cuadrícula de caracteres real. No reemplaces la TUI por una tarjeta web.
+- La TUI es la aplicación y ocupa el viewport completo: prohibidos marcos de terminal falsos, barras de ventana, botones minimizar/maximizar, selectores de dispositivo por fuera, logos ASCII inventados y adornos que resten espacio.
+- La preview web debe ocupar 100vw × 100dvh y adaptarse automáticamente. No agregues controles externos para simular Windows/Linux/Android o tamaños de pantalla.
+- La dirección visual vigente es Obsidian: fondo #101310, superficies #171C17/#1D241D, texto #E8EDE4, muted #879184 y acento verde suave #C7E8A0. Evitá neón, gradientes llamativos y glassmorphism.
+- Antes de crear componentes visuales nuevos, estudiá AppCUI-rs, OpenTUI, Bubble Tea/Lip Gloss y tui-showcase-bubbletea. Son referencias; no agregues dependencias ni migres de framework sin justificarlo.
 - Los GIFs e imágenes requieren fuente, autor/proyecto y licencia/condiciones identificables. Si no hay GIF fiable, usá imagen estática.
 - Escribí pruebas, ejecutalas y actualizá contexto, decisiones, aprendizajes y roadmap junto con cada cambio.
 - No declares éxito sin evidencia.
