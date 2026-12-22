@@ -213,7 +213,7 @@ func (p *progressReader) Read(buffer []byte) (int, error) {
 		if position >= width {
 			position = width - 1
 		}
-		bar := strings.Repeat(" ", position) + "C" + strings.Repeat(".", width-position-1)
+		bar := pacmanBar(position, width)
 		if percent >= 0 {
 			if percent > 100 {
 				percent = 100
@@ -260,4 +260,17 @@ func releaseDate(value string) string {
 		return "fecha no disponible"
 	}
 	return published.Local().Format("02/01/2006 15:04")
+}
+
+func pacmanBar(position, width int) string {
+	if width < 1 {
+		return ""
+	}
+	if position < 0 {
+		position = 0
+	}
+	if position >= width {
+		position = width - 1
+	}
+	return strings.Repeat(" ", position) + "C" + strings.Repeat(".", width-position-1)
 }
