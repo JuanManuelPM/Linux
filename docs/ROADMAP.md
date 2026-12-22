@@ -98,7 +98,7 @@ Los estados son conservadores. “Implementado” no significa “validado en ha
 - [ ] No declarar soporte hasta completar cada adaptador.
 
 ## P5 · Documentación y calidad visual
-- [x] Prompt corto de continuidad.
+- [x] Notas específicas para USB inventory, installation flow, dotfiles updater, app catalog, music production y wallpapers.\n- [x] Prompt corto de continuidad.
 - [x] Memoria canónica, decisiones, aprendizajes y roadmap.
 - [x] Instrucciones para agentes y Copilot.
 - [x] README command-first con Extras.
