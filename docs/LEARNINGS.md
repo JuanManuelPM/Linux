@@ -64,3 +64,7 @@ La limpieza normal usa finally/trap/defer. Para cierres de consola o procesos te
 
 ## L-021 · Una nota no indexada está perdida
 Toda nota nueva debe aparecer en README Extras, la página interactiva y el índice canónico AI-CONTEXT. El validador de CI debe rechazar notas huérfanas para que la memoria no dependa de que alguien recuerde dónde están.
+
+
+## L-022 · Una preview web no es una TUI ejecutada
+Una página puede recrear la cuadrícula, colores y navegación para iterar desde móvil, pero no sustituye la salida real de Bubble Tea/Lip Gloss ni ejecuta comandos. Etiquetar siempre «preview web / simulación», reflejar el menú Go real y validar después en terminales anfitrionas. Android/Termux no se debe mostrar como plataforma ejecutable hasta que haya un build y pruebas reales.
