@@ -70,3 +70,9 @@ La vista docs/images/terminal-preview.svg es un concepto visual de la app, no un
 - Fastfetch real opcional, después de verificar disponibilidad/licencia y decidir si aporta más que el resumen nativo.
 
 No mostrar estas funciones como disponibles en el menú hasta que exista implementación, documentación y prueba.
+
+## Microinteracciones
+- El auto-updater muestra una barra Pac-Man (C comiendo puntos) basada en bytes descargados reales y Content-Length cuando el servidor lo informa.
+- No mostrar porcentaje inventado si el servidor no informa tamaño; en ese caso animar el cursor sin porcentaje.
+- El donut del encabezado es una animación ASCII 3D propia, de baja frecuencia, desactivable con A y oculta en terminales angostas.
+- Fastfetch queda como referencia opcional para una futura pantalla de diagnóstico; no es dependencia de la app.
