@@ -1,9 +1,13 @@
 # Linux
 
-El flujo previsto usa Bash, GnuPG, curl, lsblk y el CLI oficial de Ventoy. Comando de entrada:
+Requisitos: Bash, curl, GnuPG, sha512sum, sha256sum, jq, lsblk, findmnt y sudo. Para montaje automático se usa udisksctl.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/usb-preparer/linux/prepare.sh -o prepare-linux-usb.sh && less prepare-linux-usb.sh && bash prepare-linux-usb.sh
+curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/usb-preparer/linux/prepare.sh -o prepare.sh
+less prepare.sh
+bash prepare.sh
 ```
 
-El script debe pedir sudo solo para la operación Ventoy y no debe aceptar un dispositivo ambiguo. La instalación inicial de Ventoy borra el USB seleccionado.
+El script verifica la firma Debian y los hashes antes de tocar el USB, descarga y valida Ventoy, exige un disco identificado como USB con serial, y requiere confirmación exacta. La primera instalación borra el dispositivo; la actualización de Ventoy conserva la partición de datos.
+
+No ejecutes si el disco elegido no fue identificado físicamente.
