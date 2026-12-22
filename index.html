@@ -1,97 +1,97 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101820">
-<title>Linux Portable · Debian + i3</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101010">
+<title>Linux · Desktop profiles</title>
 <style>
-:root{color-scheme:dark;--bg:#0d141a;--panel:#15212a;--line:#30424d;--text:#e7eef1;--muted:#a7b7bf;--accent:#82c8b5;--code:#0a1015}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1c303b 0,transparent 42%),var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif}
-main{max-width:1000px;margin:0 auto;padding:42px 22px 90px}.eyebrow{font:12px/1.4 ui-monospace,monospace;letter-spacing:.18em;color:var(--accent)}
-h1{font-size:clamp(48px,9vw,92px);line-height:.92;letter-spacing:-.06em;margin:18px 0}h2{font-size:24px;margin:0 0 8px}h3{font-size:18px;margin:0 0 8px}p{color:var(--muted);margin:8px 0 16px}.lead{font-size:19px;max-width:680px}
-a{color:#a8d7ff}.topline{display:flex;gap:14px;flex-wrap:wrap;margin:22px 0}.pill{border:1px solid var(--line);border-radius:99px;padding:5px 11px;color:var(--muted);font-size:13px}
-.panel{background:color-mix(in srgb,var(--panel) 92%,transparent);border:1px solid var(--line);border-radius:18px;padding:22px;margin:18px 0;box-shadow:0 14px 40px #0002}
-.heroimg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;margin-top:18px}
-.command{background:var(--code);border:1px solid #293b45;border-radius:12px;padding:15px;display:flex;gap:12px;align-items:flex-start;justify-content:space-between;margin:12px 0}
-code,pre{font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}pre{white-space:pre-wrap;margin:0;color:#bde5d5;flex:1}
-button{background:#243943;color:var(--text);border:1px solid #45616c;border-radius:9px;padding:9px 13px;cursor:pointer;font-weight:650}button:hover{background:#31505b}
-details{border-top:1px solid var(--line);padding:14px 0}details:first-of-type{border-top:0}summary{cursor:pointer;font-weight:650}summary::marker{color:var(--accent)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.tile{background:#101a21;border:1px solid var(--line);border-radius:13px;padding:16px}.tile p{font-size:14px}
-.tag{font-size:11px;letter-spacing:.08em;color:var(--accent);text-transform:uppercase}.small{font-size:13px;color:#8fa3ad}.warning{border-left:3px solid #d4ad69;padding:10px 14px;background:#d4ad6910;color:#e8d5ae}
-footer{margin-top:42px;color:#82949e;font-size:13px}
+:root{color-scheme:dark;--bg:#101010;--surface:#171717;--surface2:#202020;--line:#343434;--text:#ededed;--muted:#a3a3a3;--accent:#b8d6c2;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 Inter,system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:46px 24px 100px}.eyebrow,.tag{font:11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+header{padding:28px 0 34px;border-bottom:1px solid var(--line)}h1{font-size:clamp(42px,8vw,78px);line-height:.95;letter-spacing:-.065em;margin:14px 0}h2{font-size:25px;letter-spacing:-.03em;margin:6px 0 10px}h3{font-size:17px;margin:4px 0 8px}p{color:var(--muted);margin:7px 0 15px}.intro{max-width:690px;font-size:17px}.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.chip{font:12px var(--mono);border:1px solid var(--line);padding:4px 9px;color:#c8c8c8}
+section{padding:27px 0;border-bottom:1px solid var(--line)}.section-head{display:flex;gap:18px;align-items:baseline}.num{font:12px var(--mono);color:var(--accent)}.section-body{max-width:920px}
+details{border:1px solid var(--line);background:var(--surface);margin:10px 0}summary{cursor:pointer;padding:14px 16px;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center}summary::-webkit-details-marker{display:none}summary:after{content:'＋';font:16px var(--mono);color:var(--accent)}details[open]>summary:after{content:'−'}details .inside{padding:0 16px 16px}
+details details{background:#131313;margin:10px 0}details details summary{font-size:14px;padding:12px 14px}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:16px}.shot{margin:0;background:#0c0c0c;border:1px solid var(--line)}.shot img{display:block;width:100%;height:auto;max-height:440px;object-fit:contain;background:#080808}.shot figcaption{padding:12px 14px;font-size:13px;color:var(--muted)}.shot strong{color:var(--text);display:block;margin-bottom:3px}
+.stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.item{border:1px solid var(--line);padding:13px;background:#131313}.item .tag{margin-bottom:5px}
+.command{display:flex;align-items:flex-start;gap:12px;padding:13px;background:#090909;border:1px solid #333;margin:12px 0}.command pre{white-space:pre-wrap;overflow-wrap:anywhere;flex:1;color:#d5e7d9;font:12px/1.65 var(--mono);margin:0}
+button{font:12px var(--mono);padding:8px 12px;background:#d6e6da;color:#111;border:0;cursor:pointer}button:hover{background:#fff}a{color:#c5e2cd}a:hover{color:#fff}
+.note{border-left:2px solid #b7a477;padding:10px 13px;background:#b7a47710;color:#c9bea5;font-size:13px;margin:14px 0}.small{font-size:12px;color:#888}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+@media(max-width:700px){main{padding:28px 16px 70px}.gallery{grid-template-columns:1fr}.shot img{max-height:none}.section-head{gap:10px}}
 </style>
 </head>
 <body><main>
-<div class="eyebrow">DEBIAN 13 · LINUX PORTABLE · DESKTOP SETUP</div>
-<h1>Linux<br>Portable.</h1>
-<p class="lead">Prepará el USB. Instalá Debian. Después armá tu escritorio i3 con una configuración que vive en GitHub y se puede actualizar.</p>
-<div class="topline"><span class="pill">Debian 13</span><span class="pill">i3wm</span><span class="pill">Rofi</span><span class="pill">Kitty</span><span class="pill">Firefox ESR</span></div>
+<header>
+<div class="eyebrow">Debian 13 / i3wm / X11</div>
+<h1>Linux<br>desktop.</h1>
+<p class="intro">Un escritorio modular, rápido y configurable. Primero elegimos una estética real. Después convertimos esa selección en dotfiles instalables. Sin inventar capturas de ventanas ni decoraciones que i3 no tiene.</p>
+<div class="meta"><span class="chip">i3</span><span class="chip">Polybar / i3bar</span><span class="chip">Rofi</span><span class="chip">Kitty</span><span class="chip">Picom</span></div>
+</header>
 
-<section class="panel"><div class="tag">01 / perfil predeterminado</div><h2>Así está pensado el escritorio</h2>
-<p>Una base oscura, limpia y liviana. La imagen es una maqueta conceptual, no una captura del sistema instalado.</p>
-<img class="heroimg" src="docs/images/default-desktop-concept.svg" alt="Maqueta de escritorio Linux Portable con i3, terminal Kitty, Rofi y Firefox">
-</section>
-
-<section class="panel"><div class="tag">02 / preparador USB</div><h2>Prepará Debian desde Windows</h2>
-<p>Win + R → escribí <b>powershell</b> → Enter. Pegá este comando. El preparador descarga y verifica Debian y prepara Ventoy.</p>
-<div class="command"><pre id="usbwin">[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; irm https://raw.githubusercontent.com/JuanManuelPM/Linux/main/usb-preparer/windows/start.ps1 | iex</pre><button onclick="copyText('usbwin',this)">Copiar</button></div>
-<p class="warning">La primera instalación de Ventoy borra el pendrive seleccionado. Revisá modelo, capacidad y número de serie antes de confirmar. Las pruebas físicas todavía deben completarse.</p>
-<details><summary>Preparar desde Linux</summary><div class="command"><pre id="usblinux">bash &lt;(curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/usb-preparer/linux/prepare.sh)</pre><button onclick="copyText('usblinux',this)">Copiar</button></div></details>
-<details><summary>¿Qué verifica?</summary><p>Firma OpenPGP del manifiesto oficial de Debian, SHA-512 de la ISO y checksum de Ventoy. El detalle y las limitaciones están en <a href="usb-preparer/README.md">USB Preparer</a>.</p></details>
-</section>
-
-<section class="panel"><div class="tag">03 / instalar el escritorio</div><h2>Después de instalar Debian</h2>
-<p>Iniciá sesión con tu usuario normal, con sudo. El comando descarga el instalador, te deja inspeccionarlo y pide confirmación antes de instalar paquetes.</p>
-<div class="command"><pre id="setup">curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/install.sh -o linux-portable-install.sh &amp;&amp; less linux-portable-install.sh &amp;&amp; bash linux-portable-install.sh</pre><button onclick="copyText('setup',this)">Copiar</button></div>
-<details><summary>Qué instala el perfil default</summary><div class="grid">
-<div class="tile"><div class="tag">Window manager</div><h3>i3wm</h3><p>Ventanas en mosaico y atajos de teclado.</p></div>
-<div class="tile"><div class="tag">Launcher</div><h3>Rofi</h3><p>Buscador y lanzador de aplicaciones.</p></div>
-<div class="tile"><div class="tag">Terminal</div><h3>Kitty</h3><p>Terminal acelerada con soporte gráfico.</p></div>
-<div class="tile"><div class="tag">Browser</div><h3>Firefox ESR</h3><p>Navegador estable de Debian.</p></div>
-<div class="tile"><div class="tag">Bar</div><h3>i3bar + i3status</h3><p>Barra de espacios, reloj y estado. Es lo que instala hoy el proyecto.</p></div>
-<div class="tile"><div class="tag">Desktop</div><h3>Picom · Dunst · Feh</h3><p>Composición, notificaciones y fondo de pantalla.</p></div>
+<section>
+<div class="section-head"><span class="num">01</span><div><div class="tag">Referencias reales</div><h2>Explorar rice de i3</h2></div></div>
+<div class="section-body">
+<p>Esta galería usa capturas publicadas por sus autores en r/unixporn. Cada imagen conserva el enlace al post original y sus componentes identificados. No son mockups ni promesas de cómo se verá nuestro perfil.</p>
+<details open><summary><strong>Galería de escritorios completos</strong><span class="small">2 referencias · capturas reales</span></summary><div class="inside">
+<div class="gallery">
+<figure class="shot"><a href="https://www.reddit.com/r/unixporn/comments/1ow8i5j/i3_basic_retro_theme_for_an_old_thinkpad/" target="_blank" rel="noopener"><img loading="lazy" src="https://preview.redd.it/i3-basic-retro-theme-for-an-old-thinkpad-v0-k6zho1moe21g1.png?auto=webp&crop=smart&s=6000f74e330f50d5584deb35da8d0dfdd97cba14&width=1600" alt="Captura real de un escritorio i3 retro en ThinkPad"></a><figcaption><strong>01 · Basic retro / ThinkPad</strong>Debian 12 · i3wm · Polybar · Rofi · FiraMono Nerd · qutebrowser · Yazi.<br><a href="https://www.reddit.com/r/unixporn/comments/1ow8i5j/i3_basic_retro_theme_for_an_old_thinkpad/" target="_blank" rel="noopener">Abrir publicación y autor ↗</a></figcaption></figure>
+<figure class="shot"><a href="https://www.reddit.com/r/unixporn/comments/p42g3l/i3_simple_man_rice_one_dark_nord_dracula_mixture/" target="_blank" rel="noopener"><img loading="lazy" src="https://preview.redd.it/i3-simple-man-rice-one-dark-nord-dracula-mixture-v0-wfu8rnvgi9h71.png?auto=webp&crop=smart&s=5833c0d98ec68746d44738220ad73d1c50a82ef7&width=1600" alt="Captura real de escritorio i3 Nord Dracula con Polybar"></a><figcaption><strong>02 · Nord / Dracula mix</strong>i3-gaps · Polybar · Rofi · Alacritty · Picom · Papirus · Dunst · Zsh.<br><a href="https://www.reddit.com/r/unixporn/comments/p42g3l/i3_simple_man_rice_one_dark_nord_dracula_mixture/" target="_blank" rel="noopener">Abrir publicación y autor ↗</a></figcaption></figure>
+</div>
+<p class="small">Las imágenes pertenecen a sus autores y se cargan desde Reddit. Si Reddit cambia sus enlaces, la publicación original sigue siendo la referencia.</p>
 </div></details>
+<details><summary><strong>Qué cambia entre estos dos estilos</strong></summary><div class="inside">
+<div class="stack">
+<div class="item"><div class="tag">Retro</div><h3>ThinkPad / FiraMono</h3><p>Paleta sobria, aire retro, tipografía monoespaciada y herramientas de terminal.</p></div>
+<div class="item"><div class="tag">Nord / Dracula</div><h3>Oscuro / modular</h3><p>Más contraste cromático, Polybar personalizada, iconos y compositor.</p></div>
+</div>
+</div></details>
+</div>
 </section>
 
-<section class="panel" id="profiles"><div class="tag">04 / selector visual de perfiles</div><h2>Armá tu escritorio por capas</h2>
-<p>El perfil Default ya está implementado y se instala con un solo comando. El modo personalizado permite explorar combinaciones y ver qué cambiaría. Las alternativas que todavía no tienen instalador aparecen marcadas como referencia, sin fingir que están listas.</p>
-<div class="grid">
-<div class="tile"><div class="tag">Perfil listo · recomendado</div><h3>Default · i3 minimal</h3><p>Debian 13 · i3wm · i3bar · Rofi · Kitty · Firefox ESR · Picom · Dunst.</p><img class="heroimg" src="docs/images/default-desktop-concept.svg" alt="Vista conceptual del perfil i3 minimal"><button type="button" onclick="setDefault()">Usar perfil Default</button></div>
-<div class="tile"><div class="tag">Referencia visual · futuro</div><h3>i3 + Polybar</h3><p>Más módulos y control de la barra. Todavía no forma parte del instalador.</p><img class="heroimg" src="docs/images/polybar-concept.svg" alt="Concepto de barra Polybar"><button type="button" onclick="selectBar('polybar')">Explorar Polybar</button></div>
+<section>
+<div class="section-head"><span class="num">02</span><div><div class="tag">Desarmar el rice</div><h2>Ver cada componente</h2></div></div>
+<div class="section-body">
+<p>Los controles desplegables están anidados: abrís la categoría y después cada alternativa. Así no tenés que tragarte una sábana de opciones cada vez.</p>
+<details><summary><strong>Window manager · i3</strong><span class="small">Distribuye ventanas</span></summary><div class="inside">
+<p>i3 organiza ventanas en contenedores y workspaces. No usa la fila tradicional de minimizar/maximizar/cerrar. Los bordes, títulos y gaps dependen de la configuración de i3; el cierre normalmente se hace con un atajo.</p>
+<a href="https://i3wm.org/docs/userguide.html" target="_blank" rel="noopener">Documentación oficial de i3 ↗</a>
+</div></details>
+<details><summary><strong>Status bar · Polybar / i3bar</strong><span class="small">Workspaces, reloj y módulos</span></summary><div class="inside">
+<details><summary>Polybar · alternativa modular</summary><div class="inside"><p>Permite módulos de CPU, RAM, red, batería, audio, bandeja y workspaces. Se usa mucho con i3, como en las dos referencias de arriba.</p><a href="https://github.com/polybar/polybar" target="_blank" rel="noopener">Polybar upstream ↗</a></div></details>
+<details><summary>i3bar + i3status · opción base</summary><div class="inside"><p>Más sencilla y con menos piezas. Es la barra que usa el instalador actual.</p><a href="https://i3wm.org/i3status/" target="_blank" rel="noopener">i3status ↗</a></div></details>
+</div></details>
+<details><summary><strong>Launcher · Rofi</strong><span class="small">Abrir aplicaciones y acciones</span></summary><div class="inside"><p>Rofi puede mostrar un lanzador, selector de ventanas, SSH, scripts y menús de energía. Su aspecto se controla con temas .rasi.</p><a href="https://github.com/davatorium/rofi" target="_blank" rel="noopener">Rofi upstream ↗</a></div></details>
+<details><summary><strong>Terminal · Kitty / Alacritty</strong><span class="small">Terminal no es shell</span></summary><div class="inside">
+<details><summary>Kitty</summary><div class="inside"><p>GPU-accelerated, pestañas, divisiones y configuración propia.</p><a href="https://sw.kovidgoyal.net/kitty/" target="_blank" rel="noopener">Kitty ↗</a></div></details>
+<details><summary>Alacritty</summary><div class="inside"><p>Enfoque más minimalista y configuración sencilla.</p><a href="https://alacritty.org/" target="_blank" rel="noopener">Alacritty ↗</a></div></details>
+</div></details>
+<details><summary><strong>Compositor · Picom</strong><span class="small">Sombras, opacidad y efectos</span></summary><div class="inside"><p>En X11 permite sombras, transparencia y fading. Blur y esquinas redondeadas son opcionales, no requisitos del rice.</p><a href="https://github.com/yshui/picom" target="_blank" rel="noopener">Picom ↗</a></div></details>
+<details><summary><strong>Shell y prompt · Bash / Zsh / Starship</strong><span class="small">Lo que ves dentro de la terminal</span></summary><div class="inside"><p>La shell interpreta comandos; Starship dibuja el prompt. No cambian el gestor de ventanas.</p><a href="https://starship.rs/" target="_blank" rel="noopener">Starship ↗</a></div></details>
+<details><summary><strong>Fuentes, iconos y wallpaper</strong><span class="small">La identidad visual</span></summary><div class="inside"><p>Nerd Fonts agregan glifos, Papirus y otros paquetes aportan iconos, y Feh puede fijar el fondo en X11. Hay que mantener coherencia de paleta y espaciado.</p></div></details>
 </div>
-<details open><summary><strong>Modo personalizado · seleccionar componentes</strong></summary>
-<div class="grid" style="margin-top:14px">
-<img class="heroimg" src="docs/images/applications-concept.svg" alt="Maquetas conceptuales de Kitty, Rofi y Firefox ESR"><p class="small">Tres piezas del perfil Default. Son ilustraciones conceptuales, no capturas reales.</p><div class="grid"><div class="tile"><div class="tag">A · Sistema</div><h3>Distribución</h3><label><input type="radio" name="distro" value="debian13" checked> Debian 13 <span class="small">Disponible</span></label></div>
-<div class="tile"><div class="tag">B · Ventanas</div><h3>Window manager</h3><label><input type="radio" name="wm" value="i3" checked> i3wm <span class="small">Disponible</span></label><br><label><input type="radio" name="wm" value="sway"> Sway <span class="small">Futuro · Wayland</span></label><br><label><input type="radio" name="wm" value="bspwm"> bspwm <span class="small">Futuro</span></label></div>
-<div class="tile"><div class="tag">C · Barra</div><h3>Status bar</h3><label><input type="radio" name="bar" value="i3bar" checked> i3bar + i3status <span class="small">Disponible</span></label><br><label><input type="radio" name="bar" value="polybar"> Polybar <span class="small">Futuro</span></label></div>
-<div class="tile"><div class="tag">D · Launcher</div><h3>Aplicaciones</h3><label><input type="radio" name="launcher" value="rofi" checked> Rofi <span class="small">Disponible</span></label><br><label><input type="radio" name="launcher" value="j4"> j4-dmenu-desktop <span class="small">Futuro</span></label><br><label><input type="radio" name="launcher" value="ulauncher"> Ulauncher <span class="small">Futuro</span></label></div>
-<div class="tile"><div class="tag">E · Terminal</div><h3>Terminal</h3><label><input type="radio" name="terminal" value="kitty" checked> Kitty <span class="small">Disponible</span></label><br><label><input type="radio" name="terminal" value="alacritty"> Alacritty <span class="small">Futuro</span></label><br><label><input type="radio" name="terminal" value="foot"> foot <span class="small">Futuro · Wayland</span></label></div>
-<div class="tile"><div class="tag">F · Navegador</div><h3>Browser</h3><label><input type="radio" name="browser" value="firefox-esr" checked> Firefox ESR <span class="small">Disponible</span></label><br><label><input type="radio" name="browser" value="chromium"> Chromium <span class="small">Futuro</span></label></div>
-</div>
-<div class="command" style="display:block"><div class="tag">Tu combinación</div><pre id="profile-summary">Debian 13 · i3wm · i3bar + i3status · Rofi · Kitty · Firefox ESR</pre><p id="profile-status" class="small">Este conjunto coincide con el perfil instalado actualmente.</p><button type="button" id="profile-copy" onclick="copyProfile()">Copiar comando de instalación</button></div>
-</details>
-<div class="warning">Las selecciones personalizadas son un configurador visual en desarrollo. El único comando de escritorio soportado hoy instala el perfil Default completo. No se generará un comando que prometa instalar componentes que el repositorio todavía no instala.</div>
 </section>
 
-<section class="panel"><div class="tag">05 / referencias</div><h2>Rices reales para comparar</h2><div class="grid">
-<div class="tile"><h3>Minimal blanco y negro</h3><p>i3, i3bar, Kitty y Picom.</p><a href="https://www.reddit.com/r/unixporn/comments/1200h9o">Ver publicación</a></div>
-<div class="tile"><h3>i3 + Polybar + Rofi</h3><p>Ubuntu, Polybar, Rofi, Picom y Kitty.</p><a href="https://www.reddit.com/r/unixporn/comments/1dl5jbc">Ver publicación</a></div>
-<div class="tile"><h3>Oscuro con Polybar</h3><p>Gentoo, i3, Kitty y Rofi.</p><a href="https://www.reddit.com/r/unixporn/comments/1t13x3q">Ver publicación</a></div>
-<div class="tile"><h3>Catppuccin</h3><p>Dotfiles i3 + Polybar + Kitty + Rofi.</p><a href="https://github.com/VoidKeishi/dotfiles">Ver dotfiles</a></div>
-</div></section>
+<section>
+<div class="section-head"><span class="num">03</span><div><div class="tag">Perfil instalado hoy</div><h2>Default · i3 básico</h2></div></div>
+<div class="section-body">
+<p>El instalador del repositorio actualmente instala el perfil que figura acá. Las referencias de la galería son inspiración, no componentes ya instalados.</p>
+<div class="stack">
+<div class="item"><div class="tag">WM</div><h3>i3wm</h3><p>Disponible</p></div><div class="item"><div class="tag">Bar</div><h3>i3bar + i3status</h3><p>Disponible</p></div><div class="item"><div class="tag">Launcher</div><h3>Rofi</h3><p>Disponible</p></div><div class="item"><div class="tag">Terminal</div><h3>Kitty</h3><p>Disponible</p></div><div class="item"><div class="tag">Compositor</div><h3>Picom</h3><p>Disponible</p></div><div class="item"><div class="tag">Browser</div><h3>Firefox ESR</h3><p>Disponible</p></div>
+</div>
+<div class="note">Polybar no está habilitada en el perfil actual. Primero se prepara una configuración real, se prueba en Debian 13 y recién después se ofrecerá como alternativa instalable.</div>
+</div>
+</section>
 
-<section class="panel"><h2>El proyecto</h2><p><a href="https://github.com/JuanManuelPM/Linux">Abrir repositorio en GitHub</a> · <a href="README.md">Leer README</a> · <a href="install.sh">Inspeccionar instalador</a></p><p class="small">El USB Preparer y Linux Setup son proyectos separados. La IA local/RAG también será un proyecto separado.</p></section>
-<footer>Linux Portable · Debian + i3 · Selector visual: el perfil Default es el único instalador completo actualmente.</footer>
+<section>
+<div class="section-head"><span class="num">04</span><div><div class="tag">Instalación</div><h2>Preparar y configurar</h2></div></div>
+<div class="section-body">
+<details><summary><strong>A · Preparar USB desde Windows</strong></summary><div class="inside"><p>Win + R → powershell → Enter. Después:</p><div class="command"><pre id="usbwin">[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; irm https://raw.githubusercontent.com/JuanManuelPM/Linux/main/usb-preparer/windows/start.ps1 | iex</pre><button onclick="copyText('usbwin',this)">Copiar</button></div></div></details>
+<details><summary><strong>B · Configurar Debian después de instalar</strong></summary><div class="inside"><p>En Debian 13, con usuario normal y sudo:</p><div class="command"><pre id="setup">curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/install.sh -o linux-portable-install.sh && less linux-portable-install.sh && bash linux-portable-install.sh</pre><button onclick="copyText('setup',this)">Copiar</button></div></div></details>
+</div>
+</section>
+<footer class="small">Linux Portable · <a href="https://github.com/JuanManuelPM/Linux">código fuente en GitHub</a> · Referencias visuales enlazadas a sus autores.</footer>
 </main>
 <script>
-function copyText(id,button){const text=document.getElementById(id).innerText;navigator.clipboard.writeText(text).then(()=>{const old=button.innerText;button.innerText='Copiado';setTimeout(()=>button.innerText=old,1400)}).catch(()=>{button.innerText='Seleccioná y copiá'})}
-const defaultProfile={distro:'debian13',wm:'i3',bar:'i3bar',launcher:'rofi',terminal:'kitty',browser:'firefox-esr'};
-const labels={distro:{debian13:'Debian 13'},wm:{i3:'i3wm',sway:'Sway',bspwm:'bspwm'},bar:{i3bar:'i3bar + i3status',polybar:'Polybar'},launcher:{rofi:'Rofi',j4:'j4-dmenu-desktop',ulauncher:'Ulauncher'},terminal:{kitty:'Kitty',alacritty:'Alacritty',foot:'foot'},browser:{'firefox-esr':'Firefox ESR',chromium:'Chromium'}};
-function selected(){const o={};for(const k of Object.keys(labels)){const el=document.querySelector('input[name="'+k+'"]:checked');o[k]=el?el.value:defaultProfile[k]}return o}
-function updateProfile(){const o=selected();const keys=Object.keys(labels);document.getElementById('profile-summary').textContent=keys.map(k=>labels[k][o[k]]).join(' · ');const ready=keys.every(k=>o[k]===defaultProfile[k]);document.getElementById('profile-status').textContent=ready?'Este conjunto coincide con el perfil instalado actualmente.':'Esta combinación todavía no tiene un instalador validado. El comando Default no cambiará para evitar una instalación engañosa.';const b=document.getElementById('profile-copy');b.disabled=!ready;b.style.opacity=ready?'1':'.45';b.textContent=ready?'Copiar comando de instalación':'Perfil todavía no instalable'}
-function setDefault(){for(const k of Object.keys(defaultProfile)){const el=document.querySelector('input[name="'+k+'"][value="'+defaultProfile[k]+'"]');if(el)el.checked=true}updateProfile();document.getElementById('profiles').scrollIntoView({behavior:'smooth'})}
-function selectBar(v){const el=document.querySelector('input[name="bar"][value="'+v+'"]');if(el)el.checked=true;updateProfile();document.getElementById('profiles').scrollIntoView({behavior:'smooth'})}
-function copyProfile(){const cmd='curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/install.sh -o linux-portable-install.sh && less linux-portable-install.sh && bash linux-portable-install.sh';navigator.clipboard.writeText(cmd).then(()=>{document.getElementById('profile-copy').textContent='Copiado'}).catch(()=>{document.getElementById('profile-copy').textContent='Copiá el comando del paso 03'})}
-document.querySelectorAll('#profiles input').forEach(el=>el.addEventListener('change',updateProfile));updateProfile();
+function copyText(id,button){const t=document.getElementById(id).innerText;navigator.clipboard.writeText(t).then(()=>{const old=button.innerText;button.innerText='COPIADO';setTimeout(()=>button.innerText=old,1200)}).catch(()=>{button.innerText='SELECCIONÁ Y COPIÁ'})}
 </script>
 </body></html>
