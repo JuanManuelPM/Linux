@@ -20,6 +20,8 @@ El workflow de release compila cinco binarios nativos sin CGO y publica checksum
 - Dimensiones y determinismo del donut ASCII.
 - Parsing de checksums SHA-256.
 - Rechazo de binario modificado y URL HTTP.
+- Rechazo de host externo, path traversal y sourceRef inválido.
+- Fecha de publicación de release.
 
 ## Pruebas funcionales pendientes
 
