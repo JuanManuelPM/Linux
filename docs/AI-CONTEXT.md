@@ -241,7 +241,7 @@ Debian es la única distro soportada por Linux Setup hoy. Futuro: Ubuntu, Fedora
 - docs/LEARNINGS.md: errores y prevención.
 - docs/ROADMAP.md: pendientes.
 - docs/TESTING.md: pruebas reales/CI.
-- docs/projects/: notas específicas.
+- docs/projects/: notas específicas: USB Preparer, USB inventory, instalación, escritorio, dotfiles updater, app catalog, music production, wallpapers y Local AI.
 - usb-preparer/: única implementación USB.
 - cmd/linux-portable/: TUI y actualización.
 - launcher/: bootstrap temporal por sistema.
