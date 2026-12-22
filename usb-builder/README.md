@@ -46,3 +46,19 @@ El script muestra modelo, tamaño y particiones antes de tocar el USB. Seleccion
 ## Límites actuales
 
 Esta versión prepara Ventoy e instala la ISO de Debian 13.8.0. No automatiza la instalación del sistema operativo ni particiona el disco interno de la computadora. No soporta macOS todavía. El instalador post-Debian vive en la raíz del repositorio y es un proyecto separado.
+
+## Comando directo desde GitHub
+
+Windows: abrí PowerShell **como administrador** y pegá esta línea. Descarga el script desde este repositorio, lo abre en Notepad para revisarlo y, al cerrar Notepad, lo ejecuta:
+
+```powershell
+$p="$env:TEMP\Prepare-USB.ps1"; Invoke-WebRequest "https://raw.githubusercontent.com/JuanManuelPM/Linux/main/usb-builder/windows/Prepare-USB.ps1" -OutFile $p; notepad $p; & $p
+```
+
+Linux: descargá, inspeccioná y ejecutá:
+
+```bash
+curl -fL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/usb-builder/linux/prepare-usb.sh -o /tmp/prepare-usb.sh && less /tmp/prepare-usb.sh && sudo bash /tmp/prepare-usb.sh
+```
+
+El script busca primero la ISO en la carpeta actual, Descargas y su caché local; si ya está en el USB, la vuelve a verificar. Solo descarga la ISO cuando no encuentra una copia válida.
