@@ -37,3 +37,15 @@ Las columnas fijas pueden verse mal en teléfonos y GitHub elimina estilos. Mant
 
 ## L-012 · No usar progreso decorativo
 Un porcentaje solo aparece si el proceso informa progreso medible. Si no hay estimación, mostrar etapa y spinner, no un porcentaje inventado.
+
+## L-013 · Un TUI multiplataforma evita dos productos
+Mantener una UI PowerShell y otra Bash produciría diferencias visuales y lógica duplicada. Usar un binario Go compartido; los launchers por OS solo descargan/verifican/ejecutan/limpian.
+
+## L-014 · App temporal no significa borrar datos útiles
+Eliminar el binario y el directorio temporal de ejecución, pero conservar la caché ISO Debian para evitar repetir descargas grandes. Las dependencias instaladas por una acción (Gpg4win/paquetes APT) son efectos persistentes distintos y deben informarse.
+
+## L-015 · SHA-256 no es firma del publicador
+Un checksum descargado junto al binario detecta corrupción accidental, pero si el release o el repositorio se comprometen, ambos pueden sustituirse. No llamarlo firma. Evaluar GitHub Artifact Attestations o firma verificable en una etapa posterior.
+
+## L-016 · Código en rama no es aplicación publicada
+El launcher de main requiere que scripts estén mergeados y que exista un GitHub Release con todos los assets. No presentar comandos como operativos antes de verificar main + release + checksum + ejecución.
