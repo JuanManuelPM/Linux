@@ -22,16 +22,16 @@ type MenuItem struct {
 func MenuItems(goos, distroID, versionID string) []MenuItem {
 	items := make([]MenuItem, 0, 6)
 	if goos == "windows" || goos == "linux" {
-		items = append(items, MenuItem{Action: ActionUSB, Title: "Preparar un pendrive", Description: "Ventoy + Debian verificada"})
+		items = append(items, MenuItem{Action: ActionUSB, Title: "Preparar un pendrive", Description: "Ventoy + Debian verificada", Enabled: true})
 	}
-	items = append(items, MenuItem{Action: ActionGuide, Title: "Instalar Debian", Description: "Guía para arrancar desde el USB"})
+	items = append(items, MenuItem{Action: ActionGuide, Title: "Instalar Debian", Description: "Guía para arrancar desde el USB", Enabled: true})
 	if goos == "linux" && distroID == "debian" && versionID == "13" {
-		items = append(items, MenuItem{Action: ActionSetup, Title: "Configurar este Debian", Description: "Instalar el perfil i3 en Debian 13"})
+		items = append(items, MenuItem{Action: ActionSetup, Title: "Configurar este Debian", Description: "Instalar el perfil i3 en Debian 13", Enabled: true})
 	}
 	items = append(items,
-		MenuItem{Action: ActionUpdate, Title: "Buscar actualizaciones", Description: "Comprobar y abrir la última versión"},
-		MenuItem{Action: ActionNotes, Title: "Notas y proyectos", Description: "Abrir documentación y Extras"},
-		MenuItem{Action: ActionExit, Title: "Cerrar", Description: "Salir y borrar los archivos temporales"},
+		MenuItem{Action: ActionUpdate, Title: "Buscar actualizaciones", Description: "Comprobar y abrir la última versión", Enabled: true},
+		MenuItem{Action: ActionNotes, Title: "Notas y proyectos", Description: "Abrir documentación y Extras", Enabled: true},
+		MenuItem{Action: ActionExit, Title: "Cerrar", Description: "Salir y borrar los archivos temporales", Enabled: true},
 	)
 	return items
 }
