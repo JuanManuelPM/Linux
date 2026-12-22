@@ -108,3 +108,15 @@ Los estados son conservadores. “Implementado” no significa “validado en ha
 - [ ] Grabar GIF real del terminal después de ejecutar la app.
 - [ ] Capturas propias de perfiles probados.
 - [ ] Verificar accesibilidad, móvil y tamaño de assets.
+
+
+## P1 · Preview visual multiplataforma
+- [x] Crear preview web interactiva del menú TUI.
+- [x] Añadir selector Windows/Linux/macOS/Android (Android solo visual).
+- [x] Añadir vistas desktop, celular horizontal y celular vertical.
+- [x] Añadir navegación touch y teclado.
+- [x] Definir reglas visuales universales y prompt obligatorio para IA.
+- [ ] Validar HTML/JS con CI y probar en navegador móvil real.
+- [ ] Activar GitHub Pages y verificar URL pública.
+- [ ] Comparar la preview con ejecución real del binario y ajustar diferencias.
+- [ ] Grabar GIF/capturas reales de la terminal después de tener un release ejecutable.
