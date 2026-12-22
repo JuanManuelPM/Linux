@@ -435,7 +435,7 @@ No están instalados por el perfil actual. Hay que elegir versiones y comprobar 
 <details>
 <summary><strong>12 · Shell y prompt</strong><br><sub>Bash · Zsh · Starship</sub></summary>
 
-La shell y el emulador de terminal son piezas distintas. Kitty es la terminal; Bash es la shell habitual del entorno.
+La shell y el emulador de terminal son piezas distintas. Kitty es la terminal; Linux Setup no cambia la shell de inicio de sesión del usuario. Los scripts del proyecto están escritos en Bash.
 
 <details>
 <summary><strong>Alternativas</strong><br><sub>Personalización del prompt</sub></summary>
