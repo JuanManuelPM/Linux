@@ -13,8 +13,8 @@ import (
 	"net/url"
 	"os"
 	"os/exec"
-	"strconv"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"time"
 
@@ -29,9 +29,9 @@ type releaseAsset struct {
 	BrowserDownloadURL string `json:"browser_download_url"`
 }
 type githubRelease struct {
-	TagName    string         `json:"tag_name"`
-	PublishedAt string        `json:"published_at"`
-	Assets     []releaseAsset `json:"assets"`
+	TagName     string         `json:"tag_name"`
+	PublishedAt string         `json:"published_at"`
+	Assets      []releaseAsset `json:"assets"`
 }
 
 func checkAndUpdate(host hostInfo) (bool, string, error) {
