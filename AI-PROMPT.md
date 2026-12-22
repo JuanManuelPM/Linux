@@ -12,7 +12,8 @@ LECTURA OBLIGATORIA ANTES DE OPINAR O CAMBIAR:
 4. https://raw.githubusercontent.com/JuanManuelPM/Linux/main/docs/LEARNINGS.md
 5. https://raw.githubusercontent.com/JuanManuelPM/Linux/main/docs/ROADMAP.md
 6. https://raw.githubusercontent.com/JuanManuelPM/Linux/main/docs/sessions/README.md
-7. AI-PROMPT.md, la nota permanente y la nota de sesión más recientes del área afectada.
+7. https://raw.githubusercontent.com/JuanManuelPM/Linux/main/docs/notes/README-STYLE.md
+8. AI-PROMPT.md, la nota permanente y la nota de sesión más recientes del área afectada.
 
 Inspeccioná el código real y el historial reciente. Revalidá la rama y el commit actual. No confíes en recuerdos, respuestas de otros chats ni notas antiguas si contradicen el estado real.
 
@@ -33,6 +34,15 @@ B. NOTAS PERMANENTES
 - No pongas cronología de chats en las notas permanentes.
 - No dupliques contenido: usá enlaces a documentos canónicos.
 - Cuando una decisión cambie, actualizá la nota temática y docs/AI-CONTEXT.md.
+
+C. DOCUMENTACIÓN VISUAL
+- Antes de editar README o notas con toggles, leer docs/notes/README-STYLE.md.
+- Separar toggles hermanos con una línea en blanco y <br> fuera de cada <details>.
+- Usar summary con título en negrita y subtítulo en <sub>.
+- Poner comandos y prompts en bloques de código copiables.
+- En cada componente del rice, mostrar selección actual y después un toggle independiente de Alternativas.
+- Las capturas/GIFs deben estar etiquetadas como propias, externas o conceptuales y enlazar su fuente.
+- Nunca presentar una referencia externa como captura del proyecto. Si falta captura propia, escribirlo.
 
 PROTOCOLO DE TRABAJO
 - Seguí AGENTS.md sin excepciones.
@@ -69,4 +79,4 @@ Antes de terminar:
 - Hacé un commit que incluya código y memoria.
 - Dejá el SHA y un resumen verificable.
 
-Documentos relacionados: [AGENTS.md](AGENTS.md) · [Contexto canónico](docs/AI-CONTEXT.md) · [Historial de sesiones](docs/sessions/README.md) · [Notas permanentes](docs/notes/README.md)
+Documentos relacionados: [AGENTS.md](AGENTS.md) · [Contexto canónico](docs/AI-CONTEXT.md) · [Historial de sesiones](docs/sessions/README.md) · [Notas permanentes](docs/notes/README.md) · [Convención visual](docs/notes/README-STYLE.md)
