@@ -61,3 +61,6 @@ El comando Linux/macOS público es bash <(curl -fsSL URL), no curl | bash. El se
 
 ## D-020 · Progreso visual solo con bytes reales
 La actualización de la app usa una barra Pac-Man basada en bytes leídos y Content-Length. Si el servidor no informa tamaño, no inventar porcentaje. La animación del donut es decorativa y puede desactivarse.
+
+## D-021 · Limpieza segura de temporales abandonados
+Los launchers guardan un PID owner marker y en el siguiente arranque limpian solo carpetas propias con marcador válido cuyo proceso ya no existe. Los temporales de USB y Setup viven dentro del directorio temporal de la app. No borrar carpetas ajenas ni carpetas sin marcador.
