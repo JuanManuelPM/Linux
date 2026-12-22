@@ -6,10 +6,17 @@ if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administra
 }
 $ErrorActionPreference = "Stop"
 $ProgressPreference = "SilentlyContinue"
+if ($PSVersionTable.PSVersion.Major -lt 6) { [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12 }
 $UiPath = Join-Path $env:TEMP "LinuxPortable-terminal.ps1"
 $UiUrl = "https://raw.githubusercontent.com/JuanManuelPM/Linux/main/ui/powershell/terminal.ps1"
 Invoke-WebRequest -UseBasicParsing -Uri $UiUrl -OutFile $UiPath -TimeoutSec 30
 if ((Get-Item -LiteralPath $UiPath).Length -lt 1000) { throw "El módulo visual descargado está incompleto." }
+$ThemeDir = Join-Path $env:TEMP "themes"
+New-Item -ItemType Directory -Force -Path $ThemeDir | Out-Null
+foreach ($themeName in @("default","minimal","matrix")) {
+    $themeUri = "https://raw.githubusercontent.com/JuanManuelPM/Linux/main/ui/powershell/themes/$themeName.psd1"
+    Invoke-WebRequest -UseBasicParsing -Uri $themeUri -OutFile (Join-Path $ThemeDir "$themeName.psd1") -TimeoutSec 30
+}
 . $UiPath
 Write-LPBanner
 Show-LPSystem
