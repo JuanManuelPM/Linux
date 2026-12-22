@@ -1,0 +1,21 @@
+name: Linux Portable CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bash syntax
+        run: bash -n install.sh scripts/doctor.sh
+      - name: JSON validation
+        run: python3 -m json.tool ai/model-catalog.json >/dev/null
+      - name: Required files
+        run: |
+          test -s README.md
+          test -s config/i3/config
+          test -s docs/INSTALL.md
