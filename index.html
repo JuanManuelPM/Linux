@@ -19,7 +19,7 @@ a{color:#b8d8ff}.note{font-size:.9rem;color:#999}
 <section class="panel">
 <h2>01 / Preparar el pendrive desde Windows</h2>
 <p>Presioná <b>Win + R</b>, escribí <b>powershell</b> y presioná Enter. Pegá esta única línea. No hace falta instalar Gpg4win manualmente: el script lo instala si falta.</p>
-<code>irm https://raw.githubusercontent.com/JuanManuelPM/Linux/main/usb-preparer/windows/start.ps1 | iex</code>
+<code>[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; irm https://raw.githubusercontent.com/JuanManuelPM/Linux/main/usb-preparer/windows/start.ps1 | iex</code>
 <p class="note">Windows 10 (1809+) de 64 bits o Windows 11. La primera instalación de Ventoy borra el USB seleccionado. Confirmá el número de serie. Falta la prueba física en hardware real.</p>
 <p><a href="https://github.com/JuanManuelPM/Linux/tree/main/usb-preparer">Documentación del USB Preparer</a></p>
 </section>
