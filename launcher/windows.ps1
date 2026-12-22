@@ -25,9 +25,9 @@ foreach ($base in $tempBases) {
 
 $tempDir = Join-Path $tempBase ("LinuxPortable-" + [guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Path $tempDir -Force | Out-Null
-Set-Content -LiteralPath (Join-Path $tempDir ".owner.pid") -Value $PID -NoNewline
 
 try {
+    Set-Content -LiteralPath (Join-Path $tempDir ".owner.pid") -Value $PID -NoNewline
     $binary = Join-Path $tempDir $asset
     $checksums = Join-Path $tempDir "checksums.txt"
 
