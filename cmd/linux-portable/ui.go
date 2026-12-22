@@ -45,8 +45,8 @@ func renderMain(m model) string {
 
 	heroLeft := lipgloss.JoinVertical(lipgloss.Left, title, subtitle, "", meta)
 	hero := heroLeft
-	if width >= 104 && height >= 22 && m.animate {
-		donut := lipgloss.NewStyle().Foreground(colorCyan).Render(renderDonut(m.angle, 20, 9))
+	if width >= 84 && height >= 22 && m.animate {
+		donut := lipgloss.NewStyle().Foreground(colorCyan).Render(renderDonut(m.angle, 16, 7))
 		hero = lipgloss.JoinHorizontal(lipgloss.Top, heroLeft, lipgloss.NewStyle().PaddingLeft(3).Render(donut))
 	}
 
