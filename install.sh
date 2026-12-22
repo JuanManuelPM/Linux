@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-REPO_RAW="https://raw.githubusercontent.com/JuanManuelPM/Linux/main"
+SOURCE_REF="${LINUX_PORTABLE_SOURCE_REF:-main}"
+[[ "$SOURCE_REF" == "main" || "$SOURCE_REF" =~ ^[a-f0-9]{40}$ ]] || { printf "Referencia de código no válida.\\n" >&2; exit 1; }
+REPO_RAW="https://raw.githubusercontent.com/JuanManuelPM/Linux/$SOURCE_REF"
 CONFIG_DIR="${HOME}/.config/i3"
 BACKUP_DIR="${HOME}/.config/linux-portable-backups"
 STAMP="$(date +%Y%m%d-%H%M%S)"
@@ -16,7 +18,6 @@ command -v sudo >/dev/null 2>&1 || fail "No encuentro sudo. Instalalo desde la s
 . /etc/os-release
 [[ "${ID:-}" == "debian" ]] || fail "Este instalador está preparado para Debian, no para ${PRETTY_NAME:-este sistema}."
 [[ "${VERSION_ID:-}" == "13" ]] || fail "Se requiere Debian 13 (Trixie). Detectado: ${PRETTY_NAME:-versión desconocida}."
-command -v curl >/dev/null 2>&1 || fail "Falta curl. Instalalo con: sudo apt install curl"
 
 log "Se instalarán paquetes de escritorio y utilidades. No se tocarán particiones, discos ni archivos personales."
 printf 'Usuario: %s\nSistema: %s\n' "$USER" "$PRETTY_NAME"
@@ -41,6 +42,7 @@ log "Actualizando índices APT..."
 sudo apt-get update
 log "Instalando paquetes..."
 sudo apt-get install -y "${PACKAGES[@]}"
+command -v curl >/dev/null 2>&1 || fail "No se pudo instalar curl, necesario para descargar la configuración."
 
 log "Preparando copia de seguridad de la configuración de i3..."
 if [[ -d "$CONFIG_DIR" ]]; then
