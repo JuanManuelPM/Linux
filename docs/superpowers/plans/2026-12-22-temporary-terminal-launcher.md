@@ -6,7 +6,7 @@
 
 **Architecture:** Go + Bubble Tea v2 + Lip Gloss v2 para una sola interfaz. Lanzadores PowerShell/Bash descargan binarios desde GitHub Releases, verifican checksums, ejecutan y limpian. La app delega en scripts canónicos existentes.
 
-**Tech Stack:** Go 1.24.2, Bubble Tea v2.0.2, Lip Gloss v2.0.2, GitHub Actions.
+**Tech Stack:** Go 1.25.0, Bubble Tea v2.0.2, Lip Gloss v2.0.2, GitHub Actions.
 
 **Spec:** docs/superpowers/specs/2026-12-22-temporary-terminal-launcher-design.md
 
@@ -110,7 +110,7 @@
 - [ ] Add release/CI tests and verify links.
 
 ### Final verification
-- [ ] Run go test ./... and go build ./... on Go 1.24.2+.
+- [ ] Run go test ./... and go build ./... on Go 1.25.0+.
 - [ ] Run Bash syntax checks and Python repository validator.
 - [ ] Run PowerShell parser in GitHub Actions.
 - [ ] Inspect branch diff and CI results.
