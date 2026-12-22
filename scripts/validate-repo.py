@@ -102,7 +102,7 @@ require("Vas a mantener y desarrollar JuanManuelPM/Linux" in prompt, "AI continu
 require("sourceRef" in agents, "Agent rules must cover pinned release scripts")
 require("docs/AI-CONTEXT.md" in prompt and "AGENTS.md" in prompt, "Continuity prompt must link canonical context and agent rules")
 require("DECISIONS.md" in agents and "LEARNINGS.md" in agents and "ROADMAP.md" in agents, "Agent rules must require decisions, learnings and roadmap")
-for note in project_notes:
+for note in project_notes + [ROOT / "docs/TERMINAL-DESIGN.md"]:
     relative = note.relative_to(ROOT).as_posix()
     require(relative in context, f"Project note is not indexed in AI-CONTEXT.md: {relative}")
     require(relative in readme, f"Project note is not linked from the README Extras: {relative}")
