@@ -18,7 +18,7 @@ Mantener flujos separados para Windows y Linux. macOS se documenta como no sopor
 El perfil actual es i3wm, i3bar+i3status, Rofi, Kitty, Picom y Firefox ESR. No reemplazar componentes solo porque aparezcan en una referencia visual.
 
 ## D-006 · La terminal será la interfaz de operaciones
-El futuro comando por sistema anfitrión descargará una interfaz temporal desde GitHub. El menú unificado permitirá USB, setup, actualización, personalización, IA y diagnóstico. Todavía no existe como menú universal.
+El futuro Launcher tendrá un único punto de entrada lógico. Puede requerir comandos/adaptadores distintos según shell y plataforma, pero abrirá una experiencia de menú común. El menú permitirá USB, setup, actualización, personalización, IA y diagnóstico. Todavía no existe como menú universal ni tiene comando de descarga probado.
 
 ## D-007 · GitHub como memoria durable
 Cada agente debe leer AGENTS.md y docs/AI-CONTEXT.md, más decisiones, aprendizajes y notas del proyecto. Cada sesión significativa actualiza esos documentos junto con el código.
@@ -33,11 +33,20 @@ Futuros presets: Balanced, Ultra-light y Familiar/Windows-like, con posibilidad 
 IA local opcional, no parte de la instalación base. Modelos elegidos por hardware/licencia/espacio. Router determinista, RAG local y aprobación humana para acciones sensibles. Planificación.
 
 ## D-011 · README minimalista
-README para principiantes: comandos por sistema anfitrión y pasos esenciales arriba; detalles dentro de secciones plegables o documentos especializados.
+README contiene tres toggles principales y nada de comandos de módulos en la portada:
+1. Comando del Launcher (reservado hasta que exista un entrypoint real y probado).
+2. Prompt universal de continuidad.
+3. Notas, con subsecciones para historial cronológico y conocimiento permanente.
+
+Los detalles técnicos viven en notas temáticas y documentos de proyecto. El README no debe confundir un módulo especializado con el producto principal.
 
 ## D-012 · Referencias visuales honestas
 Usar capturas reales con crédito y enlace al autor. Conceptos visuales deben identificarse como tales. No simular botones tradicionales en i3.
 
 ## D-013 · Landing con jerarquía y bloques copiables
-La página pública separa ruta principal, proyectos y documentación. Extras usa toggles espaciados con subsecciones anidadas; comandos y prompts se presentan como bloques monoespaciados con botones de copiar visibles. Evitar listas largas de enlaces sin agrupación. La versión móvil mantiene una columna para instrucciones críticas.
-**Estado:** implementado en index.html el 2026-12-22; validación de navegador y Pages pendiente.
+La página pública index.html separa ruta principal, proyectos y documentación. Extras usa toggles espaciados con subsecciones anidadas; comandos y prompts se presentan como bloques monoespaciados con botones de copiar visibles. Evitar listas largas de enlaces sin agrupación. La versión móvil mantiene una columna para instrucciones críticas.
+**Estado:** index.html mantiene la landing interactiva anterior; este cambio solo rediseña README. La revisión de navegador y Pages sigue pendiente.
+
+## D-014 · Historial de sesiones y notas permanentes separadas
+Cada sesión significativa agrega un archivo cronológico en docs/sessions/ con fecha/hora local y evidencia. El conocimiento reutilizable se mantiene por tema en docs/notes/ o docs/projects/. No sobrescribir sesiones anteriores ni duplicar notas permanentes.
+**Fecha:** 2026-12-22.
