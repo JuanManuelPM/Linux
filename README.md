@@ -4,7 +4,7 @@
 
 **Una consola temporal para preparar USB y configurar Debian.**
 
-[**VER LA TERMINAL INTERACTIVA**](https://htmlpreview.github.io/?https://github.com/JuanManuelPM/Linux/blob/feat/interactive-terminal-preview/preview/index.html)
+[**VER LA TERMINAL INTERACTIVA**](https://raw.githack.com/JuanManuelPM/Linux/preview/preview/index.html)
 
 [Repositorio](https://github.com/JuanManuelPM/Linux) · [Roadmap](docs/ROADMAP.md)
 
