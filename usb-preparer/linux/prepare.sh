@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 ROOT="${XDG_CACHE_HOME:-$HOME/.cache}/linux-portable/usb"
-WORK="$ROOT/work"
 CACHE="$ROOT/iso"
-mkdir -p "$WORK" "$CACHE"
+mkdir -p "$CACHE"
+WORK="$(mktemp -d "${TMPDIR:-/tmp}/linux-portable-usb.XXXXXX")"
+cleanup() { rm -rf -- "$WORK"; }
+trap cleanup EXIT INT TERM
 log(){ printf '\n[USB Preparer] %s\n' "$*"; }
 die(){ printf '\n[ABORTADO] %s\n' "$*" >&2; exit 1; }
 need(){ command -v "$1" >/dev/null 2>&1 || die "Falta el comando requerido: $1"; }
