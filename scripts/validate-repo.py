@@ -114,6 +114,7 @@ require("LINUX_PORTABLE_TEMP_ROOT" in main_go and "TMPDIR" in main_go, "Child ac
 require("envWithFrom" in main_go, "Child environment must override inherited temp/source variables")
 require(".owner.pid" in update_go and "cmd.Wait()" in update_go, "Updated app must own its temp folder and hold the terminal until it exits")
 require("sourceRef=$GITHUB_SHA" in release, "Release binaries must embed their source commit")
+require("git merge-base --is-ancestor" in release and "GITHUB_REF_NAME" in release, "Release workflow must reject tags outside main and non-semver tags")
 require("linux-portable-windows-amd64.exe" in platform_go, "Windows asset mapping is missing")
 require("linux-portable-linux-amd64" in platform_go and "linux-portable-linux-arm64" in platform_go, "Linux asset mapping is incomplete")
 require("linux-portable-darwin-amd64" in platform_go and "linux-portable-darwin-arm64" in platform_go, "macOS asset mapping is incomplete")
