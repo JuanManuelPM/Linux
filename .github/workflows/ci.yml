@@ -38,6 +38,21 @@ jobs:
           go vet ./...
           go build ./...
 
+      - name: Cross-compile release targets
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/linux-portable-builds
+          build() {
+            local goos="$1" goarch="$2" suffix="$3"
+            CGO_ENABLED=0 GOOS="$goos" GOARCH="$goarch" go build -trimpath -o "/tmp/linux-portable-builds/$suffix" ./cmd/linux-portable
+          }
+          build windows amd64 windows-amd64.exe
+          build linux amd64 linux-amd64
+          build linux arm64 linux-arm64
+          build darwin amd64 darwin-amd64
+          build darwin arm64 darwin-arm64
+
       - name: Bash syntax
         run: |
           bash -n install.sh
