@@ -1,0 +1,173 @@
+package main
+
+import (
+	"context"
+	"crypto/sha256"
+	"encoding/hex"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io"
+	"net/http"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"strings"
+	"time"
+
+	"github.com/JuanManuelPM/Linux/internal/platform"
+)
+
+const releaseAPI = "https://api.github.com/repos/JuanManuelPM/Linux/releases/latest"
+const cleanupEnv = "LINUX_PORTABLE_CLEANUP_DIR"
+
+type releaseAsset struct {
+	Name               string `json:"name"`
+	BrowserDownloadURL string `json:"browser_download_url"`
+}
+type githubRelease struct {
+	TagName string         `json:"tag_name"`
+	Assets  []releaseAsset `json:"assets"`
+}
+
+func checkAndUpdate(host hostInfo) (bool, string, error) {
+	ctx, cancel := context.WithTimeout(context.Background(), 90*time.Second)
+	defer cancel()
+
+	latest, err := fetchLatestRelease(ctx)
+	if err != nil {
+		return false, "", err
+	}
+	latestVersion := strings.TrimPrefix(latest.TagName, "v")
+	currentVersion := strings.TrimPrefix(version, "v")
+	if latestVersion == "" {
+		return false, "", errors.New("GitHub devolvió un release sin versión")
+	}
+	if latestVersion == currentVersion {
+		return false, "Ya estás usando la versión más reciente: v" + latestVersion, nil
+	}
+
+	asset, ok := platform.AssetName(host.OS, host.Arch)
+	if !ok {
+		return false, "", fmt.Errorf("todavía no hay un binario publicado para %s/%s", host.OS, host.Arch)
+	}
+	dir, err := os.MkdirTemp("", "linux-portable-update-*")
+	if err != nil {
+		return false, "", err
+	}
+	binaryPath, err := downloadVerified(ctx, latest, asset, dir)
+	if err != nil {
+		_ = os.RemoveAll(dir)
+		return false, "", err
+	}
+	if host.OS != "windows" {
+		if err := os.Chmod(binaryPath, 0700); err != nil {
+			_ = os.RemoveAll(dir)
+			return false, "", err
+		}
+	}
+
+	cmd := exec.Command(binaryPath)
+	cmd.Env = append(os.Environ(), cleanupEnv+"="+dir)
+	cmd.Stdin, cmd.Stdout, cmd.Stderr = os.Stdin, os.Stdout, os.Stderr
+	if err := cmd.Start(); err != nil {
+		_ = os.RemoveAll(dir)
+		return false, "", fmt.Errorf("no se pudo abrir la versión nueva: %w", err)
+	}
+	return true, "Abriendo Linux Portable v" + latestVersion, nil
+}
+
+func fetchLatestRelease(ctx context.Context) (githubRelease, error) {
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, releaseAPI, nil)
+	if err != nil {
+		return githubRelease{}, err
+	}
+	req.Header.Set("Accept", "application/vnd.github+json")
+	req.Header.Set("X-GitHub-Api-Version", "2022-11-28")
+	req.Header.Set("User-Agent", "Linux-Portable-Terminal")
+	client := &http.Client{Timeout: 30 * time.Second}
+	resp, err := client.Do(req)
+	if err != nil {
+		return githubRelease{}, fmt.Errorf("no se pudo conectar con GitHub: %w", err)
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != http.StatusOK {
+		return githubRelease{}, fmt.Errorf("GitHub respondió HTTP %d al buscar la última versión", resp.StatusCode)
+	}
+	var release githubRelease
+	if err := json.NewDecoder(io.LimitReader(resp.Body, 2<<20)).Decode(&release); err != nil {
+		return githubRelease{}, fmt.Errorf("respuesta de GitHub inválida: %w", err)
+	}
+	return release, nil
+}
+
+func downloadVerified(ctx context.Context, release githubRelease, assetName, dir string) (string, error) {
+	var binaryURL, sumsURL string
+	for _, asset := range release.Assets {
+		if asset.Name == assetName {
+			binaryURL = asset.BrowserDownloadURL
+		}
+		if asset.Name == "checksums.txt" {
+			sumsURL = asset.BrowserDownloadURL
+		}
+	}
+	if binaryURL == "" || sumsURL == "" {
+		return "", errors.New("el release no contiene el binario o checksums.txt esperado")
+	}
+	binaryData, err := fetchBytes(ctx, binaryURL, 120<<20)
+	if err != nil {
+		return "", fmt.Errorf("no se pudo descargar el binario: %w", err)
+	}
+	sumsData, err := fetchBytes(ctx, sumsURL, 1<<20)
+	if err != nil {
+		return "", fmt.Errorf("no se pudo descargar checksums.txt: %w", err)
+	}
+	expected := ""
+	for _, line := range strings.Split(string(sumsData), "\n") {
+		fields := strings.Fields(line)
+		if len(fields) >= 2 && strings.TrimPrefix(fields[1], "*") == assetName {
+			expected = strings.ToLower(fields[0])
+			break
+		}
+	}
+	if len(expected) != 64 {
+		return "", errors.New("no hay SHA-256 válido para el binario")
+	}
+	sum := sha256.Sum256(binaryData)
+	actual := hex.EncodeToString(sum[:])
+	if actual != expected {
+		return "", errors.New("el SHA-256 del binario no coincide; se canceló la actualización")
+	}
+	path := filepath.Join(dir, assetName)
+	if err := os.WriteFile(path, binaryData, 0700); err != nil {
+		return "", err
+	}
+	return path, nil
+}
+
+func fetchBytes(ctx context.Context, url string, limit int64) ([]byte, error) {
+	if !strings.HasPrefix(url, "https://") {
+		return nil, errors.New("se rechazó una URL de descarga que no usa HTTPS")
+	}
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
+	if err != nil {
+		return nil, err
+	}
+	req.Header.Set("User-Agent", "Linux-Portable-Terminal")
+	resp, err := (&http.Client{Timeout: 60 * time.Second}).Do(req)
+	if err != nil {
+		return nil, err
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != http.StatusOK {
+		return nil, fmt.Errorf("descarga HTTP %d", resp.StatusCode)
+	}
+	data, err := io.ReadAll(io.LimitReader(resp.Body, limit+1))
+	if err != nil {
+		return nil, err
+	}
+	if int64(len(data)) > limit {
+		return nil, errors.New("el archivo supera el límite de descarga permitido")
+	}
+	return data, nil
+}
