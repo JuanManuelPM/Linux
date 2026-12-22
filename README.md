@@ -27,7 +27,7 @@ La imagen predeterminada es **Debian Stable DVD-1**, no netinst, porque el objet
 $p="$env:TEMP\LinuxPortable-USB.ps1"; Invoke-WebRequest -UseBasicParsing -Uri https://raw.githubusercontent.com/JuanManuelPM/Linux/main/usb-preparer/windows/prepare.ps1 -OutFile $p; powershell.exe -NoProfile -ExecutionPolicy Bypass -File $p
 ```
 
-No requiere instalar Gpg4win manualmente: el script lo instala si falta. **Linux:**
+No requiere instalar Gpg4win manualmente: el preparador lo instala si falta. **Linux:**
 
 ```bash
 bash <(curl -fsSL https://raw.githubusercontent.com/JuanManuelPM/Linux/main/usb-preparer/linux/prepare.sh)
